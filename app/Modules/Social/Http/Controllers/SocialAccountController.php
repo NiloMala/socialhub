@@ -121,6 +121,15 @@ class SocialAccountController
         return new SocialAccountResource($model);
     }
 
+    public function assignBrand(Request $request, string $account): SocialAccountResource
+    {
+        $model = $this->query()->findOrFail($account);
+        $model->update($request->validate(['brand_id' => ['present', 'nullable', ...$this->brandRule()]]));
+        $this->audit($request, 'account.updated', $model);
+
+        return new SocialAccountResource($model);
+    }
+
     public function verify(string $account): SocialAccountResource
     {
         return new SocialAccountResource($this->connection->refresh($this->query()->findOrFail($account)));

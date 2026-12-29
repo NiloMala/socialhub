@@ -3,6 +3,7 @@
 namespace Tests\Feature\Developers;
 
 use App\Modules\Developers\Services\HostResolver;
+use App\Modules\Social\Models\SocialAccount;
 use App\Modules\Tenancy\Enums\Role;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
@@ -76,6 +77,32 @@ class DeveloperAccessTest extends TestCase
         $id = $this->getJson('/api/v1/api-keys', $this->headers)->json('data.0.id');
         $this->deleteJson("/api/v1/api-keys/{$id}", [], $this->headers)->assertNoContent();
         $this->external($token)->getJson('/api/v1/brands')->assertUnauthorized();
+    }
+
+    public function test_key_with_brand_scope_organizes_brands_but_not_accounts(): void
+    {
+        $account = SocialAccount::withoutEvents(fn () => SocialAccount::forceCreate([
+            'organization_id' => $this->organization->id, 'workspace_id' => $this->workspace, 'provider' => 'bluesky',
+            'external_id' => 'did:x', 'username' => 'loja.bsky.social', 'auth_method' => 'app_password', 'status' => 'connected', 'connected_at' => now(),
+        ]));
+        $token = $this->createKey(['accounts.view', 'brands.view', 'brands.manage']);
+
+        $brand = $this->external($token)->postJson('/api/v1/brands', ['name' => 'Loja Sol'])->assertCreated()->json('data.id');
+        $this->external($token)->putJson("/api/v1/social-accounts/{$account->id}/brand", ['brand_id' => $brand])
+            ->assertOk()->assertJsonPath('data.brand_id', $brand);
+        $this->external($token)->deleteJson("/api/v1/social-accounts/{$account->id}")->assertForbidden();
+
+        $limited = $this->createKeyAs(['accounts.view']);
+        $this->external($limited)->putJson("/api/v1/social-accounts/{$account->id}/brand", ['brand_id' => null])->assertForbidden();
+    }
+
+    private function createKeyAs(array $scopes): string
+    {
+        $this->actingAs($this->owner);
+        $this->app['auth']->shouldUse('web');
+        $this->flushHeaders()->withHeader('Origin', 'http://localhost:5173');
+
+        return $this->createKey($scopes);
     }
 
     public function test_nobody_grants_more_than_their_role(): void

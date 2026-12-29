@@ -8,11 +8,11 @@ import { t } from '../i18n/pt-BR'
 import { DataState, Dialog, MutationNotice } from '../components/data'
 import { Alert, Button, Card, Field } from '../components/ui'
 
-/** O agente publica sozinho nas contas conectadas; dá para desmarcar ao criar o token. */
+/** Publicar sozinho e gerenciar marcas vêm marcados; dá para desmarcar ao criar o token. */
 const BASE_SCOPES = ['workspaces.view', 'brands.view', 'accounts.view', 'media.view', 'media.manage', 'posts.view', 'posts.create']
 const PREFIX = 'Muse'
 
-function instructions(origin: string, canPublish: boolean) {
+function instructions(origin: string, canPublish: boolean, canBrands: boolean) {
   const api = `${origin}/api/v1`
   return `Você vai preparar conteúdo de redes sociais no SocialHub AI pela API.
 
@@ -23,7 +23,14 @@ Não mostre o token em respostas, arquivos ou registros.
 1. GET /workspaces — guarde o id e envie o cabeçalho X-Workspace-Id nas próximas chamadas.
 2. GET /brands e GET /brands/{marca}/kit — siga o tom de voz e nunca use as palavras proibidas.
 3. GET /social-accounts — são os destinos possíveis.
-4. Para enviar uma imagem que você criou: POST /media (multipart/form-data, campo "file"; JPEG, PNG ou WebP até 10 MB; vídeo MP4 ou MOV até 100 MB; opcional "brand_id"). Guarde data.id.
+${canBrands ? `   Você pode organizar as marcas. Confira em GET /brands antes, para não duplicar.
+   - Criar: POST /brands {"name":"...","description":"...","website":"https://..."}. Alterar: PATCH /brands/{marca}.
+   - Kit: PUT /brands/{marca}/kit. Envie todos estes campos (null ou [] quando não houver informação):
+     {"institutional_description":null,"target_audience":null,"tone_of_voice":null,"differentials":["..."],"products":[{"name":"...","description":"..."}],"colors":[{"name":"...","hex":"#000000"}],"fonts":[{"name":"...","usage":"heading"}],"recommended_words":[],"forbidden_words":[],"approved_examples":[{"title":"...","content":"..."}]}
+     O PUT substitui o kit inteiro: antes de alterar, leia o atual com GET e reenvie o que deve continuar.
+   - Vincular uma conta à marca: PUT /social-accounts/{conta}/brand {"brand_id":"..."}.
+   Não apague marcas sem o usuário pedir. Você não conecta nem desconecta contas.
+` : ''}4. Para enviar uma imagem que você criou: POST /media (multipart/form-data, campo "file"; JPEG, PNG ou WebP até 10 MB; vídeo MP4 ou MOV até 100 MB; opcional "brand_id"). Guarde data.id.
 5. Para criar o rascunho: POST /posts (JSON) com
    {"brand_id":"...","title":"...","text":"...","media_ids":["..."],"targets":[{"account_id":"..."}]}
    Para Story (só Facebook e Instagram), acrescente "format":"story" e use um único arquivo. Vídeo no feed do Instagram vira Reels.
@@ -47,17 +54,18 @@ export function IntegrationsPage() {
   const [open, setOpen] = useState(false)
   const [name, setName] = useState(PREFIX)
   const [publish, setPublish] = useState(true)
+  const [brands, setBrands] = useState(true)
   const [token, setToken] = useState('')
   const [revoke, setRevoke] = useState<ApiKey | null>(null)
   const [copied, setCopied] = useState('')
-  const [canPublishText, setCanPublishText] = useState(false)
+  const [textMode, setTextMode] = useState({ publish: true, brands: true })
   const query = useQuery({ queryKey: ['api-keys', scope.organizationId], queryFn: () => operations.apiKeys(scope), enabled: Boolean(scope.organizationId && allowed) })
   const refresh = () => queryClient.invalidateQueries({ queryKey: ['api-keys', scope.organizationId] })
-  const create = useMutation({ mutationFn: () => operations.createApiKey(scope, { name: name.startsWith(PREFIX) ? name : `${PREFIX} - ${name}`, scopes: publish ? [...BASE_SCOPES, 'posts.publish'] : BASE_SCOPES }), onSuccess: async ({ data }) => { setToken(data.token); setCanPublishText(publish); await refresh() } })
+  const create = useMutation({ mutationFn: () => operations.createApiKey(scope, { name: name.startsWith(PREFIX) ? name : `${PREFIX} - ${name}`, scopes: [...BASE_SCOPES, ...(publish ? ['posts.publish'] : []), ...(brands ? ['brands.manage'] : [])] }), onSuccess: async ({ data }) => { setToken(data.token); setTextMode({ publish, brands }); await refresh() } })
   const remove = useMutation({ mutationFn: (id: string) => operations.revokeApiKey(scope, id), onSuccess: async () => { setRevoke(null); await refresh() } })
   if (!allowed) return <div className="state-card"><h1>{t.common.noPermission}</h1></div>
   const keys = (query.data?.data ?? []).filter((key) => key.name.startsWith(PREFIX) && !key.revoked_at)
-  const text = instructions(window.location.origin, canPublishText)
+  const text = instructions(window.location.origin, textMode.publish, textMode.brands)
   const date = (value: string | null) => value ? new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: session.me?.user.timezone }).format(new Date(value)) : t.integrations.never
   async function copy(value: string, label: string) { await navigator.clipboard.writeText(value); setCopied(label); window.setTimeout(() => setCopied(''), 2000) }
   function close() { setOpen(false); setToken(''); setName(PREFIX); setPublish(true); create.reset() }
@@ -69,7 +77,7 @@ export function IntegrationsPage() {
     <Card className="settings-card integration-guide"><div className="section-heading"><h2>{t.integrations.howTitle}</h2></div><ol>{t.integrations.steps.map((step) => <li key={step}>{step}</li>)}</ol>{copied === 'guide' && <Alert tone="success">{t.integrations.copied}</Alert>}<pre className="integration-code">{text}</pre><Button variant="secondary" onClick={() => void copy(text, 'guide')}><Copy size={15} />{t.integrations.copyGuide}</Button></Card>
     <Dialog open={open} title={t.integrations.connect} onClose={close}>
       {token ? <div className="form-stack"><Alert tone="info">{t.integrations.oneTime}</Alert><Field label={t.integrations.token} name="token" value={token} readOnly onFocus={(e) => e.currentTarget.select()} />{copied === 'token' && <Alert tone="success">{t.integrations.copied}</Alert>}<Button onClick={() => void copy(token, 'token')}><Copy size={15} />{t.integrations.copyToken}</Button><Button variant="secondary" onClick={close}>{t.integrations.done}</Button></div>
-        : <form className="form-stack" onSubmit={submit}><MutationNotice error={create.error} /><Field label={t.integrations.name} name="name" value={name} maxLength={70} onChange={(e) => setName(e.target.value)} required /><label className="check-label"><input type="checkbox" checked={publish} onChange={(e) => setPublish(e.target.checked)} />{t.integrations.allowPublish}</label><p className="muted-copy">{t.integrations.scopeHint}</p><Button type="submit" busy={create.isPending}>{t.integrations.create}</Button></form>}
+        : <form className="form-stack" onSubmit={submit}><MutationNotice error={create.error} /><Field label={t.integrations.name} name="name" value={name} maxLength={70} onChange={(e) => setName(e.target.value)} required /><label className="check-label"><input type="checkbox" checked={publish} onChange={(e) => setPublish(e.target.checked)} />{t.integrations.allowPublish}</label><label className="check-label"><input type="checkbox" checked={brands} onChange={(e) => setBrands(e.target.checked)} />{t.integrations.allowBrands}</label><p className="muted-copy">{t.integrations.scopeHint}</p><Button type="submit" busy={create.isPending}>{t.integrations.create}</Button></form>}
     </Dialog>
     <Dialog open={Boolean(revoke)} title={t.integrations.disconnect} onClose={() => setRevoke(null)} actions={<><Button variant="secondary" onClick={() => setRevoke(null)}>{t.common.cancel}</Button><Button variant="danger" busy={remove.isPending} onClick={() => revoke && remove.mutate(revoke.id)}>{t.integrations.disconnect}</Button></>}><p className="dialog-copy">{t.integrations.disconnectText}</p><MutationNotice error={remove.error} /></Dialog>
   </>

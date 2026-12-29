@@ -147,3 +147,8 @@ Excluir um workspace com contas conectadas devolve `409 workspace_not_empty`.
 - `auth_method: "oauth"`. Reconectar = repetir o fluxo. `available: false` enquanto `META_APP_ID`, `META_APP_SECRET` e `META_LOGIN_CONFIG_ID` não estiverem no servidor.
 - Instagram: exige imagem (até 4, JPEG gerado pelo servidor, proporção de 4:5 a 1,91:1), 2200 caracteres e 30 hashtags. Facebook: texto e no máximo 1 imagem. Sem métricas por enquanto.
 - Erros de publicação: `provider_rejected` (não repete) e `provider_unconfirmed` (não repete; conferir a conta).
+
+## Vincular conta a uma marca (acrescentado em 2026-12-29)
+
+`PUT /api/v1/social-accounts/{id}/brand` `{"brand_id": "..."|null}`, permissão `brands.manage`, aceita chave de API.
+Devolve a conta. Conectar, verificar e desconectar continuam exigindo `accounts.manage`, que chaves não recebem.

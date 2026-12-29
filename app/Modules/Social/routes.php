@@ -13,6 +13,9 @@ Route::middleware(['api-or-session', 'organization'])->group(function () {
             Route::get('social-accounts/{account}', [SocialAccountController::class, 'show']);
         });
 
+        // Só o vínculo com a marca: serve também à chave de API, que nunca gerencia contas.
+        Route::put('social-accounts/{account}/brand', [SocialAccountController::class, 'assignBrand'])->middleware('permission:brands.manage');
+
         Route::middleware('permission:accounts.manage')->group(function () {
             Route::post('social-accounts', [SocialAccountController::class, 'store'])->middleware('throttle:social-connect');
             Route::post('social-accounts/meta/start', [MetaAuthController::class, 'start'])->middleware('throttle:social-connect');
