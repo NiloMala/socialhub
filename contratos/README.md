@@ -1,0 +1,33 @@
+# Contratos back ↔ front
+
+O back (Laravel, raiz do repositório) e o front (`frontend/`) são feitos por agentes diferentes. **O contrato é a única fonte de verdade entre os dois.**
+
+## Regras
+
+1. O front lê sempre o `00` e mais o contrato do módulo da vez.
+2. O front não inventa endpoint, campo nem código de erro. Se faltar algo, registra em `contratos/PENDENCIAS.md` e segue com o resto.
+3. Só o back altera contratos. Toda mudança entra no "Histórico" no fim do arquivo.
+4. Um contrato só passa a "Back pronto" depois de testado.
+
+## Índice
+
+| Nº | Módulo | Contrato | Back |
+|----|--------|----------|------|
+| 00 | [Convenções gerais](00-convencoes.md) | Liberado | Pronto |
+| 01 | [Autenticação, perfil e organização](01-autenticacao-organizacao.md) | Liberado | Pronto |
+| 02 | [Workspaces, marcas e Brand Kit](02-workspaces-marcas.md) | Liberado | Pronto |
+| 03 | [Equipe, convites, permissões e sessões](03-equipe-convites-sessoes.md) | Liberado | Pronto |
+| 04 | [Contas sociais e matriz de capacidades](04-contas-sociais.md) | Liberado | Pronto, falta validar com conta real |
+| 05 | [Biblioteca de mídia](05-midia.md) | Liberado | Pronto |
+| 06 | [Publicações, validação e aprovação](06-publicacoes.md) | Liberado | Pronto |
+| 07 | [Agendamento, calendário e histórico](07-agendamento-calendario.md) | Liberado | Pronto, falta validar com conta real |
+| 08 | [Dashboard e notificações](08-dashboard-notificacoes.md) | Liberado | Pronto |
+| 09 | [Estúdio IA (textos) e consumo](09-estudio-ia.md) | Liberado | Pronto (falta validar com chave real) |
+| 10 | [API keys, webhooks e MCP](10-desenvolvedores.md) | Liberado | Pronto (falta testar com cliente MCP real) |
+| 11 | [Planos, assinatura e administração global](11-planos-administracao.md) | Liberado | Pronto (sem gateway de pagamento) |
+| 12 | [Privacidade: exportar e excluir dados](12-privacidade.md) | Liberado | Pronto |
+| 13 | [Campanhas, creators e conversões](13-campanhas-creators.md) | Liberado | Pronto (sem portal do creator) |
+| 14 | [Agentes e automações](14-agentes-automacoes.md) | Liberado | Pronto |
+| 15 | [Analytics](15-analytics.md) | Liberado | Pronto, falta validar com conta real |
+
+Ainda sem contrato: portal do creator, social inbox, tendências, imagem e vídeo por IA, social commerce e landing page.

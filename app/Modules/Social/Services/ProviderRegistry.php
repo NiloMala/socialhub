@@ -1,0 +1,67 @@
+<?php
+
+namespace App\Modules\Social\Services;
+
+use App\Modules\Social\Providers\BlueskyProvider;
+use App\Modules\Social\Providers\SocialProvider;
+use InvalidArgumentException;
+
+/** Redes conhecidas, implementações disponíveis e matriz de capacidades. */
+class ProviderRegistry
+{
+    private const PROVIDERS = ['bluesky' => BlueskyProvider::class];
+
+    private const NAMES = [
+        'bluesky' => 'Bluesky', 'instagram' => 'Instagram', 'facebook' => 'Facebook', 'tiktok' => 'TikTok',
+        'youtube' => 'YouTube', 'linkedin' => 'LinkedIn', 'x' => 'X', 'threads' => 'Threads',
+        'pinterest' => 'Pinterest', 'google_business' => 'Google Business Profile', 'telegram' => 'Telegram',
+    ];
+
+    private const CAPABILITIES = [
+        'text', 'images', 'video', 'carousel', 'stories', 'reels', 'shorts',
+        'scheduling', 'metrics', 'comments', 'direct_messages', 'webhooks',
+    ];
+
+    /** @return list<string> */
+    public function available(): array
+    {
+        return array_keys(self::PROVIDERS);
+    }
+
+    public function get(string $key): SocialProvider
+    {
+        $class = self::PROVIDERS[$key] ?? throw new InvalidArgumentException("Provedor sem implementação: {$key}");
+
+        return app($class);
+    }
+
+    public function describe(): array
+    {
+        return array_map(function (string $key, string $name) {
+            $bluesky = $key === 'bluesky';
+            $capabilities = array_fill_keys(self::CAPABILITIES, 'unknown');
+
+            if ($bluesky) {
+                // "supported" só depois de implementado e testado.
+                $capabilities = array_merge($capabilities, [
+                    'text' => 'supported', 'images' => 'supported', 'video' => 'planned', 'carousel' => 'supported',
+                    'scheduling' => 'supported', 'metrics' => 'supported', 'comments' => 'planned',
+                    'stories' => 'unsupported', 'reels' => 'unsupported', 'shorts' => 'unsupported',
+                ]);
+            }
+
+            return [
+                'key' => $key,
+                'name' => $name,
+                'available' => isset(self::PROVIDERS[$key]),
+                'auth_method' => $bluesky ? 'app_password' : null,
+                'capabilities' => $capabilities,
+                // app.bsky.feed.post e app.bsky.embed.images
+                'limits' => $bluesky ? [
+                    'text_max_graphemes' => 300, 'text_max_bytes' => 3000,
+                    'images_max' => 4, 'image_max_bytes' => 2_000_000,
+                ] : null,
+            ];
+        }, array_keys(self::NAMES), self::NAMES);
+    }
+}

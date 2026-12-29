@@ -1,0 +1,38 @@
+import { chromium } from 'playwright-core'
+const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true })
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+page.on('pageerror', error => console.log('PAGE ERROR', error.message))
+page.on('response', response => { if (response.url().includes('/api/v1/') && response.status() >= 400) console.log('HTTP ERROR', response.status(), new URL(response.url()).pathname) })
+async function visit(route, title) { await page.goto(`http://localhost:8000${route}`); await page.getByRole('heading', { name: title, exact: true }).first().waitFor(); console.log('OPEN', route) }
+try {
+  await visit('/planos', 'Planos disponíveis')
+  await visit('/login', 'Bem-vindo de volta')
+  await page.getByLabel('E-mail').fill('front.smoke.1798547249523@example.com')
+  await page.getByLabel('Senha', { exact: true }).fill('SenhaTeste123')
+  await page.getByRole('button', { name: 'Entrar' }).click()
+  await page.getByRole('heading', { name: 'Olá, Teste' }).waitFor()
+  await page.getByLabel('Selecionar workspace').selectOption({ label: 'Workspace 770787' })
+  await visit('/painel', 'Olá, Teste')
+  await visit('/publicacoes', 'Publicações')
+  await visit('/templates', 'Templates')
+  await page.getByRole('button', { name: 'Novo modelo' }).click()
+  await page.getByLabel('Nome do modelo').fill(`Modelo ${Date.now()}`)
+  await page.getByLabel('Texto', { exact: true }).fill('Mensagem de teste para o modelo.')
+  await page.locator('dialog').getByRole('button', { name: 'Salvar alterações' }).click()
+  await page.getByText('Modelo criado.').waitFor()
+  console.log('TEMPLATE CREATE OK')
+  await visit('/calendario', 'Calendário editorial')
+  await visit('/estudio-ia', 'Estúdio IA')
+  await visit('/desenvolvedores/api', 'API REST')
+  await visit('/desenvolvedores/mcp', 'MCP Server')
+  await visit('/desenvolvedores/webhooks', 'Webhooks')
+  await visit('/configuracoes/assinatura', 'Assinatura')
+  await visit('/configuracoes/perfil', 'Meu perfil')
+  await page.getByRole('heading', { name: 'Sessões ativas' }).waitFor()
+  console.log('SESSIONS OK')
+} catch (error) {
+  console.error('SMOKE FAILED', error.message)
+  console.error('URL', page.url())
+  console.error((await page.locator('body').innerText()).slice(0, 1700))
+  process.exitCode = 1
+} finally { await browser.close() }

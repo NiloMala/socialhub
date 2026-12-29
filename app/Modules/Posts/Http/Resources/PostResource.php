@@ -1,0 +1,50 @@
+<?php
+
+namespace App\Modules\Posts\Http\Resources;
+
+use App\Modules\Media\Http\Resources\MediaAssetResource;
+use App\Modules\Posts\Models\Post;
+use App\Modules\Posts\Models\PostTarget;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+/** @mixin Post */
+class PostResource extends JsonResource
+{
+    public function toArray(Request $request): array
+    {
+        $date = fn ($value) => $value?->toIso8601ZuluString();
+
+        return [
+            'id' => $this->id,
+            'brand_id' => $this->brand_id,
+            'title' => $this->title,
+            'text' => $this->text,
+            'link' => $this->link,
+            'utm' => $this->utm ?: null,
+            'status' => $this->status,
+            'scheduled_at' => $date($this->scheduled_at),
+            'published_at' => $date($this->published_at),
+            'created_by' => $this->created_by,
+            'created_at' => $date($this->created_at),
+            'updated_at' => $date($this->updated_at),
+            'media' => $this->resource->media->map(fn ($m) => (new MediaAssetResource($m))->resolve($request))->values()->all(),
+            'targets' => $this->resource->targets->map(fn (PostTarget $t) => [
+                'id' => $t->id,
+                'account_id' => $t->social_account_id,
+                'account' => [
+                    'provider' => $t->account->provider,
+                    'username' => $t->account->username,
+                    'avatar_url' => $t->account->avatar_url,
+                ],
+                'text' => $t->text,
+                'status' => $t->status,
+                'external_url' => $t->external_url,
+                'error_code' => $t->error_code,
+                'error_message' => $t->error_message,
+                'attempts' => $t->attempts,
+                'published_at' => $date($t->published_at),
+            ])->values()->all(),
+        ];
+    }
+}

@@ -1,0 +1,25 @@
+<?php
+
+return [
+    // Endereço do front usado nos links de e-mail e redirecionamentos.
+    'frontend_url' => rtrim((string) env('FRONTEND_URL', env('APP_URL', 'http://localhost:8000')), '/'),
+
+    'media' => [
+        'disk' => env('MEDIA_DISK', 'local'),
+        'quota_mb' => (int) env('MEDIA_QUOTA_MB', 5120), // por organização, até existirem planos
+        'max_image_mb' => (int) env('MEDIA_MAX_IMAGE_MB', 10),
+        'max_video_mb' => (int) env('MEDIA_MAX_VIDEO_MB', 100),
+    ],
+
+    // Versão dos termos aceita no cadastro. Mude ao publicar um texto novo.
+    'terms_version' => env('TERMS_VERSION', 'rascunho'),
+
+    'retention' => [
+        'audit_months' => (int) env('RETENTION_AUDIT_MONTHS', 12),
+        'notification_days' => (int) env('RETENTION_NOTIFICATION_DAYS', 90),
+    ],
+
+    'default_timezone' => 'America/Sao_Paulo',
+    'default_locale' => 'pt_BR',
+    'locales' => ['pt_BR', 'en', 'es'],
+];

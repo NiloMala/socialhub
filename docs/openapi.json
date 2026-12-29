@@ -1,0 +1,2305 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SocialHub AI API",
+    "version": "1.0.0",
+    "description": "Autentique com Authorization: Bearer shk_... A chave define a organização. Detalhes de campos e respostas nos contratos em contratos/."
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "apiKey": []
+    }
+  ],
+  "paths": {
+    "/ai/generations": {
+      "get": {
+        "summary": "GET ai/generations",
+        "tags": [
+          "ai"
+        ],
+        "x-required-scope": "posts.view",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      },
+      "post": {
+        "summary": "POST ai/generations",
+        "tags": [
+          "ai"
+        ],
+        "x-required-scope": "posts.create",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "brand_id": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string"
+                  },
+                  "brief": {
+                    "type": "string"
+                  },
+                  "source_text": {
+                    "type": "string"
+                  },
+                  "language": {
+                    "type": "string"
+                  },
+                  "network": {
+                    "type": "string"
+                  },
+                  "variants": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "brand_id",
+                  "kind"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/status": {
+      "get": {
+        "summary": "GET ai/status",
+        "tags": [
+          "ai"
+        ],
+        "x-required-scope": "posts.view",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/analytics": {
+      "get": {
+        "summary": "GET analytics",
+        "tags": [
+          "analytics"
+        ],
+        "x-required-scope": "analytics.view",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      }
+    },
+    "/analytics/export": {
+      "get": {
+        "summary": "GET analytics/export",
+        "tags": [
+          "analytics"
+        ],
+        "x-required-scope": "analytics.view",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      }
+    },
+    "/brands": {
+      "get": {
+        "summary": "GET brands",
+        "tags": [
+          "brands"
+        ],
+        "x-required-scope": "brands.view",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      },
+      "post": {
+        "summary": "POST brands",
+        "tags": [
+          "brands"
+        ],
+        "x-required-scope": "brands.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "website": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/brands/{brand}": {
+      "get": {
+        "summary": "GET brands/{brand}",
+        "tags": [
+          "brands"
+        ],
+        "x-required-scope": "brands.view",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "brand",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      },
+      "patch": {
+        "summary": "PATCH brands/{brand}",
+        "tags": [
+          "brands"
+        ],
+        "x-required-scope": "brands.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "brand",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "website": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "DELETE brands/{brand}",
+        "tags": [
+          "brands"
+        ],
+        "x-required-scope": "brands.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "brand",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      }
+    },
+    "/brands/{brand}/kit": {
+      "get": {
+        "summary": "GET brands/{brand}/kit",
+        "tags": [
+          "brands"
+        ],
+        "x-required-scope": "brands.view",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "brand",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      },
+      "put": {
+        "summary": "PUT brands/{brand}/kit",
+        "tags": [
+          "brands"
+        ],
+        "x-required-scope": "brands.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "brand",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      }
+    },
+    "/calendar": {
+      "get": {
+        "summary": "GET calendar",
+        "tags": [
+          "calendar"
+        ],
+        "x-required-scope": "posts.view",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      }
+    },
+    "/campaigns": {
+      "get": {
+        "summary": "GET campaigns",
+        "tags": [
+          "campaigns"
+        ],
+        "x-required-scope": "campaigns.view",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      },
+      "post": {
+        "summary": "POST campaigns",
+        "tags": [
+          "campaigns"
+        ],
+        "x-required-scope": "campaigns.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency"
+          }
+        ]
+      }
+    },
+    "/campaigns/{campaign}": {
+      "get": {
+        "summary": "GET campaigns/{campaign}",
+        "tags": [
+          "campaigns"
+        ],
+        "x-required-scope": "campaigns.view",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "campaign",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      },
+      "patch": {
+        "summary": "PATCH campaigns/{campaign}",
+        "tags": [
+          "campaigns"
+        ],
+        "x-required-scope": "campaigns.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "campaign",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      },
+      "delete": {
+        "summary": "DELETE campaigns/{campaign}",
+        "tags": [
+          "campaigns"
+        ],
+        "x-required-scope": "campaigns.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "campaign",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      }
+    },
+    "/campaigns/{campaign}/creators/{creator}": {
+      "put": {
+        "summary": "PUT campaigns/{campaign}/creators/{creator}",
+        "tags": [
+          "campaigns"
+        ],
+        "x-required-scope": "campaigns.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "campaign",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "creator",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      },
+      "delete": {
+        "summary": "DELETE campaigns/{campaign}/creators/{creator}",
+        "tags": [
+          "campaigns"
+        ],
+        "x-required-scope": "campaigns.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "campaign",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "creator",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      }
+    },
+    "/campaigns/{campaign}/deliverables": {
+      "post": {
+        "summary": "POST campaigns/{campaign}/deliverables",
+        "tags": [
+          "campaigns"
+        ],
+        "x-required-scope": "campaigns.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "campaign",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency"
+          }
+        ]
+      }
+    },
+    "/campaigns/{campaign}/links": {
+      "post": {
+        "summary": "POST campaigns/{campaign}/links",
+        "tags": [
+          "campaigns"
+        ],
+        "x-required-scope": "campaigns.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "campaign",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency"
+          }
+        ]
+      }
+    },
+    "/campaigns/{campaign}/posts/{post}": {
+      "put": {
+        "summary": "PUT campaigns/{campaign}/posts/{post}",
+        "tags": [
+          "campaigns"
+        ],
+        "x-required-scope": "campaigns.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "campaign",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "post",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      },
+      "delete": {
+        "summary": "DELETE campaigns/{campaign}/posts/{post}",
+        "tags": [
+          "campaigns"
+        ],
+        "x-required-scope": "campaigns.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "campaign",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "post",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      }
+    },
+    "/content-templates": {
+      "get": {
+        "summary": "GET content-templates",
+        "tags": [
+          "content-templates"
+        ],
+        "x-required-scope": "posts.view",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      },
+      "post": {
+        "summary": "POST content-templates",
+        "tags": [
+          "content-templates"
+        ],
+        "x-required-scope": "posts.create",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency"
+          }
+        ]
+      }
+    },
+    "/content-templates/{template}": {
+      "patch": {
+        "summary": "PATCH content-templates/{template}",
+        "tags": [
+          "content-templates"
+        ],
+        "x-required-scope": "posts.create",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "template",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      },
+      "delete": {
+        "summary": "DELETE content-templates/{template}",
+        "tags": [
+          "content-templates"
+        ],
+        "x-required-scope": "posts.create",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "template",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      }
+    },
+    "/conversions": {
+      "post": {
+        "summary": "POST conversions",
+        "tags": [
+          "conversions"
+        ],
+        "x-required-scope": "campaigns.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency"
+          }
+        ]
+      }
+    },
+    "/creators": {
+      "get": {
+        "summary": "GET creators",
+        "tags": [
+          "creators"
+        ],
+        "x-required-scope": "campaigns.view",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      },
+      "post": {
+        "summary": "POST creators",
+        "tags": [
+          "creators"
+        ],
+        "x-required-scope": "campaigns.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency"
+          }
+        ]
+      }
+    },
+    "/creators/{creator}": {
+      "get": {
+        "summary": "GET creators/{creator}",
+        "tags": [
+          "creators"
+        ],
+        "x-required-scope": "campaigns.view",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "creator",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      },
+      "patch": {
+        "summary": "PATCH creators/{creator}",
+        "tags": [
+          "creators"
+        ],
+        "x-required-scope": "campaigns.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "creator",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      },
+      "delete": {
+        "summary": "DELETE creators/{creator}",
+        "tags": [
+          "creators"
+        ],
+        "x-required-scope": "campaigns.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "creator",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      }
+    },
+    "/dashboard": {
+      "get": {
+        "summary": "GET dashboard",
+        "tags": [
+          "dashboard"
+        ],
+        "x-required-scope": "posts.view",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      }
+    },
+    "/deliverables/{deliverable}": {
+      "patch": {
+        "summary": "PATCH deliverables/{deliverable}",
+        "tags": [
+          "deliverables"
+        ],
+        "x-required-scope": "campaigns.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "deliverable",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      }
+    },
+    "/media": {
+      "get": {
+        "summary": "GET media",
+        "tags": [
+          "media"
+        ],
+        "x-required-scope": "media.view",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      },
+      "post": {
+        "summary": "POST media",
+        "tags": [
+          "media"
+        ],
+        "x-required-scope": "media.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "required": [
+                  "file"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/media-folders": {
+      "get": {
+        "summary": "GET media-folders",
+        "tags": [
+          "media-folders"
+        ],
+        "x-required-scope": "media.view",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      },
+      "post": {
+        "summary": "POST media-folders",
+        "tags": [
+          "media-folders"
+        ],
+        "x-required-scope": "media.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency"
+          }
+        ]
+      }
+    },
+    "/media-folders/{folder}": {
+      "patch": {
+        "summary": "PATCH media-folders/{folder}",
+        "tags": [
+          "media-folders"
+        ],
+        "x-required-scope": "media.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "folder",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      },
+      "delete": {
+        "summary": "DELETE media-folders/{folder}",
+        "tags": [
+          "media-folders"
+        ],
+        "x-required-scope": "media.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "folder",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      }
+    },
+    "/media/usage": {
+      "get": {
+        "summary": "GET media/usage",
+        "tags": [
+          "media"
+        ],
+        "x-required-scope": "media.view",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      }
+    },
+    "/media/{media}": {
+      "get": {
+        "summary": "GET media/{media}",
+        "tags": [
+          "media"
+        ],
+        "x-required-scope": "media.view",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "media",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      },
+      "patch": {
+        "summary": "PATCH media/{media}",
+        "tags": [
+          "media"
+        ],
+        "x-required-scope": "media.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "media",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      },
+      "delete": {
+        "summary": "DELETE media/{media}",
+        "tags": [
+          "media"
+        ],
+        "x-required-scope": "media.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "media",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      }
+    },
+    "/posts": {
+      "get": {
+        "summary": "GET posts",
+        "tags": [
+          "posts"
+        ],
+        "x-required-scope": "posts.view",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      },
+      "post": {
+        "summary": "POST posts",
+        "tags": [
+          "posts"
+        ],
+        "x-required-scope": "posts.create",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "brand_id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "link": {
+                    "type": "string"
+                  },
+                  "media_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "targets": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "account_id": {
+                          "type": "string"
+                        },
+                        "text": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "account_id"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "text",
+                  "targets"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/posts/import": {
+      "post": {
+        "summary": "POST posts/import",
+        "tags": [
+          "posts"
+        ],
+        "x-required-scope": "posts.publish",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "account_ids[]": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "file",
+                  "account_ids[]"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/posts/{post}": {
+      "get": {
+        "summary": "GET posts/{post}",
+        "tags": [
+          "posts"
+        ],
+        "x-required-scope": "posts.view",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "post",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      },
+      "patch": {
+        "summary": "PATCH posts/{post}",
+        "tags": [
+          "posts"
+        ],
+        "x-required-scope": "posts.create",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "post",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "brand_id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "link": {
+                    "type": "string"
+                  },
+                  "media_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "targets": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "account_id": {
+                          "type": "string"
+                        },
+                        "text": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "account_id"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "DELETE posts/{post}",
+        "tags": [
+          "posts"
+        ],
+        "x-required-scope": "posts.create",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "post",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      }
+    },
+    "/posts/{post}/approve": {
+      "post": {
+        "summary": "POST posts/{post}/approve",
+        "tags": [
+          "posts"
+        ],
+        "x-required-scope": "posts.approve",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "post",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency"
+          }
+        ]
+      }
+    },
+    "/posts/{post}/cancel": {
+      "post": {
+        "summary": "POST posts/{post}/cancel",
+        "tags": [
+          "posts"
+        ],
+        "x-required-scope": "posts.publish",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "post",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency"
+          }
+        ]
+      }
+    },
+    "/posts/{post}/duplicate": {
+      "post": {
+        "summary": "POST posts/{post}/duplicate",
+        "tags": [
+          "posts"
+        ],
+        "x-required-scope": "posts.create",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "post",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency"
+          }
+        ]
+      }
+    },
+    "/posts/{post}/events": {
+      "get": {
+        "summary": "GET posts/{post}/events",
+        "tags": [
+          "posts"
+        ],
+        "x-required-scope": "posts.view",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "post",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      }
+    },
+    "/posts/{post}/publish": {
+      "post": {
+        "summary": "POST posts/{post}/publish",
+        "tags": [
+          "posts"
+        ],
+        "x-required-scope": "posts.publish",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "post",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency"
+          }
+        ]
+      }
+    },
+    "/posts/{post}/reject": {
+      "post": {
+        "summary": "POST posts/{post}/reject",
+        "tags": [
+          "posts"
+        ],
+        "x-required-scope": "posts.approve",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "post",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "comment": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "comment"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/posts/{post}/retry": {
+      "post": {
+        "summary": "POST posts/{post}/retry",
+        "tags": [
+          "posts"
+        ],
+        "x-required-scope": "posts.publish",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "post",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency"
+          }
+        ]
+      }
+    },
+    "/posts/{post}/schedule": {
+      "post": {
+        "summary": "POST posts/{post}/schedule",
+        "tags": [
+          "posts"
+        ],
+        "x-required-scope": "posts.publish",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "post",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "scheduled_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                },
+                "required": [
+                  "scheduled_at"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/posts/{post}/submit": {
+      "post": {
+        "summary": "POST posts/{post}/submit",
+        "tags": [
+          "posts"
+        ],
+        "x-required-scope": "posts.create",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "post",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency"
+          }
+        ]
+      }
+    },
+    "/posts/{post}/validation": {
+      "get": {
+        "summary": "GET posts/{post}/validation",
+        "tags": [
+          "posts"
+        ],
+        "x-required-scope": "posts.view",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "post",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      }
+    },
+    "/social-accounts": {
+      "get": {
+        "summary": "GET social-accounts",
+        "tags": [
+          "social-accounts"
+        ],
+        "x-required-scope": "accounts.view",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      },
+      "post": {
+        "summary": "POST social-accounts",
+        "tags": [
+          "social-accounts"
+        ],
+        "x-required-scope": "accounts.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Workspace"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency"
+          }
+        ]
+      }
+    },
+    "/social-accounts/{account}": {
+      "get": {
+        "summary": "GET social-accounts/{account}",
+        "tags": [
+          "social-accounts"
+        ],
+        "x-required-scope": "accounts.view",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "account",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      },
+      "patch": {
+        "summary": "PATCH social-accounts/{account}",
+        "tags": [
+          "social-accounts"
+        ],
+        "x-required-scope": "accounts.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "account",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      },
+      "delete": {
+        "summary": "DELETE social-accounts/{account}",
+        "tags": [
+          "social-accounts"
+        ],
+        "x-required-scope": "accounts.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "account",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ]
+      }
+    },
+    "/social-accounts/{account}/reconnect": {
+      "post": {
+        "summary": "POST social-accounts/{account}/reconnect",
+        "tags": [
+          "social-accounts"
+        ],
+        "x-required-scope": "accounts.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "account",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency"
+          }
+        ]
+      }
+    },
+    "/social-accounts/{account}/verify": {
+      "post": {
+        "summary": "POST social-accounts/{account}/verify",
+        "tags": [
+          "social-accounts"
+        ],
+        "x-required-scope": "accounts.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "account",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency"
+          }
+        ]
+      }
+    },
+    "/social-providers": {
+      "get": {
+        "summary": "GET social-providers",
+        "tags": [
+          "social-providers"
+        ],
+        "x-required-scope": "accounts.view",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/workspaces": {
+      "get": {
+        "summary": "GET workspaces",
+        "tags": [
+          "workspaces"
+        ],
+        "x-required-scope": "workspaces.view",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/workspaces/{workspace}": {
+      "get": {
+        "summary": "GET workspaces/{workspace}",
+        "tags": [
+          "workspaces"
+        ],
+        "x-required-scope": "workspaces.view",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKey": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "parameters": {
+      "Workspace": {
+        "name": "X-Workspace-Id",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "Idempotency": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "maxLength": 100
+        }
+      }
+    },
+    "responses": {
+      "Error": {
+        "description": "Erro",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "error": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "fields": {
+                      "type": "object"
+                    },
+                    "request_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              },
+              "required": [
+                "error"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

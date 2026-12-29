@@ -1,0 +1,42 @@
+import { chromium } from 'playwright-core'
+
+const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true })
+const page = await browser.newPage({ acceptDownloads: true })
+page.on('pageerror', error => console.log('PAGE ERROR', error.message))
+try {
+  await page.goto('http://localhost:8000/login')
+  await page.getByLabel('E-mail').fill('front.smoke.1798547249523@example.com')
+  await page.getByLabel('Senha', { exact: true }).fill('SenhaTeste123')
+  await page.getByRole('button', { name: 'Entrar' }).click()
+  await page.getByRole('heading', { name: 'Olá, Teste' }).waitFor()
+  await page.goto('http://localhost:8000/configuracoes/perfil')
+  await page.getByRole('heading', { name: 'Meus dados' }).waitFor()
+  const card = page.locator('.privacy-card')
+  await card.locator('input[name="export-password"]').fill('SenhaTeste123')
+  const downloadPromise = page.waitForEvent('download')
+  await card.getByRole('button', { name: 'Baixar meus dados' }).click()
+  const download = await downloadPromise
+  if (download.suggestedFilename() !== 'meus-dados.json') throw new Error('Download filename mismatch')
+  console.log('EXPORT OK', download.suggestedFilename())
+  await card.getByRole('button', { name: 'Excluir minha conta' }).click()
+  const dialog = page.locator('dialog[open]')
+  await dialog.locator('input[name="password"]').fill('SenhaTeste123')
+  await dialog.locator('input[type="checkbox"]').check()
+  await dialog.getByRole('button', { name: 'Confirmar exclusão' }).click()
+  await dialog.getByText('Transfira a propriedade ou exclua antes:', { exact: false }).waitFor()
+  console.log('SOLE OWNER OK')
+  await dialog.locator('.dialog-actions').getByRole('button', { name: 'Cancelar' }).click()
+  await page.goto('http://localhost:8000/configuracoes/organizacao')
+  await page.getByRole('heading', { name: 'Zona de perigo' }).waitFor()
+  await page.getByRole('button', { name: 'Excluir organização' }).click()
+  const orgDialog = page.locator('dialog[open]')
+  await orgDialog.locator('input[name="name"]').fill('nome errado')
+  await orgDialog.locator('input[name="password"]').fill('SenhaTeste123')
+  await orgDialog.locator('input[type="checkbox"]').check()
+  if (await orgDialog.getByRole('button', { name: 'Confirmar exclusão' }).isEnabled()) throw new Error('Confirmation should require exact organization name')
+  console.log('ORG CONFIRMATION OK')
+} catch (error) {
+  console.error(error)
+  console.error((await page.locator('body').innerText()).slice(0, 2000))
+  process.exitCode = 1
+} finally { await browser.close() }

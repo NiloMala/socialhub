@@ -1,0 +1,57 @@
+import { request } from './api'
+import type { Scope } from './modules'
+import type { AdminOrganization, AdminOverview, AiGeneration, AiKind, AiStatus, ApiData, ApiKeyCreated, ApiKeyList, ApiList, AuditLog, Billing, ContentTemplate, Dashboard, Notification, Plan, Post, PostEvent, PostInput, TargetValidation, WebhookCreated, WebhookDelivery, WebhookList } from './types'
+
+function params(input: Record<string, string | number | null | undefined>) { const search = new URLSearchParams(); Object.entries(input).forEach(([key, value]) => { if (value !== null && value !== undefined && value !== '') search.set(key, String(value)) }); const result = search.toString(); return result ? `?${result}` : '' }
+function scoped(scope: Scope) { return { organizationId: scope.organizationId, workspaceId: scope.workspaceId } }
+function org(scope: Scope) { return { organizationId: scope.organizationId } }
+
+export const operations = {
+  posts: (scope: Scope, filters: { status?: string; brand_id?: string; account_id?: string; search?: string; page?: number } = {}) => request<ApiList<Post>>(`/posts${params(filters)}`, scoped(scope)),
+  post: (scope: Scope, id: string) => request<ApiData<Post>>(`/posts/${id}`, scoped(scope)),
+  createPost: (scope: Scope, body: PostInput) => request<ApiData<Post>>('/posts', { ...scoped(scope), method: 'POST', body }),
+  updatePost: (scope: Scope, id: string, body: Partial<PostInput>) => request<ApiData<Post>>(`/posts/${id}`, { ...scoped(scope), method: 'PATCH', body }),
+  deletePost: (scope: Scope, id: string) => request<void>(`/posts/${id}`, { ...scoped(scope), method: 'DELETE' }),
+  duplicatePost: (scope: Scope, id: string) => request<ApiData<Post>>(`/posts/${id}/duplicate`, { ...scoped(scope), method: 'POST' }),
+  validation: (scope: Scope, id: string) => request<ApiData<TargetValidation[]>>(`/posts/${id}/validation`, scoped(scope)),
+  postEvents: (scope: Scope, id: string) => request<ApiData<PostEvent[]>>(`/posts/${id}/events`, scoped(scope)),
+  submitPost: (scope: Scope, id: string) => request<ApiData<Post>>(`/posts/${id}/submit`, { ...scoped(scope), method: 'POST' }),
+  approvePost: (scope: Scope, id: string) => request<ApiData<Post>>(`/posts/${id}/approve`, { ...scoped(scope), method: 'POST' }),
+  rejectPost: (scope: Scope, id: string, comment: string) => request<ApiData<Post>>(`/posts/${id}/reject`, { ...scoped(scope), method: 'POST', body: { comment } }),
+  templates: (scope: Scope) => request<ApiData<ContentTemplate[]>>('/content-templates', scoped(scope)),
+  createTemplate: (scope: Scope, body: { name: string; text: string }) => request<ApiData<ContentTemplate>>('/content-templates', { ...scoped(scope), method: 'POST', body }),
+  updateTemplate: (scope: Scope, id: string, body: { name: string; text: string }) => request<ApiData<ContentTemplate>>(`/content-templates/${id}`, { ...scoped(scope), method: 'PATCH', body }),
+  deleteTemplate: (scope: Scope, id: string) => request<void>(`/content-templates/${id}`, { ...scoped(scope), method: 'DELETE' }),
+  publishPost: (scope: Scope, id: string) => request<ApiData<Post>>(`/posts/${id}/publish`, { ...scoped(scope), method: 'POST' }),
+  schedulePost: (scope: Scope, id: string, scheduled_at: string) => request<ApiData<Post>>(`/posts/${id}/schedule`, { ...scoped(scope), method: 'POST', body: { scheduled_at } }),
+  cancelPost: (scope: Scope, id: string) => request<ApiData<Post>>(`/posts/${id}/cancel`, { ...scoped(scope), method: 'POST' }),
+  retryPost: (scope: Scope, id: string) => request<ApiData<Post>>(`/posts/${id}/retry`, { ...scoped(scope), method: 'POST' }),
+  calendar: (scope: Scope, from: string, to: string) => request<ApiData<Post[]>>(`/calendar${params({ from, to })}`, scoped(scope)),
+  importPosts: (scope: Scope, file: File, accountIds: string[]) => { const body = new FormData(); body.append('file', file); accountIds.forEach((id) => body.append('account_ids[]', id)); return request<ApiData<{ created: number }>>('/posts/import', { ...scoped(scope), method: 'POST', body }) },
+  dashboard: (scope: Scope, filters: { from?: string; to?: string; brand_id?: string; provider?: string } = {}) => request<ApiData<Dashboard>>(`/dashboard${params(filters)}`, scoped(scope)),
+  notifications: (scope: Scope, page = 1) => request<ApiList<Notification>>(`/notifications${params({ page })}`, org(scope)),
+  notificationCount: (scope: Scope) => request<ApiData<{ unread: number }>>('/notifications/count', org(scope)),
+  markNotificationRead: (scope: Scope, id: string) => request<void>(`/notifications/${id}/read`, { ...org(scope), method: 'POST' }),
+  markAllNotificationsRead: (scope: Scope) => request<void>('/notifications/read-all', { ...org(scope), method: 'POST' }),
+  aiStatus: (scope: Scope) => request<ApiData<AiStatus>>('/ai/status', org(scope)),
+  aiGenerations: (scope: Scope, filters: { brand_id?: string; page?: number; per_page?: number } = {}) => request<ApiList<AiGeneration>>(`/ai/generations${params(filters)}`, scoped(scope)),
+  generateAi: (scope: Scope, body: { brand_id: string; kind: AiKind; brief?: string; source_text?: string; language?: string; network?: string; variants: number }) => request<ApiData<AiGeneration>>('/ai/generations', { ...scoped(scope), method: 'POST', body }),
+  plans: () => request<ApiData<Plan[]>>('/plans'),
+  billing: (scope: Scope) => request<ApiData<Billing>>('/billing', org(scope)),
+  apiKeys: (scope: Scope) => request<ApiKeyList>('/api-keys', org(scope)),
+  createApiKey: (scope: Scope, body: { name: string; scopes: string[]; expires_in_days?: number }) => request<ApiData<ApiKeyCreated>>('/api-keys', { ...org(scope), method: 'POST', body }),
+  revokeApiKey: (scope: Scope, id: string) => request<void>(`/api-keys/${id}`, { ...org(scope), method: 'DELETE' }),
+  webhooks: (scope: Scope) => request<WebhookList>('/webhooks', org(scope)),
+  createWebhook: (scope: Scope, body: { url: string; events: string[] }) => request<ApiData<WebhookCreated>>('/webhooks', { ...org(scope), method: 'POST', body }),
+  updateWebhook: (scope: Scope, id: string, body: { url?: string; events?: string[]; active?: boolean }) => request<ApiData<WebhookCreated>>(`/webhooks/${id}`, { ...org(scope), method: 'PATCH', body }),
+  deleteWebhook: (scope: Scope, id: string) => request<void>(`/webhooks/${id}`, { ...org(scope), method: 'DELETE' }),
+  testWebhook: (scope: Scope, id: string) => request<ApiData<unknown>>(`/webhooks/${id}/test`, { ...org(scope), method: 'POST' }),
+  deliveries: (scope: Scope, id: string) => request<ApiData<WebhookDelivery[]>>(`/webhooks/${id}/deliveries`, org(scope)),
+  resendDelivery: (scope: Scope, id: string) => request<ApiData<unknown>>(`/webhook-deliveries/${id}/resend`, { ...org(scope), method: 'POST' }),
+  adminOverview: () => request<ApiData<AdminOverview>>('/admin/overview'),
+  adminOrganizations: (search = '', page = 1) => request<ApiList<AdminOrganization>>(`/admin/organizations${params({ search, page })}`),
+  adminSetSubscription: (id: string, body: { plan_id: string; status: string; trial_ends_at?: string | null; current_period_end?: string | null; grace_ends_at?: string | null }) => request<ApiData<unknown>>(`/admin/organizations/${id}/subscription`, { method: 'PUT', body }),
+  adminPlans: () => request<ApiData<Plan[]>>('/admin/plans'),
+  adminUpdatePlan: (id: string, body: Partial<Pick<Plan, 'name' | 'description' | 'price_cents' | 'currency' | 'public' | 'limits'>>) => request<ApiData<Plan>>(`/admin/plans/${id}`, { method: 'PATCH', body }),
+  auditLogs: (organization_id = '', page = 1) => request<ApiList<AuditLog>>(`/admin/audit-logs${params({ organization_id, page })}`),
+}

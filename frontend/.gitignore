@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.chrome-test/
+login-check.png
+login-mobile.png
+dashboard-mobile.png
+smoke-fail.png

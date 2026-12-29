@@ -1,0 +1,31 @@
+import { useState, type FormEvent } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { Link } from 'react-router-dom'
+import { Download, TrendingUp } from 'lucide-react'
+import { DataState, MutationNotice } from '../components/data'
+import { Button, Card } from '../components/ui'
+import { t } from '../i18n/pt-BR'
+import { downloadAnalytics, growth } from '../lib/growth'
+import { allBrands, type Scope } from '../lib/modules'
+import { useSession } from '../lib/session'
+
+const names: Record<string, string> = { likes: 'Curtidas', replies: 'Respostas', reposts: 'Reposts', quotes: 'Citações', bookmarks: 'Salvos', engagement: 'Engajamento', reach: 'Alcance', impressions: 'Impressões', views: 'Visualizações', clicks: 'Cliques' }
+function dayOffset(days: number) { const date = new Date(); date.setDate(date.getDate() + days); return date.toISOString().slice(0, 10) }
+function metric(value: number | null) { return value === null ? t.common.unavailable : new Intl.NumberFormat('pt-BR').format(value) }
+
+export function AnalyticsPage() {
+  const session = useSession()
+  const scope: Scope = { organizationId: session.organization?.id ?? '', workspaceId: session.workspace?.id }
+  const [inputs, setInputs] = useState({ from: dayOffset(-29), to: dayOffset(0), brand_id: '', provider: '' })
+  const [filters, setFilters] = useState(inputs)
+  const [exportError, setExportError] = useState<unknown>(null)
+  const [exporting, setExporting] = useState(false)
+  const report = useQuery({ queryKey: ['analytics', scope.organizationId, scope.workspaceId, filters], queryFn: () => growth.analytics(scope, filters), enabled: Boolean(scope.workspaceId && session.can('analytics.view')) })
+  const brands = useQuery({ queryKey: ['all-brands', scope.organizationId, scope.workspaceId], queryFn: () => allBrands(scope), enabled: Boolean(scope.workspaceId && session.can('brands.view')) })
+  const data = report.data?.data
+  if (!session.can('analytics.view')) return <div className="state-card"><h1>{t.common.noPermission}</h1></div>
+  if (!scope.workspaceId) return <div className="state-card"><h1>{t.workspaces.noAccess}</h1></div>
+  function submit(event: FormEvent) { event.preventDefault(); setFilters(inputs) }
+  async function exportCsv() { setExporting(true); setExportError(null); try { await downloadAnalytics(scope, filters) } catch (error) { setExportError(error) } finally { setExporting(false) } }
+  return <><div className="page-header"><div><h1>{t.analytics.title}</h1><p>{t.analytics.subtitle}</p></div><Button variant="secondary" busy={exporting} onClick={() => void exportCsv()}><Download size={16} />{t.analytics.export}</Button></div><MutationNotice error={exportError} /><form className="dashboard-filters" onSubmit={submit}><div className="field"><label htmlFor="analytics-from">{t.dashboardReal.from}</label><input id="analytics-from" type="date" value={inputs.from} onChange={(event) => setInputs({ ...inputs, from: event.target.value })} /></div><div className="field"><label htmlFor="analytics-to">{t.dashboardReal.to}</label><input id="analytics-to" type="date" value={inputs.to} onChange={(event) => setInputs({ ...inputs, to: event.target.value })} /></div><div className="field"><label htmlFor="analytics-brand">{t.accounts.brand}</label><select id="analytics-brand" value={inputs.brand_id} onChange={(event) => setInputs({ ...inputs, brand_id: event.target.value })}><option value="">{t.posts.allBrands}</option>{brands.data?.map((item) => <option value={item.id} key={item.id}>{item.name}</option>)}</select></div><div className="field"><label htmlFor="analytics-provider">{t.dashboardReal.allNetworks}</label><select id="analytics-provider" value={inputs.provider} onChange={(event) => setInputs({ ...inputs, provider: event.target.value })}><option value="">{t.dashboardReal.allNetworks}</option><option value="bluesky">Bluesky</option></select></div><Button type="submit" variant="secondary">{t.common.search}</Button></form><DataState loading={report.isPending} error={report.error} empty={!data} emptyTitle={t.common.unavailable} onRetry={() => report.refetch()}>{data && <><div className="dashboard-stat-grid"><Card className="stat-card"><TrendingUp size={19} /><span>{t.analytics.published}</span><strong>{data.posts_published}</strong></Card><Card className="stat-card"><TrendingUp size={19} /><span>{t.analytics.measured}</span><strong>{data.posts_measured}</strong></Card>{Object.entries(data.totals).map(([key, value]) => <Card className="stat-card" key={key}><TrendingUp size={19} /><span>{names[key] ?? key}</span><strong>{metric(value)}</strong></Card>)}</div><div className="dashboard-content-grid"><Card className="dashboard-section"><h2>{t.analytics.accounts}</h2>{data.accounts.length ? data.accounts.map((account) => <div className="analytic-row" key={account.account_id}><div><strong>{account.username}</strong><span>{account.provider}</span></div><div><strong>{metric(account.followers)}</strong><span>{t.analytics.followers}</span></div><div><strong>{metric(account.followers_growth)}</strong><span>{t.analytics.growth}</span></div></div>) : <p className="muted-copy">{t.analytics.noAccounts}</p>}</Card><Card className="dashboard-section"><h2>{t.analytics.bestHours}</h2>{data.best_hours?.length ? data.best_hours.map((hour) => <div className="analytic-row" key={hour.hour}><strong>{String(hour.hour).padStart(2, '0')}:00</strong><span>{hour.posts} {t.analytics.posts}</span><strong>{hour.average_engagement.toLocaleString('pt-BR')} {t.analytics.engagement}</strong></div>) : <p className="muted-copy">{t.analytics.bestHoursPending}</p>}</Card><Card className="dashboard-section"><h2>{t.analytics.topPosts}</h2>{data.top_posts.length ? data.top_posts.map((post, index) => <Link className="dashboard-link-row" to={`/publicacoes/${post.post_id}`} key={`${post.post_id}-${index}`}><div><strong>{post.text}</strong><span>{post.username} · {metric(post.engagement)} {t.analytics.engagement}</span></div></Link>) : <p className="muted-copy">{t.analytics.noPosts}</p>}</Card><Card className="dashboard-section"><h2>{t.analytics.unavailable}</h2>{data.unavailable.map((key) => <div className="analytic-row" key={key}><strong>{names[key] ?? key}</strong><span>{t.analytics.networkDoesNotReport}</span></div>)}</Card></div></>}</DataState></>
+}
