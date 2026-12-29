@@ -31,7 +31,7 @@ class MetaTest extends TestCase
         Http::fake([
             '*/oauth/access_token*' => Http::response(['access_token' => 'user-token']),
             '*/me/accounts*' => Http::response(['data' => [['id' => '100', 'name' => 'Loja Sol', 'access_token' => 'page-token']]]),
-            '*/100?*' => Http::response(['id' => '100', 'username' => 'lojasol', 'instagram_business_account' => ['id' => '200', 'username' => 'loja.sol']]),
+            '*/100?*' => Http::response(['id' => '100', 'username' => 'lojasol', 'picture' => ['data' => ['url' => 'https://foto.test/'.str_repeat('a', 700)]], 'instagram_business_account' => ['id' => '200', 'username' => 'loja.sol']]),
         ]);
         $owner = $this->makeUser();
         $organization = $this->makeOrganization($owner);
@@ -50,6 +50,8 @@ class MetaTest extends TestCase
         $accounts = $this->getJson('/api/v1/social-accounts', $headers)->assertOk();
         $this->assertStringNotContainsString('page-token', $accounts->getContent());
         $this->assertSame(['facebook', 'instagram'], SocialAccount::withoutGlobalScopes()->orderBy('provider')->pluck('provider')->all());
+
+        $this->assertGreaterThan(700, strlen(SocialAccount::withoutGlobalScopes()->where('provider', 'facebook')->value('avatar_url')));
 
         // O estado não vale duas vezes.
         $this->get('/auth/meta/callback?code=abc&state='.$query['state'])->assertRedirectContains('meta=erro');

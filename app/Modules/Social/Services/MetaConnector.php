@@ -57,7 +57,7 @@ class MetaConnector
                     'brand_id' => $brandId ?? $account->brand_id,
                     'auth_method' => 'oauth',
                     'display_name' => $name ? mb_substr($name, 0, 190) : null,
-                    'avatar_url' => is_string($avatar) && str_starts_with($avatar, 'https://') && strlen($avatar) <= 500 ? $avatar : null,
+                    'avatar_url' => is_string($avatar) && str_starts_with($avatar, 'https://') && strlen($avatar) <= 2000 ? $avatar : null,
                 ]);
 
                 try {
