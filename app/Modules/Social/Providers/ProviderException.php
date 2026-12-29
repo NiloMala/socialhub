@@ -22,6 +22,16 @@ class ProviderException extends ApiException
         return new self('provider_rate_limited', 'A rede pediu para aguardar antes de tentar de novo.', 429);
     }
 
+    public static function rejected(int $code): self
+    {
+        return new self('provider_rejected', 'A rede recusou o pedido'.($code ? " (código {$code})" : '').'. Confira o conteúdo e as permissões da conta.', 422);
+    }
+
+    public static function unconfirmed(): self
+    {
+        return new self('provider_unconfirmed', 'A rede não confirmou o envio. Confira a conta; para reenviar, aguarde 1 hora.', 502);
+    }
+
     public static function unavailable(): self
     {
         return new self('provider_unavailable', 'A rede não respondeu. Tente novamente.', 503);

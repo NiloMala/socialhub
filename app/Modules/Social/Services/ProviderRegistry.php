@@ -3,6 +3,9 @@
 namespace App\Modules\Social\Services;
 
 use App\Modules\Social\Providers\BlueskyProvider;
+use App\Modules\Social\Providers\FacebookProvider;
+use App\Modules\Social\Providers\InstagramProvider;
+use App\Modules\Social\Providers\MetaGraph;
 use App\Modules\Social\Providers\SocialProvider;
 use App\Modules\Social\Providers\TelegramProvider;
 use InvalidArgumentException;
@@ -10,7 +13,8 @@ use InvalidArgumentException;
 /** Redes conhecidas, implementações disponíveis e matriz de capacidades. */
 class ProviderRegistry
 {
-    private const PROVIDERS = ['bluesky' => BlueskyProvider::class, 'telegram' => TelegramProvider::class];
+    private const PROVIDERS = ['bluesky' => BlueskyProvider::class, 'telegram' => TelegramProvider::class,
+        'facebook' => FacebookProvider::class, 'instagram' => InstagramProvider::class];
 
     private const NAMES = [
         'bluesky' => 'Bluesky', 'instagram' => 'Instagram', 'facebook' => 'Facebook', 'tiktok' => 'TikTok',
@@ -59,11 +63,22 @@ class ProviderRegistry
                 ]);
             }
 
+            $meta = in_array($key, ['facebook', 'instagram'], true);
+
+            if ($meta) {
+                $capabilities = array_merge($capabilities, [
+                    'text' => 'supported', 'images' => 'supported', 'video' => 'planned',
+                    'carousel' => $key === 'instagram' ? 'supported' : 'planned',
+                    'scheduling' => 'supported', 'metrics' => 'planned', 'comments' => 'planned',
+                    'stories' => 'planned', 'reels' => 'planned', 'shorts' => 'unsupported',
+                ]);
+            }
+
             return [
                 'key' => $key,
                 'name' => $name,
-                'available' => isset(self::PROVIDERS[$key]),
-                'auth_method' => ['bluesky' => 'app_password', 'telegram' => 'bot_token'][$key] ?? null,
+                'available' => isset(self::PROVIDERS[$key]) && (! $meta || app(MetaGraph::class)->configured()),
+                'auth_method' => ['bluesky' => 'app_password', 'telegram' => 'bot_token', 'facebook' => 'oauth', 'instagram' => 'oauth'][$key] ?? null,
                 'capabilities' => $capabilities,
                 // app.bsky.feed.post e app.bsky.embed.images
                 'limits' => $key === 'telegram' ? [

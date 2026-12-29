@@ -2,8 +2,11 @@
 
 use App\Modules\Campaigns\Http\Controllers\RedirectController;
 use App\Modules\Identity\Http\Controllers\GoogleController;
+use App\Modules\Social\Http\Controllers\MetaAuthController;
+use App\Modules\Social\Services\TemporaryMedia;
 use App\Support\Http\SpaController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
 // Rotas do navegador são do React Router; as demais seguem para o Laravel.
 // Antes da rota da SPA, que captura todo o resto.
@@ -12,7 +15,17 @@ Route::get('r/{code}', RedirectController::class)->withoutMiddleware('web')->mid
 Route::middleware('throttle:20,1')->group(function () {
     Route::get('auth/google/redirect', [GoogleController::class, 'redirect']);
     Route::get('auth/google/callback', [GoogleController::class, 'callback']);
+    Route::get('auth/meta/callback', [MetaAuthController::class, 'callback']);
 });
+
+// Imagens temporárias que a Meta busca ao publicar; só com link assinado.
+Route::get('meta-media/{file}', function (string $file) {
+    $path = TemporaryMedia::DIRECTORY.'/'.$file;
+    abort_unless(Storage::disk(TemporaryMedia::DISK)->exists($path), 404);
+
+    return Storage::disk(TemporaryMedia::DISK)->response($path, headers: ['Content-Type' => 'image/jpeg']);
+})
+    ->where('file', '[A-Za-z0-9]{40}\.jpg')->middleware('signed')->withoutMiddleware('web')->name('meta.media');
 
 // Servida pelo Laravel para ser lida sem JavaScript (análise das plataformas).
 Route::get('privacidade', fn () => view('legal.privacy', [

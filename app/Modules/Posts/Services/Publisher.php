@@ -12,6 +12,7 @@ use App\Modules\Social\Providers\PublishContent;
 use App\Modules\Social\Providers\PublishResult;
 use App\Modules\Social\Services\AccountConnection;
 use App\Modules\Social\Services\ProviderRegistry;
+use App\Modules\Social\Services\TemporaryMedia;
 use App\Support\Http\ApiException;
 use Illuminate\Support\Facades\DB;
 use Throwable;
@@ -31,6 +32,7 @@ class Publisher
         private readonly ProviderRegistry $providers,
         private readonly PostContent $content,
         private readonly ImagePreparer $images,
+        private readonly TemporaryMedia $temporary,
     ) {}
 
     /** Coloca na fila os destinos ainda não publicados. */
@@ -104,24 +106,32 @@ class Publisher
             throw new ApiException('validation_failed', implode(' ', $errors), 422);
         }
 
-        $content = new PublishContent(
-            $this->content->finalText($post, $target),
-            $post->media->map(fn ($asset) => $this->images->prepare($asset))->values()->all(),
-        );
-        $provider = $this->providers->get($target->account->provider);
+        $network = $target->account->provider;
+        $meta = in_array($network, ['facebook', 'instagram'], true);
+        $images = $post->media->map(fn ($asset) => $meta
+            // Largura máxima do Instagram; os dois recebem JPEG.
+            ? $this->images->prepare($asset, 1440, jpegOnly: true)
+            : $this->images->prepare($asset))->values()->all();
+        $text = $this->content->finalText($post, $target);
+        $provider = $this->providers->get($network);
+        $deliver = function (array $images) use ($provider, $target, $text): PublishResult {
+            $content = new PublishContent($text, $images);
 
-        try {
-            return $provider->publish($this->connection->session($target->account), $target->record_key, $content);
-        } catch (ProviderException $e) {
-            if ($e->errorCode !== 'provider_auth_failed') {
-                throw $e;
+            try {
+                return $provider->publish($this->connection->session($target->account), $target->record_key, $content);
+            } catch (ProviderException $e) {
+                if ($e->errorCode !== 'provider_auth_failed') {
+                    throw $e;
+                }
             }
-        }
 
-        // Token de acesso vencido: renova uma vez.
-        $account = $this->connection->refresh($target->account);
+            // Token de acesso vencido: renova uma vez.
+            $account = $this->connection->refresh($target->account);
 
-        return $provider->publish($this->connection->session($account), $target->record_key, $content);
+            return $provider->publish($this->connection->session($account), $target->record_key, $content);
+        };
+
+        return $meta ? $this->temporary->share($images, $deliver) : $deliver($images);
     }
 
     private function fail(Post $post, PostTarget $target, string $code, string $message, bool $transient): void

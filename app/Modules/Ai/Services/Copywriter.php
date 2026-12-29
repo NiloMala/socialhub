@@ -23,7 +23,7 @@ class Copywriter
     ];
 
     /** Limite de texto da rede, em grafemas, quando há integração. */
-    private const NETWORK_LIMITS = ['bluesky' => 300, 'telegram' => 1024];
+    private const NETWORK_LIMITS = ['bluesky' => 300, 'telegram' => 1024, 'instagram' => 2200];
 
     public function __construct(private readonly TextGenerator $generator) {}
 

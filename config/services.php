@@ -20,6 +20,13 @@ return [
         'redirect' => rtrim((string) env('APP_URL'), '/').'/auth/google/callback',
     ],
 
+    'meta' => [
+        'app_id' => env('META_APP_ID'),
+        'app_secret' => env('META_APP_SECRET'),
+        'config_id' => env('META_LOGIN_CONFIG_ID'),
+        'redirect' => rtrim((string) env('APP_URL'), '/').'/auth/meta/callback',
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

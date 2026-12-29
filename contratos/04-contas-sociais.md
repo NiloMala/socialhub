@@ -139,3 +139,11 @@ Excluir um workspace com contas conectadas devolve `409 workspace_not_empty`.
 - `auth_method: "bot_token"`. O token é guardado criptografado e nunca volta na API.
 - Limites: texto até 4096 caracteres; com imagem, legenda até 1024; até 4 imagens. Sem métricas.
 - Erro `provider_unconfirmed` (502) na publicação: o Telegram não confirmou o envio. O sistema não reenvia sozinho; confira o canal.
+
+## Facebook e Instagram (acrescentado em 2026-12-29)
+
+- `POST /social-accounts/meta/start` `{ "brand_id": null, "consent": true }` → `{ "data": { "url" } }`. O front redireciona o navegador para essa URL.
+- A Meta volta em `/auth/meta/callback`, que conecta as Páginas autorizadas e os Instagram profissionais vinculados e redireciona para `/contas?meta=ok&contas=N` (`&limite=1` se o plano barrou alguma) ou `/contas?meta=erro`.
+- `auth_method: "oauth"`. Reconectar = repetir o fluxo. `available: false` enquanto `META_APP_ID`, `META_APP_SECRET` e `META_LOGIN_CONFIG_ID` não estiverem no servidor.
+- Instagram: exige imagem (até 4, JPEG gerado pelo servidor, proporção de 4:5 a 1,91:1), 2200 caracteres e 30 hashtags. Facebook: texto e no máximo 1 imagem. Sem métricas por enquanto.
+- Erros de publicação: `provider_rejected` (não repete) e `provider_unconfirmed` (não repete; conferir a conta).

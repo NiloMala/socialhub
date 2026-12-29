@@ -12,14 +12,14 @@ class ImagePreparer
     private const MAX_BYTES = 2_000_000;
 
     /** @return array{contents: string, mime: string, width: int, height: int, alt: string} */
-    public function prepare(MediaAsset $asset): array
+    public function prepare(MediaAsset $asset, int $maxSide = 2000, bool $jpegOnly = false): array
     {
         $original = Storage::disk($asset->disk)->get($asset->path)
             ?? throw new ApiException('media_missing', 'Um arquivo do post não foi encontrado.', 422);
         $alt = (string) $asset->alt_text;
 
         // GIF segue como está para não perder a animação.
-        if ($asset->mime === 'image/gif' && strlen($original) <= self::MAX_BYTES) {
+        if ($asset->mime === 'image/gif' && ! $jpegOnly && strlen($original) <= self::MAX_BYTES) {
             return ['contents' => $original, 'mime' => $asset->mime, 'width' => $asset->width, 'height' => $asset->height, 'alt' => $alt];
         }
 
@@ -36,7 +36,7 @@ class ImagePreparer
         $source = $this->orient($source, $asset->mime, $original);
         $width = imagesx($source);
         $height = imagesy($source);
-        $side = min(2000, max($width, $height));
+        $side = min($maxSide, max($width, $height));
 
         foreach ([[1.0, 90], [1.0, 80], [0.8, 80], [0.6, 75], [0.4, 70]] as [$scale, $quality]) {
             $ratio = min(1, $side * $scale / max($width, $height));

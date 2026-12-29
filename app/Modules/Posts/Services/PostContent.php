@@ -58,7 +58,28 @@ class PostContent
             if ($text === '' && $media->isEmpty()) {
                 $errors[] = 'Escreva um texto ou adicione uma imagem.';
             }
-            if ($target->account?->provider === 'telegram') {
+            if ($target->account?->provider === 'instagram') {
+                // Limites do guia de publicação do Instagram.
+                if ($media->isEmpty()) {
+                    $errors[] = 'O Instagram exige pelo menos uma imagem.';
+                }
+                if (mb_strlen($text) > 2200) {
+                    $errors[] = 'O texto passa de 2200 caracteres ('.mb_strlen($text).').';
+                }
+                if (preg_match_all('/#[\p{L}\p{N}_]+/u', $text) > 30) {
+                    $errors[] = 'No máximo 30 hashtags.';
+                }
+                if ($media->contains(fn ($m) => $m->kind === 'image' && $m->height && ($m->width / $m->height < 0.8 || $m->width / $m->height > 1.91))) {
+                    $errors[] = 'O Instagram aceita imagens entre 4:5 (retrato) e 1,91:1 (paisagem).';
+                }
+                if ($media->contains(fn ($m) => $m->kind === 'image' && $m->width < 320)) {
+                    $errors[] = 'As imagens precisam ter pelo menos 320 pixels de largura.';
+                }
+            } elseif ($target->account?->provider === 'facebook') {
+                if ($media->count() > 1) {
+                    $errors[] = 'No Facebook, por enquanto, só uma imagem por post.';
+                }
+            } elseif ($target->account?->provider === 'telegram') {
                 // sendMessage e legenda de mídia da Bot API.
                 $max = $media->isEmpty() ? 4096 : 1024;
                 if (mb_strlen($text) > $max) {

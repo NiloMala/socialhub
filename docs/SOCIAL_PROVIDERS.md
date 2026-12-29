@@ -34,3 +34,6 @@ Bot API (https://core.telegram.org/bots/api). Cada cliente usa o próprio bot; n
 | Pinterest | Página de níveis de acesso indisponível na consulta |
 | Google Business | Acesso por formulário; exige site da empresa |
 
+## Facebook e Instagram
+
+Login do Facebook para Empresas com configuração de token de usuário (`META_LOGIN_CONFIG_ID`), Graph API v27.0, `appsecret_proof` em todas as chamadas, tokens de Página criptografados. Imagens são entregues à Meta por link assinado em `/meta-media/`, apagado após o envio. **Ainda não testado com contas reais.** Pendente: várias imagens no Facebook, vídeo/Reels/Stories, métricas e verificação da empresa + App Review para atender clientes.

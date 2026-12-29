@@ -71,7 +71,7 @@ class SocialAccountController
         [$field, $method, $rules] = self::SECRETS[$provider] ?? self::SECRETS['bluesky'];
 
         $data = $request->validate([
-            'provider' => ['required', Rule::in($this->providers->available())],
+            'provider' => ['required', Rule::in(array_keys(self::SECRETS))],
             'identifier' => ['required', 'string', 'max:253'],
             $field => $rules,
             'brand_id' => ['sometimes', 'nullable', ...$this->brandRule()],
@@ -129,6 +129,9 @@ class SocialAccountController
     public function reconnect(Request $request, string $account): SocialAccountResource
     {
         $model = $this->query()->findOrFail($account);
+        if (! isset(self::SECRETS[$model->provider])) {
+            throw new ApiException('provider_auth_failed', 'Reconecte pelo botão do Facebook em "Conectar conta".', 422);
+        }
         [$field, , $rules] = self::SECRETS[$model->provider];
         $data = $request->validate([$field => $rules]);
 

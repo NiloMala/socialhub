@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\Social\Http\Controllers\MetaAuthController;
 use App\Modules\Social\Http\Controllers\SocialAccountController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,6 +15,7 @@ Route::middleware(['api-or-session', 'organization'])->group(function () {
 
         Route::middleware('permission:accounts.manage')->group(function () {
             Route::post('social-accounts', [SocialAccountController::class, 'store'])->middleware('throttle:social-connect');
+            Route::post('social-accounts/meta/start', [MetaAuthController::class, 'start'])->middleware('throttle:social-connect');
             Route::post('social-accounts/{account}/reconnect', [SocialAccountController::class, 'reconnect'])->middleware('throttle:social-connect');
             Route::post('social-accounts/{account}/verify', [SocialAccountController::class, 'verify'])->middleware('throttle:social-connect');
             Route::patch('social-accounts/{account}', [SocialAccountController::class, 'update']);

@@ -6,7 +6,6 @@ use Closure;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\Response;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 
 /**
@@ -16,6 +15,8 @@ use Illuminate\Support\Facades\Http;
  */
 class TelegramProvider implements SocialProvider
 {
+    use PublishesOnce;
+
     private const API = 'https://api.telegram.org';
 
     private const TOKEN = '/^\d{5,20}:[A-Za-z0-9_-]{30,100}$/D';
@@ -89,36 +90,16 @@ class TelegramProvider implements SocialProvider
 
     public function publish(ProviderSession $session, string $recordKey, PublishContent $content): PublishResult
     {
-        $key = 'telegram-post:'.$session->externalId.':'.$recordKey;
-
-        if (is_array($done = Cache::get($key))) {
-            return new PublishResult($done['id'], $done['url']);
-        }
-
-        // O Telegram não deduplica: uma tentativa sem resposta não pode ser repetida sozinha.
-        if (! Cache::add($key, 'sending', now()->addHour())) {
-            throw $this->unconfirmed();
-        }
-
-        try {
+        return $this->once("telegram-post:{$session->externalId}:{$recordKey}", function () use ($session, $content) {
             $message = $this->deliver($session, $content);
-        } catch (ProviderException $e) {
-            if ($e->errorCode !== 'provider_unconfirmed') {
-                Cache::forget($key); // recusa clara: nada foi publicado
-            }
+            $id = (int) ($message['message_id'] ?? 0);
+            $username = $message['chat']['username'] ?? null;
 
-            throw $e;
-        }
-
-        $id = (int) ($message['message_id'] ?? 0);
-        $username = $message['chat']['username'] ?? null;
-        $result = new PublishResult(
-            $session->externalId.':'.$id,
-            $username ? "https://t.me/{$username}/{$id}" : 'https://t.me/c/'.preg_replace('/^-100/', '', $session->externalId)."/{$id}",
-        );
-        Cache::put($key, ['id' => $result->externalId, 'url' => $result->url], now()->addDays(7));
-
-        return $result;
+            return new PublishResult(
+                $session->externalId.':'.$id,
+                $username ? "https://t.me/{$username}/{$id}" : 'https://t.me/c/'.preg_replace('/^-100/', '', $session->externalId)."/{$id}",
+            );
+        });
     }
 
     private function deliver(ProviderSession $session, PublishContent $content): array
@@ -167,7 +148,7 @@ class TelegramProvider implements SocialProvider
         try {
             $response = $request($http);
         } catch (ConnectionException) {
-            throw $sending ? $this->unconfirmed() : ProviderException::unavailable();
+            throw $sending ? ProviderException::unconfirmed() : ProviderException::unavailable();
         }
 
         if ($response->successful() && $response->json('ok') === true) {
@@ -178,17 +159,12 @@ class TelegramProvider implements SocialProvider
             $response->status() === 429 => ProviderException::rateLimited(),
             in_array($response->status(), [401, 404], true) => $this->authFailed(),
             in_array($response->status(), [400, 403], true) => new ProviderException('provider_account_unavailable', 'O Telegram recusou: confira o canal e se o bot é administrador.', 422),
-            default => $sending ? $this->unconfirmed() : ProviderException::unavailable(),
+            default => $sending ? ProviderException::unconfirmed() : ProviderException::unavailable(),
         };
     }
 
     private function authFailed(): ProviderException
     {
         return new ProviderException('provider_auth_failed', 'O Telegram recusou o token do bot.', 422);
-    }
-
-    private function unconfirmed(): ProviderException
-    {
-        return new ProviderException('provider_unconfirmed', 'O Telegram não confirmou o envio. Confira o canal; para reenviar, aguarde 1 hora.', 502);
     }
 }
