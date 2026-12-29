@@ -39,6 +39,8 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->prepend(AssignRequestId::class);
+        // Atrás da Cloudflare: IP e protocolo reais vêm dos cabeçalhos dela, e só dela.
+        $middleware->trustProxies(at: require __DIR__.'/../config/cloudflare.php');
         $middleware->statefulApi();
         $middleware->redirectGuestsTo('/login');
         $middleware->alias([
