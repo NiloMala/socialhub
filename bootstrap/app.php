@@ -67,5 +67,6 @@ return Application::configure(basePath: dirname(__DIR__))
             fn (Request $request) => $request->is('api/*', 'mcp') || $request->expectsJson(),
         );
         $exceptions->dontReport(ApiException::class);
+        $exceptions->dontFlash(['app_password', 'bot_token']);
         $exceptions->render(fn (Throwable $e, Request $request) => (new ApiExceptionRenderer)($e, $request));
     })->create();

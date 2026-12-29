@@ -58,8 +58,14 @@ class PostContent
             if ($text === '' && $media->isEmpty()) {
                 $errors[] = 'Escreva um texto ou adicione uma imagem.';
             }
-            // Limites de app.bsky.feed.post e app.bsky.embed.images.
-            if (grapheme_strlen($text) > 300) {
+            if ($target->account?->provider === 'telegram') {
+                // sendMessage e legenda de mídia da Bot API.
+                $max = $media->isEmpty() ? 4096 : 1024;
+                if (mb_strlen($text) > $max) {
+                    $errors[] = "O texto passa de {$max} caracteres (".mb_strlen($text).').';
+                }
+            } elseif (grapheme_strlen($text) > 300) {
+                // Limites de app.bsky.feed.post e app.bsky.embed.images.
                 $errors[] = 'O texto passa de 300 caracteres ('.grapheme_strlen($text).').';
             } elseif (strlen($text) > 3000) {
                 $errors[] = 'O texto passa de 3000 bytes.';

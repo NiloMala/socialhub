@@ -4,12 +4,13 @@ namespace App\Modules\Social\Services;
 
 use App\Modules\Social\Providers\BlueskyProvider;
 use App\Modules\Social\Providers\SocialProvider;
+use App\Modules\Social\Providers\TelegramProvider;
 use InvalidArgumentException;
 
 /** Redes conhecidas, implementações disponíveis e matriz de capacidades. */
 class ProviderRegistry
 {
-    private const PROVIDERS = ['bluesky' => BlueskyProvider::class];
+    private const PROVIDERS = ['bluesky' => BlueskyProvider::class, 'telegram' => TelegramProvider::class];
 
     private const NAMES = [
         'bluesky' => 'Bluesky', 'instagram' => 'Instagram', 'facebook' => 'Facebook', 'tiktok' => 'TikTok',
@@ -50,17 +51,27 @@ class ProviderRegistry
                 ]);
             }
 
+            if ($key === 'telegram') {
+                $capabilities = array_merge($capabilities, [
+                    'text' => 'supported', 'images' => 'supported', 'video' => 'planned', 'carousel' => 'supported',
+                    'scheduling' => 'supported', 'metrics' => 'unsupported', 'comments' => 'planned',
+                    'stories' => 'unsupported', 'reels' => 'unsupported', 'shorts' => 'unsupported',
+                ]);
+            }
+
             return [
                 'key' => $key,
                 'name' => $name,
                 'available' => isset(self::PROVIDERS[$key]),
-                'auth_method' => $bluesky ? 'app_password' : null,
+                'auth_method' => ['bluesky' => 'app_password', 'telegram' => 'bot_token'][$key] ?? null,
                 'capabilities' => $capabilities,
                 // app.bsky.feed.post e app.bsky.embed.images
-                'limits' => $bluesky ? [
+                'limits' => $key === 'telegram' ? [
+                    'text_max_graphemes' => 4096, 'caption_max' => 1024, 'images_max' => 4, 'image_max_bytes' => 2_000_000,
+                ] : ($bluesky ? [
                     'text_max_graphemes' => 300, 'text_max_bytes' => 3000,
                     'images_max' => 4, 'image_max_bytes' => 2_000_000,
-                ] : null,
+                ] : null),
             ];
         }, array_keys(self::NAMES), self::NAMES);
     }

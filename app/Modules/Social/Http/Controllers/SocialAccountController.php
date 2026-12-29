@@ -18,7 +18,11 @@ use Illuminate\Validation\Rule;
 
 class SocialAccountController
 {
-    private const APP_PASSWORD = ['required', 'string', 'regex:/^[a-z0-9]{4}(-[a-z0-9]{4}){3}$/D'];
+    /** Nome do campo secreto, forma de acesso e validação de cada rede. */
+    private const SECRETS = [
+        'bluesky' => ['app_password', 'app_password', ['required', 'string', 'regex:/^[a-z0-9]{4}(-[a-z0-9]{4}){3}$/D']],
+        'telegram' => ['bot_token', 'bot_token', ['required', 'string', 'regex:/^\d{5,20}:[A-Za-z0-9_-]{30,100}$/D']],
+    ];
 
     public function __construct(
         private readonly TenantContext $tenant,
@@ -63,15 +67,18 @@ class SocialAccountController
             $request->merge(['identifier' => ltrim(Str::lower(trim($request->input('identifier'))), '@')]);
         }
 
+        $provider = is_string($request->input('provider')) ? $request->input('provider') : '';
+        [$field, $method, $rules] = self::SECRETS[$provider] ?? self::SECRETS['bluesky'];
+
         $data = $request->validate([
             'provider' => ['required', Rule::in($this->providers->available())],
             'identifier' => ['required', 'string', 'max:253'],
-            'app_password' => self::APP_PASSWORD,
+            $field => $rules,
             'brand_id' => ['sometimes', 'nullable', ...$this->brandRule()],
             'consent' => ['required', 'accepted'],
         ]);
 
-        $session = $this->providers->get($data['provider'])->connect($data['identifier'], $data['app_password']);
+        $session = $this->providers->get($data['provider'])->connect($data['identifier'], $data[$field]);
 
         // Uma conta externa existe uma vez por organização.
         $account = SocialAccount::where('provider', $data['provider'])
@@ -88,7 +95,7 @@ class SocialAccountController
         $account->fill([
             'workspace_id' => $this->tenant->workspace()->id,
             'brand_id' => $data['brand_id'] ?? null,
-            'auth_method' => 'app_password',
+            'auth_method' => $method,
         ]);
 
         $this->connection->store($account, $session);
@@ -122,12 +129,13 @@ class SocialAccountController
     public function reconnect(Request $request, string $account): SocialAccountResource
     {
         $model = $this->query()->findOrFail($account);
-        $data = $request->validate(['app_password' => self::APP_PASSWORD]);
+        [$field, , $rules] = self::SECRETS[$model->provider];
+        $data = $request->validate([$field => $rules]);
 
-        $session = $this->providers->get($model->provider)->connect($model->external_id, $data['app_password']);
+        $session = $this->providers->get($model->provider)->connect($model->external_id, $data[$field]);
 
         if ($session->externalId !== $model->external_id) {
-            throw new ApiException('provider_auth_failed', 'A senha de app pertence a outra conta.', 422);
+            throw new ApiException('provider_auth_failed', 'A credencial pertence a outra conta.', 422);
         }
 
         $this->connection->store($model, $session);

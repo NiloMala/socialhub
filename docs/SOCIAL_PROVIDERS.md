@@ -15,3 +15,22 @@ Publicação: `com.atproto.repo.getRecord`, `uploadBlob` e `createRecord`, com c
 **Pendente:** migrar para OAuth (PAR, PKCE, DPoP e metadados do cliente em URL pública), que a documentação da atproto recomenda para aplicações com login próprio. Depende do domínio em produção.
 
 WoopSocial e demais redes: não implementados.
+
+## Telegram
+
+Bot API (https://core.telegram.org/bots/api). Cada cliente usa o próprio bot; não há aprovação de aplicativo. Texto e até 4 imagens. A API não deduplica envios: sem confirmação, o destino falha com `provider_unconfirmed` e não é reenviado sozinho. **Ainda não testado com um bot real.**
+
+## Demais redes: o que falta (documentação oficial lida em 2026-12-29)
+
+| Rede | Para publicar em nome de clientes |
+|---|---|
+| Facebook Páginas | App na Meta; `pages_manage_posts`, `pages_read_engagement`; análise do app |
+| Instagram | Conta profissional; `instagram_business_content_publish`; mídia em URL pública, só JPEG |
+| Threads | App com o caso de uso Threads; antes da análise, só contas cadastradas como testadoras |
+| LinkedIn | Produto "Share on LinkedIn" (`w_member_social`) para perfil; página de empresa exige Community Management API |
+| YouTube | `youtube.upload`; só vídeo; 100 envios/dia por projeto |
+| TikTok | Content Posting API; antes da auditoria os posts ficam privados |
+| X | Pago por uso: US$ 0,015 por post, US$ 0,20 com link |
+| Pinterest | Página de níveis de acesso indisponível na consulta |
+| Google Business | Acesso por formulário; exige site da empresa |
+

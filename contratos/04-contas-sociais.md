@@ -130,3 +130,12 @@ Excluir um workspace com contas conectadas devolve `409 workspace_not_empty`.
 ## Histórico
 
 - 2026-12-29 — Versão inicial.
+
+## Telegram (acrescentado em 2026-12-29)
+
+- `POST /social-accounts` com `provider: "telegram"`: `identifier` = `@canal` ou ID numérico do canal/grupo; `bot_token` = token do @BotFather (no lugar de `app_password`); `consent: true`.
+- O bot precisa ser administrador do canal com permissão para publicar.
+- `POST /social-accounts/{id}/reconnect`: `{ "bot_token": "..." }`.
+- `auth_method: "bot_token"`. O token é guardado criptografado e nunca volta na API.
+- Limites: texto até 4096 caracteres; com imagem, legenda até 1024; até 4 imagens. Sem métricas.
+- Erro `provider_unconfirmed` (502) na publicação: o Telegram não confirmou o envio. O sistema não reenvia sozinho; confira o canal.
