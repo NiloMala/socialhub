@@ -260,3 +260,12 @@ Use a estrutura da seção 28 do `prompt-mestre.md`. Neste contrato só funciona
 - 2026-12-29 — Versão inicial.
 - 2026-12-29 — `OrganizationMembership.all_workspaces` (contrato 03).
 - 2026-12-29 — Rotas `/termos` e `/privacidade`.
+
+## Entrar com Google (2026-12-29)
+
+- `GET /api/v1/auth/providers` → `{"data":{"google":true}}`. Mostrar o botão só quando `true`.
+- O botão é um link comum para `/auth/google/redirect` (navegação completa, não fetch).
+- Sucesso volta para `/painel`; usuário sem organização cai em `/organizacoes/nova`.
+- Falha volta para `/login?erro=google` ou `/login?erro=google_conta` (conta com este e-mail ainda não confirmada).
+- Junto do botão, informar que continuar implica aceitar os termos e a política.
+- Conta criada pelo Google não tem senha conhecida: "Esqueci a senha" define uma (necessária para exportar ou excluir dados).

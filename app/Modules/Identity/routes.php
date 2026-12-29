@@ -2,6 +2,7 @@
 
 use App\Modules\Identity\Http\Controllers\AuthController;
 use App\Modules\Identity\Http\Controllers\EmailVerificationController;
+use App\Modules\Identity\Http\Controllers\GoogleController;
 use App\Modules\Identity\Http\Controllers\MeController;
 use App\Modules\Identity\Http\Controllers\PasswordResetController;
 use App\Modules\Identity\Http\Controllers\SessionController;
@@ -10,6 +11,9 @@ use Illuminate\Support\Facades\Route;
 
 // Aberta a partir do e-mail, sem exigir login.
 Route::get('auth/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])->name('auth.email.verify');
+
+// Diz ao front quais formas de entrada estão configuradas.
+Route::get('auth/providers', fn () => ['data' => ['google' => GoogleController::enabled()]]);
 
 Route::middleware(RequireStatefulOrigin::class)->group(function () {
     Route::post('auth/register', [AuthController::class, 'register'])->middleware('throttle:register');

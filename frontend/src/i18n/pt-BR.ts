@@ -11,7 +11,7 @@ export const t = {
     tagline: 'Sua operação social começa aqui.',
     description: 'Organize marcas, equipes e conteúdo em um único lugar.',
     footer: 'Uma base para fazer mais com cada ideia.',
-    loginTitle: 'Bem-vindo de volta', loginSubtitle: 'Entre para continuar sua operação.', loginAction: 'Entrar', loginBusy: 'Entrando...', remember: 'Manter conectado',
+    or: 'ou', google: 'Continuar com Google', googleTerms: 'Ao continuar com o Google, você aceita os', and: 'e a', googleError: 'Não foi possível entrar com o Google. Tente novamente.', googleAccountError: 'Já existe uma conta com este e-mail. Entre com a senha e confirme o e-mail antes de usar o Google.', loginTitle: 'Bem-vindo de volta', loginSubtitle: 'Entre para continuar sua operação.', loginAction: 'Entrar', loginBusy: 'Entrando...', remember: 'Manter conectado',
     forgotLink: 'Esqueceu a senha?', noAccount: 'Ainda não tem uma conta?', registerLink: 'Criar conta',
     registerTitle: 'Crie seu espaço', registerSubtitle: 'Configure sua conta e sua primeira organização.', registerAction: 'Criar conta', registerBusy: 'Criando conta...',
     organizationName: 'Nome da organização', termsBefore: 'Li e aceito os', termsLink: 'termos de uso', termsMiddle: 'e a', privacyLink: 'política de privacidade', hasAccount: 'Já tem uma conta?', loginLink: 'Entrar',

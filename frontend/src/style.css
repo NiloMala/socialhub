@@ -67,3 +67,7 @@
 .breadcrumb strong{overflow:hidden;text-overflow:ellipsis}
 /* No celular, o nome ganha a propria linha em vez de ser espremido pelos valores. */
 .creator-row .resource-main{flex:1 1 170px}
+.google-login{display:flex;flex-direction:column;gap:11px;margin-top:14px;text-align:center}
+.google-or{font-size:11px;color:var(--muted)}
+.google-button{justify-content:center;text-decoration:none}
+.google-login small{font-size:11px;color:var(--muted);line-height:1.5}

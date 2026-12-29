@@ -65,6 +65,7 @@ export async function request<T>(path: string, options: RequestOptions = {}, ret
 
 export const api = {
   me: () => request<ApiData<Me>>('/me'),
+  authProviders: () => request<ApiData<{ google: boolean }>>('/auth/providers'),
   login: (body: { email: string; password: string; remember: boolean }) => request<ApiData<Me>>('/auth/login', { method: 'POST', body }),
   register: (body: { name: string; email: string; password: string; password_confirmation: string; organization_name: string; timezone: string; terms_accepted: true }) => request<ApiData<Me>>('/auth/register', { method: 'POST', body }),
   logout: () => request<void>('/auth/logout', { method: 'POST' }),
