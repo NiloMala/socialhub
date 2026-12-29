@@ -25,3 +25,11 @@ Deixe para o fim. Nada aqui trava o desenvolvimento.
 - [ ] Guardar no backup o `.env` da VPS (tem a `APP_KEY`) e `/root/socialhub-credenciais.txt`.
 - [ ] Ativar o backup do banco `socialhub` e de `storage/app`.
 - [ ] Repositório `NiloMala/socialhub` está público: tornar privado, se não for intencional.
+
+## Política de privacidade (publicada em /privacidade)
+
+- [ ] Ler e, se possível, pedir revisão jurídica.
+- [ ] Preencher `LEGAL_NAME` (razão social) e `LEGAL_DOCUMENT` (CNPJ) no `.env` da VPS e rodar `php artisan optimize`.
+- [ ] Acompanhar a caixa contato@socialhub.teatende.online (pedidos de titulares, prazo de 15 dias).
+- [ ] Termos de uso continuam provisórios.
+- [ ] Configurar backup; ao configurar, incluir na política o prazo de retenção dos backups.

@@ -14,6 +14,13 @@ return [
     // Versão dos termos aceita no cadastro. Mude ao publicar um texto novo.
     'terms_version' => env('TERMS_VERSION', 'rascunho'),
 
+    // Identificação mostrada na política de privacidade.
+    'legal' => [
+        'name' => env('LEGAL_NAME', 'AuroraTech'),
+        'document' => env('LEGAL_DOCUMENT'),
+        'email' => env('LEGAL_EMAIL', 'contato@socialhub.teatende.online'),
+    ],
+
     'retention' => [
         'audit_months' => (int) env('RETENTION_AUDIT_MONTHS', 12),
         'notification_days' => (int) env('RETENTION_NOTIFICATION_DAYS', 90),
