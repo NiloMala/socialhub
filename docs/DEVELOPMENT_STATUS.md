@@ -30,12 +30,14 @@ Atualizado em 2026-12-29.
 
 1. Validar com conta real: `php artisan social:check-bluesky` e uma publicação de ponta a ponta.
 2. Validar a IA com `ANTHROPIC_API_KEY`.
-3. Testar o front junto com o back.
+3. Testar publicação real na Bluesky pela interface.
 4. Rodar a suíte em MariaDB e criar um ambiente de homologação.
 5. Landing page e gateway de pagamento.
 6. Portal do creator, social inbox, tendências, imagem e vídeo por IA, social commerce.
 
 ## Testes realizados
+
+- 2026-12-29, front com back (SQLite, Chrome): 34 telas em 1440 px e 390 px e 16 fluxos pela interface. O front passou a ser mantido também pelo agente do back depois que o GPT ficou sem cota.
 
 - `composer test`: 60 testes em 15 pastas de `tests/Feature`, todos passando em SQLite.
 - Provedores externos (Bluesky, Claude, destinos de webhook) simulados.

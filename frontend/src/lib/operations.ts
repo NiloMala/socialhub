@@ -1,6 +1,6 @@
 import { request } from './api'
 import type { Scope } from './modules'
-import type { AdminOrganization, AdminOverview, AiGeneration, AiKind, AiStatus, ApiData, ApiKeyCreated, ApiKeyList, ApiList, AuditLog, Billing, ContentTemplate, Dashboard, Notification, Plan, Post, PostEvent, PostInput, TargetValidation, WebhookCreated, WebhookDelivery, WebhookList } from './types'
+import type { AdminOrganization, AdminOverview, AiGeneration, AiKind, AiStatus, ApiData, ApiKeyCreated, ApiKeyList, ApiList, AuditLog, Billing, ContentTemplate, Dashboard, Notification, Plan, Post, PostEvent, PostInput, TargetValidation, Webhook, WebhookCreated, WebhookDelivery, WebhookList } from './types'
 
 function params(input: Record<string, string | number | null | undefined>) { const search = new URLSearchParams(); Object.entries(input).forEach(([key, value]) => { if (value !== null && value !== undefined && value !== '') search.set(key, String(value)) }); const result = search.toString(); return result ? `?${result}` : '' }
 function scoped(scope: Scope) { return { organizationId: scope.organizationId, workspaceId: scope.workspaceId } }
@@ -43,7 +43,7 @@ export const operations = {
   revokeApiKey: (scope: Scope, id: string) => request<void>(`/api-keys/${id}`, { ...org(scope), method: 'DELETE' }),
   webhooks: (scope: Scope) => request<WebhookList>('/webhooks', org(scope)),
   createWebhook: (scope: Scope, body: { url: string; events: string[] }) => request<ApiData<WebhookCreated>>('/webhooks', { ...org(scope), method: 'POST', body }),
-  updateWebhook: (scope: Scope, id: string, body: { url?: string; events?: string[]; active?: boolean }) => request<ApiData<WebhookCreated>>(`/webhooks/${id}`, { ...org(scope), method: 'PATCH', body }),
+  updateWebhook: (scope: Scope, id: string, body: { url?: string; events?: string[]; active?: boolean }) => request<ApiData<Webhook>>(`/webhooks/${id}`, { ...org(scope), method: 'PATCH', body }),
   deleteWebhook: (scope: Scope, id: string) => request<void>(`/webhooks/${id}`, { ...org(scope), method: 'DELETE' }),
   testWebhook: (scope: Scope, id: string) => request<ApiData<unknown>>(`/webhooks/${id}/test`, { ...org(scope), method: 'POST' }),
   deliveries: (scope: Scope, id: string) => request<ApiData<WebhookDelivery[]>>(`/webhooks/${id}/deliveries`, org(scope)),

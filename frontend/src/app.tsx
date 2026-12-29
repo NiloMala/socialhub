@@ -39,6 +39,12 @@ const AdminOverviewPage = lazy(() => import('./pages/admin').then(({ AdminOvervi
 const AdminOrganizationsPage = lazy(() => import('./pages/admin').then(({ AdminOrganizationsPage }) => ({ default: AdminOrganizationsPage })))
 const AdminPlansPage = lazy(() => import('./pages/admin').then(({ AdminPlansPage }) => ({ default: AdminPlansPage })))
 const AdminAuditPage = lazy(() => import('./pages/admin').then(({ AdminAuditPage }) => ({ default: AdminAuditPage })))
+const AnalyticsPage = lazy(() => import('./pages/analytics').then(({ AnalyticsPage }) => ({ default: AnalyticsPage })))
+const AutomationsPage = lazy(() => import('./pages/automations').then(({ AutomationsPage }) => ({ default: AutomationsPage })))
+const CampaignsPage = lazy(() => import('./pages/campaigns').then(({ CampaignsPage }) => ({ default: CampaignsPage })))
+const CampaignDetailPage = lazy(() => import('./pages/campaigns').then(({ CampaignDetailPage }) => ({ default: CampaignDetailPage })))
+const CreatorsPage = lazy(() => import('./pages/creators').then(({ CreatorsPage }) => ({ default: CreatorsPage })))
+const CreatorDetailPage = lazy(() => import('./pages/creators').then(({ CreatorDetailPage }) => ({ default: CreatorDetailPage })))
 
 function AppGate() {
   const session = useSession()
@@ -83,6 +89,12 @@ function AppGate() {
       <Route path="/publicacoes/:id" element={<ComposerPage />} />
       <Route path="/templates" element={<TemplatesPage />} />
       <Route path="/calendario" element={<CalendarPage />} />
+      <Route path="/analytics" element={<AnalyticsPage />} />
+      <Route path="/automacoes" element={<AutomationsPage />} />
+      <Route path="/campanhas" element={<CampaignsPage />} />
+      <Route path="/campanhas/:id" element={<CampaignDetailPage />} />
+      <Route path="/creators" element={<CreatorsPage />} />
+      <Route path="/creators/:id" element={<CreatorDetailPage />} />
       <Route path="/estudio-ia" element={<AiPage />} />
       <Route path="/desenvolvedores/api" element={<ApiKeysPage />} />
       <Route path="/desenvolvedores/mcp" element={<McpPage />} />

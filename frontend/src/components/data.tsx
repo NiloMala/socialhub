@@ -21,7 +21,7 @@ export function Pager({ page, lastPage, onChange }: { page: number; lastPage: nu
 export function Dialog({ open, title, children, onClose, actions }: { open: boolean; title: string; children: ReactNode; onClose: () => void; actions?: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => { const dialog = ref.current; if (!dialog) return; if (open && !dialog.open) dialog.showModal(); if (!open && dialog.open) dialog.close() }, [open])
-  return <dialog ref={ref} className="dialog" onClose={onClose} onCancel={onClose}><div className="dialog-head"><h2>{title}</h2><button className="icon-button" aria-label={t.common.cancel} onClick={onClose}><X size={19} /></button></div><div className="dialog-body">{children}</div>{actions && <div className="dialog-actions">{actions}</div>}</dialog>
+  return <dialog ref={ref} className="dialog" onClose={onClose} onCancel={onClose}>{open && <><div className="dialog-head"><h2>{title}</h2><button className="icon-button" aria-label={t.common.cancel} onClick={onClose}><X size={19} /></button></div><div className="dialog-body">{children}</div>{actions && <div className="dialog-actions">{actions}</div>}</>}</dialog>
 }
 
 export function MutationNotice({ error, success }: { error: unknown; success?: string }) { return <>{success && <Alert tone="success">{success}</Alert>}{error && <Alert>{errorMessage(error)}{error instanceof ApiError && ['plan_limit_reached', 'subscription_inactive'].includes(error.code) && <Link className="alert-link" to="/configuracoes/assinatura">{t.billing.title}</Link>}{error instanceof ApiError && error.status >= 500 && error.requestId && <small className="request-id">{t.common.request}: {error.requestId}</small>}</Alert>}</> }

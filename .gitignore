@@ -30,3 +30,6 @@ Thumbs.db
 
 # Documento interno de infraestrutura (nao publicar)
 /VPS_AuroraTech_Padrao_Projetos.md
+
+# Roteiros locais de teste de navegador
+/frontend/.*.mjs

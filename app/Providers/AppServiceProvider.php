@@ -56,7 +56,8 @@ class AppServiceProvider extends ServiceProvider
 
         $by = fn (Request $request) => $request->user()?->getAuthIdentifier() ?? $request->ip();
 
-        RateLimiter::for('api', fn (Request $r) => Limit::perMinute(120)->by('api:'.$by($r)));
+        // O painel faz várias chamadas por tela; chaves de API mantêm o limite menor.
+        RateLimiter::for('api', fn (Request $r) => Limit::perMinute($r->bearerToken() ? 120 : 300)->by('api:'.$by($r)));
         RateLimiter::for('register', fn (Request $r) => Limit::perHour(10)->by('register:'.$r->ip()));
         RateLimiter::for('password', fn (Request $r) => Limit::perMinute(5)->by('password:'.$r->ip()));
         RateLimiter::for('verification', fn (Request $r) => Limit::perMinute(3)->by('verification:'.$by($r)));
