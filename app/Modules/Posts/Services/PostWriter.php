@@ -21,6 +21,7 @@ class PostWriter
         return Validator::make($input, [
             'brand_id' => ['sometimes', 'nullable', 'string', Rule::exists('brands', 'id')->where('workspace_id', $workspace)->whereNull('deleted_at')],
             'title' => ['sometimes', 'nullable', 'string', 'max:190'],
+            'format' => ['sometimes', Rule::in(['feed', 'story'])],
             'text' => [...$sometimes, 'present', 'nullable', 'string', 'max:5000'],
             'link' => ['sometimes', 'nullable', 'string', 'max:1000', 'url:http,https'],
             'utm' => ['sometimes', 'nullable', 'array:source,medium,campaign'],
@@ -37,7 +38,7 @@ class PostWriter
     public function save(Post $post, array $data): Post
     {
         return DB::transaction(function () use ($post, $data) {
-            $attributes = array_intersect_key($data, array_flip(['brand_id', 'title', 'link', 'utm']));
+            $attributes = array_intersect_key($data, array_flip(['brand_id', 'title', 'link', 'utm', 'format']));
 
             if (array_key_exists('text', $data)) {
                 $attributes['text'] = (string) $data['text'];

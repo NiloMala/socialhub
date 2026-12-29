@@ -23,9 +23,10 @@ Route::get('meta-media/{file}', function (string $file) {
     $path = TemporaryMedia::DIRECTORY.'/'.$file;
     abort_unless(Storage::disk(TemporaryMedia::DISK)->exists($path), 404);
 
-    return Storage::disk(TemporaryMedia::DISK)->response($path, headers: ['Content-Type' => 'image/jpeg']);
-})
-    ->where('file', '[A-Za-z0-9]{40}\.jpg')->middleware('signed')->withoutMiddleware('web')->name('meta.media');
+    return Storage::disk(TemporaryMedia::DISK)->response($path, headers: [
+        'Content-Type' => TemporaryMedia::TYPES[pathinfo($file, PATHINFO_EXTENSION)],
+    ]);
+})->where('file', '[A-Za-z0-9]{40}\.(jpg|mp4|mov)')->middleware('signed')->withoutMiddleware('web')->name('meta.media');
 
 // Servida pelo Laravel para ser lida sem JavaScript (análise das plataformas).
 Route::get('privacidade', fn () => view('legal.privacy', [

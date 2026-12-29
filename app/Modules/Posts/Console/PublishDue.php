@@ -32,7 +32,7 @@ class PublishDue extends Command
 
         $pending = $tenant->withoutTenant(function () {
             // Worker morreu no meio: volta à fila. A chave do registro impede duplicar.
-            PostTarget::where('status', 'processing')->where('updated_at', '<', now()->subMinutes(10))
+            PostTarget::where('status', 'processing')->where('updated_at', '<', now()->subMinutes(15))
                 ->update(['status' => 'queued', 'next_attempt_at' => now()]);
 
             // Novas tentativas e jobs perdidos (a margem evita disputar com o job recém-criado).

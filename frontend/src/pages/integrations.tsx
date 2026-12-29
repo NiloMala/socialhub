@@ -23,9 +23,10 @@ Não mostre o token em respostas, arquivos ou registros.
 1. GET /workspaces — guarde o id e envie o cabeçalho X-Workspace-Id nas próximas chamadas.
 2. GET /brands e GET /brands/{marca}/kit — siga o tom de voz e nunca use as palavras proibidas.
 3. GET /social-accounts — são os destinos possíveis.
-4. Para enviar uma imagem que você criou: POST /media (multipart/form-data, campo "file"; JPEG, PNG ou WebP até 10 MB; opcional "brand_id"). Guarde data.id.
+4. Para enviar uma imagem que você criou: POST /media (multipart/form-data, campo "file"; JPEG, PNG ou WebP até 10 MB; vídeo MP4 ou MOV até 100 MB; opcional "brand_id"). Guarde data.id.
 5. Para criar o rascunho: POST /posts (JSON) com
    {"brand_id":"...","title":"...","text":"...","media_ids":["..."],"targets":[{"account_id":"..."}]}
+   Para Story (só Facebook e Instagram), acrescente "format":"story" e use um único arquivo. Vídeo no feed do Instagram vira Reels.
 6. GET /posts/{id}/validation — corrija o que aparecer.
 ${canPublish ? `7. Para publicar agora: POST /posts/{id}/publish. Para agendar: POST /posts/{id}/schedule {"scheduled_at":"2027-01-15T10:00:00-03:00"}.
    Envie o cabeçalho Idempotency-Key (um valor único por publicação) e repita o mesmo valor se precisar tentar de novo, para não publicar duas vezes.

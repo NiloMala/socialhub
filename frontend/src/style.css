@@ -78,4 +78,5 @@
 .integration-code{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg,#0f172a0a);border:1px solid var(--line);border-radius:9px;padding:13px;font-size:11px;line-height:1.6;max-height:360px;overflow:auto;margin:0 0 12px}
 
 .provider-tag{display:inline-flex;align-items:center;gap:5px;vertical-align:middle}
-
+.post-media-list video{width:135px;height:75px;border-radius:8px;background:#000}
+.media-picker-item video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#000}

@@ -3,6 +3,7 @@
 namespace Tests\Feature\Social;
 
 use App\Modules\Social\Models\SocialAccount;
+use App\Modules\Social\Providers\FacebookProvider;
 use App\Modules\Social\Providers\InstagramProvider;
 use App\Modules\Social\Providers\ProviderException;
 use App\Modules\Social\Providers\PublishContent;
@@ -104,7 +105,7 @@ class MetaTest extends TestCase
         Storage::fake('local');
         $image = ['contents' => 'jpeg', 'mime' => 'image/jpeg', 'width' => 1, 'height' => 1, 'alt' => ''];
 
-        $url = app(TemporaryMedia::class)->share([$image], function (array $images) {
+        $url = app(TemporaryMedia::class)->share([$image], null, function (array $images) {
             $path = parse_url($images[0]['url'], PHP_URL_PATH);
             $this->get($images[0]['url'])->assertOk()->assertHeader('Content-Type', 'image/jpeg');
             $this->get($path)->assertForbidden();
@@ -114,5 +115,57 @@ class MetaTest extends TestCase
 
         $this->assertSame([], Storage::disk('local')->files('meta-temp'));
         $this->get($url)->assertNotFound();
+    }
+
+    public function test_video_becomes_a_reel_and_story_has_its_own_type(): void
+    {
+        Http::fake([
+            '*/200/media_publish' => Http::response(['id' => '900']),
+            '*/200/media' => Http::response(['id' => 'c1']),
+            '*/900?*' => Http::response(['permalink' => 'https://www.instagram.com/reel/xyz/']),
+            '*' => Http::response(['status_code' => 'FINISHED']),
+        ]);
+        $provider = app(InstagramProvider::class);
+        $session = $provider->session('200', 'loja.sol', 'page-token');
+        $video = ['disk' => 'local', 'path' => 'v.mp4', 'mime' => 'video/mp4', 'url' => 'https://exemplo.test/v.mp4'];
+
+        $provider->publish($session, 'r1', new PublishContent('Oi', [], $video));
+        $provider->publish($session, 's1', new PublishContent('Oi', [], $video, 'story'));
+
+        Http::assertSent(fn ($r) => ($r['media_type'] ?? null) === 'REELS' && $r['caption'] === 'Oi' && $r['video_url'] === $video['url']);
+        Http::assertSent(fn ($r) => ($r['media_type'] ?? null) === 'STORIES' && ! isset($r['caption']));
+    }
+
+    public function test_facebook_video_story_publishes_only_at_the_end(): void
+    {
+        Http::fake([
+            'https://rupload.facebook.com/*' => Http::response(['success' => true]),
+            '*/100/video_stories' => Http::sequence()
+                ->push(['video_id' => '55', 'upload_url' => 'https://rupload.facebook.com/video-upload/v27.0/55'])
+                ->push(['success' => true, 'post_id' => '777']),
+            '*/55?*' => Http::response(['status' => ['uploading_phase' => ['status' => 'complete']]]),
+        ]);
+        $provider = app(FacebookProvider::class);
+        $video = ['disk' => 'local', 'path' => 'v.mp4', 'mime' => 'video/mp4', 'url' => 'https://exemplo.test/v.mp4'];
+
+        $result = $provider->publish($provider->session('100', 'x', 'page-token'), 'k', new PublishContent('', [], $video, 'story'));
+
+        $this->assertSame('777', $result->externalId);
+        Http::assertSent(fn ($r) => $r->hasHeader('file_url', $video['url']) && $r->hasHeader('Authorization', 'OAuth page-token'));
+    }
+
+    public function test_metrics_skip_posts_the_network_no_longer_returns(): void
+    {
+        Http::fake([
+            '*/1?*' => Http::response(['like_count' => 5, 'comments_count' => 2]),
+            '*/2?*' => Http::response(['error' => ['code' => 100]], 400),
+        ]);
+        $provider = app(InstagramProvider::class);
+
+        $metrics = $provider->postMetrics($provider->session('200', 'x', 'page-token'), ['1', '2']);
+
+        $this->assertSame([1], array_keys($metrics));
+        $this->assertSame(5, $metrics['1']['likes']);
+        $this->assertNull($metrics['1']['reposts']);
     }
 }

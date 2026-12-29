@@ -99,7 +99,7 @@ class PostController
             'workspace_id' => $source->workspace_id, 'created_by' => $request->user()->id, 'published_at' => null,
         ]), [
             'brand_id' => $source->brand_id, 'title' => $source->title, 'text' => $source->text,
-            'link' => $source->link, 'utm' => $source->utm,
+            'link' => $source->link, 'utm' => $source->utm, 'format' => $source->format,
             'media_ids' => $source->media->pluck('id')->all(),
             'targets' => $source->targets->map(fn ($t) => ['account_id' => $t->social_account_id, 'text' => $t->text])->all(),
         ]);

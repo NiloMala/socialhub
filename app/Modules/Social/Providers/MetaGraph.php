@@ -15,6 +15,8 @@ class MetaGraph
 
     public const BASE = 'https://graph.facebook.com/'.self::VERSION;
 
+    public const VIDEO_BASE = 'https://graph-video.facebook.com/'.self::VERSION;
+
     private const RATE_LIMIT_CODES = [4, 17, 32, 613, 80001, 80002];
 
     public function configured(): bool
@@ -32,6 +34,17 @@ class MetaGraph
     public function post(string $path, #[\SensitiveParameter] string $token, array $data, bool $publishing = false): array
     {
         return $this->send(fn (PendingRequest $http) => $http->asForm()->post($path, $data + $this->auth($token)), $publishing);
+    }
+
+    /** Pede à Meta que baixe o arquivo para o endereço de envio que ela mesma informou. */
+    public function uploadFromUrl(string $uploadUrl, #[\SensitiveParameter] string $token, string $fileUrl): void
+    {
+        // O token só vai para o servidor de envio da própria Meta.
+        if (! str_starts_with($uploadUrl, 'https://rupload.facebook.com/')) {
+            throw ProviderException::unavailable();
+        }
+
+        $this->send(fn (PendingRequest $http) => $http->withHeaders(['Authorization' => 'OAuth '.$token, 'file_url' => $fileUrl])->post($uploadUrl), false);
     }
 
     /** Troca o código do login pelo token de usuário de longa duração. */

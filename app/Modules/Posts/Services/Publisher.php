@@ -108,14 +108,17 @@ class Publisher
 
         $network = $target->account->provider;
         $meta = in_array($network, ['facebook', 'instagram'], true);
-        $images = $post->media->map(fn ($asset) => $meta
+        $asset = $post->media->firstWhere('kind', 'video');
+        $video = $asset ? ['disk' => $asset->disk, 'path' => $asset->path, 'mime' => $asset->mime] : null;
+        $images = $post->media->where('kind', 'image')->values()->map(fn ($asset) => $meta
             // Largura máxima do Instagram; os dois recebem JPEG.
-            ? $this->images->prepare($asset, 1440, jpegOnly: true)
-            : $this->images->prepare($asset))->values()->all();
+            ? $this->images->prepare($asset, $post->format === 'story' ? 1920 : 1440, jpegOnly: true)
+            : $this->images->prepare($asset))->all();
         $text = $this->content->finalText($post, $target);
+        $format = $post->format;
         $provider = $this->providers->get($network);
-        $deliver = function (array $images) use ($provider, $target, $text): PublishResult {
-            $content = new PublishContent($text, $images);
+        $deliver = function (array $images, ?array $video) use ($provider, $target, $text, $format): PublishResult {
+            $content = new PublishContent($text, $images, $video, $format);
 
             try {
                 return $provider->publish($this->connection->session($target->account), $target->record_key, $content);
@@ -131,7 +134,7 @@ class Publisher
             return $provider->publish($this->connection->session($account), $target->record_key, $content);
         };
 
-        return $meta ? $this->temporary->share($images, $deliver) : $deliver($images);
+        return $meta ? $this->temporary->share($images, $video, $deliver) : $deliver($images, null);
     }
 
     private function fail(Post $post, PostTarget $target, string $code, string $message, bool $transient): void

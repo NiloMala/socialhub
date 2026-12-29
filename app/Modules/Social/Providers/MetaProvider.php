@@ -2,6 +2,8 @@
 
 namespace App\Modules\Social\Providers;
 
+use Closure;
+
 /** Base das redes da Meta. A conexão é por OAuth (MetaAuthController), não por senha. */
 abstract class MetaProvider implements SocialProvider
 {
@@ -26,6 +28,29 @@ abstract class MetaProvider implements SocialProvider
     public function session(string $id, string $username, #[\SensitiveParameter] string $token): ProviderSession
     {
         return new ProviderSession($id, mb_substr($username, 0, 190), $token, $id.'|'.$token, MetaGraph::BASE);
+    }
+
+    /** @param Closure(string): array $fetch Um post que a Meta não devolve (apagado, Story vencido) fica de fora. */
+    protected function eachPost(array $externalIds, Closure $fetch): array
+    {
+        $metrics = [];
+
+        foreach (array_slice($externalIds, 0, 100) as $id) {
+            try {
+                $metrics[$id] = $fetch((string) $id);
+            } catch (ProviderException $e) {
+                if ($e->errorCode !== 'provider_rejected') {
+                    throw $e;
+                }
+            }
+        }
+
+        return $metrics;
+    }
+
+    protected function count(mixed $value): ?int
+    {
+        return is_int($value) && $value >= 0 ? $value : null;
     }
 
     /** O perfil é gravado na conexão. */

@@ -19,6 +19,7 @@ class PostResource extends JsonResource
             'id' => $this->id,
             'brand_id' => $this->brand_id,
             'title' => $this->title,
+            'format' => $this->format,
             'text' => $this->text,
             'link' => $this->link,
             'utm' => $this->utm ?: null,

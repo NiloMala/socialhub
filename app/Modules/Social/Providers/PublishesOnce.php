@@ -12,11 +12,18 @@ use Illuminate\Support\Facades\Cache;
  */
 trait PublishesOnce
 {
+    protected function published(string $key): ?PublishResult
+    {
+        $done = Cache::get($key);
+
+        return is_array($done) ? new PublishResult($done['id'], $done['url']) : null;
+    }
+
     /** @param Closure(): PublishResult $send */
     protected function once(string $key, Closure $send): PublishResult
     {
-        if (is_array($done = Cache::get($key))) {
-            return new PublishResult($done['id'], $done['url']);
+        if ($done = $this->published($key)) {
+            return $done;
         }
 
         if (! Cache::add($key, 'sending', now()->addHour())) {

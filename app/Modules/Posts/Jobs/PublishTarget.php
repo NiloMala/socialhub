@@ -15,7 +15,8 @@ class PublishTarget implements ShouldQueue
 
     public int $tries = 1;
 
-    public int $timeout = 300;
+    /** Vídeo pode levar vários minutos para a rede processar. */
+    public int $timeout = 600;
 
     public function __construct(public readonly string $organizationId, public readonly string $targetId) {}
 

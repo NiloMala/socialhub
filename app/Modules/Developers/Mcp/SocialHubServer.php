@@ -23,6 +23,7 @@ class SocialHubServer extends Server
             'link' => $s->string(),
             'brand_id' => $s->string(),
             'media_ids' => $s->array()->items($s->string()),
+            'format' => $s->string()->enum(['feed', 'story'])->description('story: só Facebook e Instagram, com um arquivo.'),
             'targets' => $s->array()->description('Contas de destino.')->items($s->object([
                 'account_id' => $s->string()->required(),
                 'text' => $s->string()->description('Texto só para esta conta.'),

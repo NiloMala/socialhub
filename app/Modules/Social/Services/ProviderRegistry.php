@@ -67,10 +67,10 @@ class ProviderRegistry
 
             if ($meta) {
                 $capabilities = array_merge($capabilities, [
-                    'text' => 'supported', 'images' => 'supported', 'video' => 'planned',
+                    'text' => 'supported', 'images' => 'supported', 'video' => 'supported',
                     'carousel' => $key === 'instagram' ? 'supported' : 'planned',
-                    'scheduling' => 'supported', 'metrics' => 'planned', 'comments' => 'planned',
-                    'stories' => 'planned', 'reels' => 'planned', 'shorts' => 'unsupported',
+                    'scheduling' => 'supported', 'metrics' => 'supported', 'comments' => 'planned',
+                    'stories' => 'supported', 'reels' => $key === 'instagram' ? 'supported' : 'planned', 'shorts' => 'unsupported',
                 ]);
             }
 

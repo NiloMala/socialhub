@@ -58,10 +58,32 @@ class PostContent
             if ($text === '' && $media->isEmpty()) {
                 $errors[] = 'Escreva um texto ou adicione uma imagem.';
             }
-            if ($target->account?->provider === 'instagram') {
+            $network = $target->account?->provider;
+            $meta = in_array($network, ['facebook', 'instagram'], true);
+            $videos = $media->where('kind', 'video')->count();
+
+            if ($videos > 0 && ! $meta) {
+                $errors[] = 'Vídeo ainda só é publicado no Facebook e no Instagram.';
+            }
+            if ($videos > 0 && $media->count() > 1) {
+                $errors[] = 'Publique um vídeo sozinho, sem outros arquivos.';
+            }
+
+            if ($post->format === 'story') {
+                if (! $meta) {
+                    $errors[] = 'Stories só existem no Facebook e no Instagram.';
+                } elseif ($media->count() !== 1) {
+                    $errors[] = 'O Story leva exatamente uma imagem ou um vídeo.';
+                } elseif ($media->first()->kind === 'image' && $media->first()->height && $media->first()->width / $media->first()->height > 0.6) {
+                    $warnings[] = 'O ideal para Stories é o formato vertical 9:16.';
+                }
+                if ($text !== '') {
+                    $warnings[] = 'O texto não aparece no Story: coloque-o na imagem ou no vídeo.';
+                }
+            } elseif ($network === 'instagram') {
                 // Limites do guia de publicação do Instagram.
                 if ($media->isEmpty()) {
-                    $errors[] = 'O Instagram exige pelo menos uma imagem.';
+                    $errors[] = 'O Instagram exige uma imagem ou um vídeo.';
                 }
                 if (mb_strlen($text) > 2200) {
                     $errors[] = 'O texto passa de 2200 caracteres ('.mb_strlen($text).').';
@@ -69,15 +91,16 @@ class PostContent
                 if (preg_match_all('/#[\p{L}\p{N}_]+/u', $text) > 30) {
                     $errors[] = 'No máximo 30 hashtags.';
                 }
-                if ($media->contains(fn ($m) => $m->kind === 'image' && $m->height && ($m->width / $m->height < 0.8 || $m->width / $m->height > 1.91))) {
+                $images = $media->where('kind', 'image');
+                if ($images->contains(fn ($m) => $m->height && ($m->width / $m->height < 0.8 || $m->width / $m->height > 1.91))) {
                     $errors[] = 'O Instagram aceita imagens entre 4:5 (retrato) e 1,91:1 (paisagem).';
                 }
-                if ($media->contains(fn ($m) => $m->kind === 'image' && $m->width < 320)) {
+                if ($images->contains(fn ($m) => $m->width < 320)) {
                     $errors[] = 'As imagens precisam ter pelo menos 320 pixels de largura.';
                 }
-            } elseif ($target->account?->provider === 'facebook') {
+            } elseif ($network === 'facebook') {
                 if ($media->count() > 1) {
-                    $errors[] = 'No Facebook, por enquanto, só uma imagem por post.';
+                    $errors[] = 'No Facebook, por enquanto, só um arquivo por post.';
                 }
             } elseif ($target->account?->provider === 'telegram') {
                 // sendMessage e legenda de mídia da Bot API.
@@ -90,9 +113,6 @@ class PostContent
                 $errors[] = 'O texto passa de 300 caracteres ('.grapheme_strlen($text).').';
             } elseif (strlen($text) > 3000) {
                 $errors[] = 'O texto passa de 3000 bytes.';
-            }
-            if ($media->contains('kind', 'video')) {
-                $errors[] = 'Publicação de vídeo ainda não é suportada.';
             }
             if ($media->count() > 4) {
                 $errors[] = 'No máximo 4 imagens.';
