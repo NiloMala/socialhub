@@ -31,7 +31,7 @@ Atualizado em 2026-12-29.
 1. Validar com conta real: `php artisan social:check-bluesky` e uma publicação de ponta a ponta.
 2. Validar a IA com `ANTHROPIC_API_KEY`.
 3. Testar o front junto com o back.
-4. Rodar a suíte em MariaDB e implantar em homologação.
+4. Rodar a suíte em MariaDB e criar um ambiente de homologação.
 5. Landing page e gateway de pagamento.
 6. Portal do creator, social inbox, tendências, imagem e vídeo por IA, social commerce.
 
@@ -61,7 +61,7 @@ Atualizado em 2026-12-29.
 - Upload direto para S3 não implementado; o disco `s3` não foi testado.
 - Limites de plano não usam trava: criações simultâneas podem passar um pouco do limite.
 - A Bluesky não informa alcance, impressões nem visualizações: aparecem como indisponíveis.
-- Não testado em MariaDB nem implantado.
+- Publicado em https://socialhub.teatende.online em 2026-12-29 (MariaDB 10.11: migrations aplicadas; a suíte de testes continua rodando só em SQLite).
 
 ## Arquivos
 

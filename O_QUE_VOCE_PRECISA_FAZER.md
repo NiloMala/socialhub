@@ -13,13 +13,12 @@ Deixe para o fim. Nada aqui trava o desenvolvimento.
 - [ ] Próxima rede social. Se for Instagram/Facebook, criar o aplicativo na Meta cedo, porque a análise demora.
 
 ## Providenciar
-- [ ] Termos de uso e política de privacidade (texto jurídico). Ao publicar, definir `TERMS_VERSION` no `.env`.
-- [ ] Domínio, SMTP e armazenamento S3 (ou só o disco da VPS).
+- [ ] Termos de uso e política de privacidade (texto jurídico). Ao publicar, definir `TERMS_VERSION` no `.env`. **O cadastro já está aberto.**
+- [ ] Armazenamento S3 (hoje usa o disco da VPS).
 
-## Implantar (ver docs/DEPLOYMENT.md)
-- [ ] Banco MariaDB, `.env`, worker no Supervisor, cron do agendador, limites de upload, extensão `gd`.
-- [ ] Cadastrar-se e rodar `php artisan admin:grant SEU_EMAIL`.
-- [ ] Guardar a `APP_KEY` no backup.
-
-## Recomendado
-- [ ] Autorizar o Git na pasta (histórico, já que dois agentes mexem nela).
+## Produção: https://socialhub.teatende.online (publicado em 2026-12-29)
+- [x] Banco, `.env`, fila, cron, SSL, DNS do e-mail.
+- [ ] Cadastrar-se no site e pedir o `admin:grant` para o seu e-mail.
+- [ ] Guardar no backup o `.env` da VPS (tem a `APP_KEY`) e `/root/socialhub-credenciais.txt`.
+- [ ] Ativar o backup do banco `socialhub` e de `storage/app`.
+- [ ] Repositório `NiloMala/socialhub` está público: tornar privado, se não for intencional.
