@@ -13,6 +13,7 @@ Deixe para o fim. Nada aqui trava o desenvolvimento.
 - [ ] Próxima rede social. Se for Instagram/Facebook, criar o aplicativo na Meta cedo, porque a análise demora.
 
 ## Providenciar
+- [ ] Muse dos clientes: cada um conecta o próprio em **Integrações** (token). Não é preciso chave do Muse no servidor.
 - [ ] Login com Google: criar o cliente OAuth no Google Cloud (retorno `https://socialhub.teatende.online/auth/google/callback`) e pôr `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET` no `.env` da VPS; depois `php artisan optimize`.
 - [ ] Redes: criar o aplicativo na Meta (Facebook e Instagram).
 - [ ] Termos de uso e política de privacidade (texto jurídico). Ao publicar, definir `TERMS_VERSION` no `.env`. **O cadastro já está aberto.**

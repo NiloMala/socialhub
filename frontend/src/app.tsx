@@ -29,6 +29,7 @@ const PostsPage = lazy(() => import('./pages/posts').then(({ PostsPage }) => ({ 
 const TemplatesPage = lazy(() => import('./pages/posts').then(({ TemplatesPage }) => ({ default: TemplatesPage })))
 const ComposerPage = lazy(() => import('./pages/composer').then(({ ComposerPage }) => ({ default: ComposerPage })))
 const CalendarPage = lazy(() => import('./pages/calendar').then(({ CalendarPage }) => ({ default: CalendarPage })))
+const IntegrationsPage = lazy(() => import('./pages/integrations').then(({ IntegrationsPage }) => ({ default: IntegrationsPage })))
 const AiPage = lazy(() => import('./pages/ai').then(({ AiPage }) => ({ default: AiPage })))
 const ApiKeysPage = lazy(() => import('./pages/developers').then(({ ApiKeysPage }) => ({ default: ApiKeysPage })))
 const McpPage = lazy(() => import('./pages/developers').then(({ McpPage }) => ({ default: McpPage })))
@@ -95,6 +96,7 @@ function AppGate() {
       <Route path="/campanhas/:id" element={<CampaignDetailPage />} />
       <Route path="/creators" element={<CreatorsPage />} />
       <Route path="/creators/:id" element={<CreatorDetailPage />} />
+      <Route path="/integracoes" element={<IntegrationsPage />} />
       <Route path="/estudio-ia" element={<AiPage />} />
       <Route path="/desenvolvedores/api" element={<ApiKeysPage />} />
       <Route path="/desenvolvedores/mcp" element={<McpPage />} />

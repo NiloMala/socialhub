@@ -73,3 +73,6 @@
 .google-login small{font-size:11px;color:var(--muted);line-height:1.5}
 .ai-image-result{display:flex;flex-direction:column;gap:11px;margin-top:14px}
 .ai-image-result img{max-width:100%;max-height:420px;object-fit:contain;border-radius:10px;border:1px solid var(--line)}
+.integration-guide{margin-top:18px}
+.integration-guide ol{margin:0 0 14px;padding-left:18px;font-size:12px;line-height:1.8}
+.integration-code{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg,#0f172a0a);border:1px solid var(--line);border-radius:9px;padding:13px;font-size:11px;line-height:1.6;max-height:360px;overflow:auto;margin:0 0 12px}
