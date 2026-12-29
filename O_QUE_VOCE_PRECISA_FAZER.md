@@ -31,5 +31,5 @@ Deixe para o fim. Nada aqui trava o desenvolvimento.
 - [ ] Ler e, se possível, pedir revisão jurídica.
 - [ ] Preencher `LEGAL_NAME` (razão social) e `LEGAL_DOCUMENT` (CNPJ) no `.env` da VPS e rodar `php artisan optimize`.
 - [ ] Acompanhar a caixa contato@socialhub.teatende.online (pedidos de titulares, prazo de 15 dias).
-- [ ] Termos de uso continuam provisórios.
+- [ ] Termos de uso publicados em /termos: confirmar idade mínima (18), limite de responsabilidade (valor pago em 12 meses) e foro.
 - [ ] Configurar backup; ao configurar, incluir na política o prazo de retenção dos backups.

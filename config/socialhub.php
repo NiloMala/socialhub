@@ -12,7 +12,7 @@ return [
     ],
 
     // Versão dos termos aceita no cadastro. Mude ao publicar um texto novo.
-    'terms_version' => env('TERMS_VERSION', 'rascunho'),
+    'terms_version' => env('TERMS_VERSION', '2026-12-29'),
 
     // Identificação mostrada na política de privacidade.
     'legal' => [

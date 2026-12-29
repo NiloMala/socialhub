@@ -17,4 +17,11 @@ class PrivacyPolicyTest extends TestCase
             ->assertSee('id="exclusao"', false)
             ->assertDontSee('CNPJ');
     }
+
+    public function test_terms_are_public_and_versioned(): void
+    {
+        $this->get('/termos')->assertOk()->assertSee('Termos de Uso')->assertSee('Lei e foro');
+
+        $this->assertSame('2026-12-29', config('socialhub.terms_version'));
+    }
 }

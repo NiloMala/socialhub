@@ -21,6 +21,8 @@ Route::get('privacidade', fn () => view('legal.privacy', [
     'notificationDays' => config('socialhub.retention.notification_days'),
 ]))->withoutMiddleware('web');
 
+Route::get('termos', fn () => view('legal.terms', config('socialhub.legal')))->withoutMiddleware('web');
+
 Route::get('/{path?}', SpaController::class)
     ->where('path', '^(?!(?:api|sanctum|storage|spa|up)(?:/|$)).*$')
     ->withoutMiddleware('web');
