@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('link', 255)->nullable();
             $table->timestamp('read_at')->nullable();
             $table->timestamp('created_at')->nullable();
-            $table->index(['organization_id', 'user_id', 'read_at', 'created_at']);
+            $table->index(['organization_id', 'user_id', 'read_at', 'created_at'], 'app_notifications_inbox_index');
         });
     }
 
