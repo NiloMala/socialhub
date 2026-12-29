@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Modules\Ai\Services;
+
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
+
+/** Meta Model API (modelos Muse). Referência: https://dev.meta.ai/docs */
+class MuseClient
+{
+    public function configured(): bool
+    {
+        return filled(config('ai.muse.api_key'));
+    }
+
+    /** @throws AiException */
+    public function post(string $path, array $body): array
+    {
+        try {
+            $response = Http::baseUrl((string) config('ai.muse.base_url'))
+                ->withToken((string) config('ai.muse.api_key'))
+                ->timeout((int) config('ai.timeout'))
+                ->acceptJson()
+                ->post($path, $body);
+        } catch (ConnectionException) {
+            throw new AiException('ai_failed', 'Não foi possível falar com o serviço de IA.');
+        }
+
+        if ($response->successful()) {
+            return (array) $response->json();
+        }
+
+        // Só status e código de erro vão para o log: nada do pedido nem da chave.
+        $code = (string) $response->json('error.code');
+        Log::warning('IA (Muse): falha na chamada.', ['status' => $response->status(), 'code' => $code]);
+
+        throw match (true) {
+            $code === 'content_policy_violation' => new AiException('ai_refused', 'O pedido foi recusado pelo serviço de IA. Reformule o texto.', 422),
+            in_array($response->status(), [401, 403], true) => new AiException('ai_not_configured', 'O serviço de IA não está configurado corretamente.', 503),
+            $response->status() === 429 => new AiException('ai_busy', 'O serviço de IA está sobrecarregado. Tente de novo em instantes.', 503),
+            default => new AiException('ai_failed', 'Não foi possível gerar agora.'),
+        };
+    }
+}

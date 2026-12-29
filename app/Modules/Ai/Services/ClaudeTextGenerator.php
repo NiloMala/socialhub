@@ -13,26 +13,6 @@ use Psr\Http\Client\ClientInterface;
 
 class ClaudeTextGenerator implements TextGenerator
 {
-    private const SCHEMA = [
-        'type' => 'object',
-        'properties' => [
-            'variants' => [
-                'type' => 'array',
-                'items' => [
-                    'type' => 'object',
-                    'properties' => [
-                        'text' => ['type' => 'string'],
-                        'hashtags' => ['type' => 'array', 'items' => ['type' => 'string']],
-                    ],
-                    'required' => ['text', 'hashtags'],
-                    'additionalProperties' => false,
-                ],
-            ],
-        ],
-        'required' => ['variants'],
-        'additionalProperties' => false,
-    ];
-
     /** $transporter só é usado nos testes. */
     public function __construct(private readonly ?ClientInterface $transporter = null) {}
 
@@ -56,7 +36,7 @@ class ClaudeTextGenerator implements TextGenerator
                 messages: [['role' => 'user', 'content' => $prompt]],
                 outputConfig: [
                     'effort' => config('ai.effort'),
-                    'format' => ['type' => 'json_schema', 'schema' => self::SCHEMA],
+                    'format' => ['type' => 'json_schema', 'schema' => Variants::SCHEMA],
                 ],
                 // Se o modelo recusar, a própria API tenta um modelo alternativo.
                 fallbacks: 'default',
@@ -86,16 +66,7 @@ class ClaudeTextGenerator implements TextGenerator
             }
         }
 
-        $data = $stop === 'end_turn' ? json_decode($text, true) : null;
-        $variants = [];
-        foreach ((array) ($data['variants'] ?? []) as $variant) {
-            if (is_string($variant['text'] ?? null) && trim($variant['text']) !== '') {
-                $variants[] = [
-                    'text' => trim($variant['text']),
-                    'hashtags' => array_values(array_filter((array) ($variant['hashtags'] ?? []), 'is_string')),
-                ];
-            }
-        }
+        $variants = $stop === 'end_turn' ? Variants::parse($text) : [];
 
         if ($variants === []) {
             throw new AiException('ai_failed', 'A resposta da IA veio incompleta. Tente de novo.', 502, ...$usage);

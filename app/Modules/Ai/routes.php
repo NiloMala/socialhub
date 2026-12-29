@@ -10,5 +10,7 @@ Route::prefix('ai')->middleware(['api-or-session', 'organization'])->group(funct
         Route::get('generations', [AiController::class, 'index'])->middleware('permission:posts.view');
         Route::post('generations', [AiController::class, 'store'])
             ->middleware(['permission:posts.create', 'throttle:ai']);
+        Route::post('images', [AiController::class, 'image'])
+            ->middleware(['permission:posts.create', 'permission:media.manage', 'throttle:ai']);
     });
 });

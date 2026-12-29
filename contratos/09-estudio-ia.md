@@ -75,3 +75,8 @@ Lista paginada das gerações concluídas, da mais nova para a mais antiga.
 - [ ] Texto gerado exibido como texto puro (nunca como HTML).
 - [ ] Alertas de limite e palavra proibida visíveis.
 - [ ] Sem geração automática ao abrir a tela.
+## Muse (Meta) — 2026-12-29
+
+- `GET /ai/status` traz também `providers[{id: claude|muse, configured}]` e `images{configured, formats}`.
+- `POST /ai/generations` aceita `provider` opcional (`claude` ou `muse`).
+- `POST /ai/images` `{brand_id, prompt, format: square|portrait|story|landscape}` → `201 {data: {id, media}}`. A imagem entra na biblioteca de mídia. Exige `posts.create` e `media.manage`; conta na cota mensal.

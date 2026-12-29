@@ -1,6 +1,6 @@
 import { request } from './api'
 import type { Scope } from './modules'
-import type { AdminOrganization, AdminOverview, AiGeneration, AiKind, AiStatus, ApiData, ApiKeyCreated, ApiKeyList, ApiList, AuditLog, Billing, ContentTemplate, Dashboard, Notification, Plan, Post, PostEvent, PostInput, TargetValidation, Webhook, WebhookCreated, WebhookDelivery, WebhookList } from './types'
+import type { AdminOrganization, AdminOverview, AiGeneration, AiImage, AiKind, AiStatus, ImageFormat, ApiData, ApiKeyCreated, ApiKeyList, ApiList, AuditLog, Billing, ContentTemplate, Dashboard, Notification, Plan, Post, PostEvent, PostInput, TargetValidation, Webhook, WebhookCreated, WebhookDelivery, WebhookList } from './types'
 
 function params(input: Record<string, string | number | null | undefined>) { const search = new URLSearchParams(); Object.entries(input).forEach(([key, value]) => { if (value !== null && value !== undefined && value !== '') search.set(key, String(value)) }); const result = search.toString(); return result ? `?${result}` : '' }
 function scoped(scope: Scope) { return { organizationId: scope.organizationId, workspaceId: scope.workspaceId } }
@@ -35,7 +35,8 @@ export const operations = {
   markAllNotificationsRead: (scope: Scope) => request<void>('/notifications/read-all', { ...org(scope), method: 'POST' }),
   aiStatus: (scope: Scope) => request<ApiData<AiStatus>>('/ai/status', org(scope)),
   aiGenerations: (scope: Scope, filters: { brand_id?: string; page?: number; per_page?: number } = {}) => request<ApiList<AiGeneration>>(`/ai/generations${params(filters)}`, scoped(scope)),
-  generateAi: (scope: Scope, body: { brand_id: string; kind: AiKind; brief?: string; source_text?: string; language?: string; network?: string; variants: number }) => request<ApiData<AiGeneration>>('/ai/generations', { ...scoped(scope), method: 'POST', body }),
+  generateAi: (scope: Scope, body: { brand_id: string; kind: AiKind; brief?: string; source_text?: string; language?: string; network?: string; provider?: string; variants: number }) => request<ApiData<AiGeneration>>('/ai/generations', { ...scoped(scope), method: 'POST', body }),
+  generateImage: (scope: Scope, body: { brand_id: string; prompt: string; format: ImageFormat }) => request<ApiData<AiImage>>('/ai/images', { ...scoped(scope), method: 'POST', body }),
   plans: () => request<ApiData<Plan[]>>('/plans'),
   billing: (scope: Scope) => request<ApiData<Billing>>('/billing', org(scope)),
   apiKeys: (scope: Scope) => request<ApiKeyList>('/api-keys', org(scope)),

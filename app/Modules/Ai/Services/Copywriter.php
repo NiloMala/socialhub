@@ -46,34 +46,13 @@ class Copywriter
 
     public function generate(Organization $organization, Brand $brand, string $userId, array $input): AiGeneration
     {
-        if (! $this->generator->configured()) {
-            throw new ApiException('ai_not_configured', 'A geração por IA ainda não foi configurada.', 503);
-        }
-
-        app(PlanLimits::class)->assertActive($organization->id);
-
-        // A linha "pending" reserva a cota antes da chamada paga.
-        $generation = DB::transaction(function () use ($organization, $brand, $userId, $input) {
-            Organization::query()->whereKey($organization->id)->lockForUpdate()->first();
-
-            if ($this->used(now()->startOfMonth()) >= $this->limit($organization)) {
-                throw new ApiException('ai_quota_exceeded', 'O limite mensal de gerações foi atingido.', 422);
-            }
-
-            return AiGeneration::create([
-                'workspace_id' => $brand->workspace_id,
-                'brand_id' => $brand->id,
-                'user_id' => $userId,
-                'kind' => $input['kind'],
-                'status' => 'pending',
-                'input' => $input,
-            ]);
-        });
+        $generator = $this->generatorFor($input['provider'] ?? null);
+        $generation = $this->reserve($organization, $brand, $userId, $input);
 
         set_time_limit((int) config('ai.timeout') * 2 + 30);
 
         try {
-            $result = $this->generator->generate($this->system(), $this->prompt($brand, $input));
+            $result = $generator->generate($this->system(), $this->prompt($brand, $input));
         } catch (AiException $e) {
             $generation->update([
                 'status' => 'failed',
@@ -115,6 +94,50 @@ class Copywriter
         ]);
 
         return $generation;
+    }
+
+    /** A linha "pending" reserva a cota antes da chamada paga. */
+    public function reserve(Organization $organization, Brand $brand, string $userId, array $input): AiGeneration
+    {
+        app(PlanLimits::class)->assertActive($organization->id);
+
+        return DB::transaction(function () use ($organization, $brand, $userId, $input) {
+            Organization::query()->whereKey($organization->id)->lockForUpdate()->first();
+
+            if ($this->used(now()->startOfMonth()) >= $this->limit($organization)) {
+                throw new ApiException('ai_quota_exceeded', 'O limite mensal de gerações foi atingido.', 422);
+            }
+
+            return AiGeneration::create([
+                'workspace_id' => $brand->workspace_id,
+                'brand_id' => $brand->id,
+                'user_id' => $userId,
+                'kind' => $input['kind'],
+                'status' => 'pending',
+                'input' => $input,
+            ]);
+        });
+    }
+
+    /** @return array<string, TextGenerator> */
+    public function providers(): array
+    {
+        return ['claude' => $this->generator, 'muse' => app(MuseTextGenerator::class)];
+    }
+
+    /** Sem escolha do usuário, usa o provedor padrão ou o primeiro configurado. */
+    private function generatorFor(?string $provider): TextGenerator
+    {
+        $providers = $this->providers();
+        $order = $provider ? [$provider] : [config('ai.default_provider'), 'claude', 'muse'];
+
+        foreach ($order as $id) {
+            if (isset($providers[$id]) && $providers[$id]->configured()) {
+                return $providers[$id];
+            }
+        }
+
+        throw new ApiException('ai_not_configured', 'A geração por IA ainda não foi configurada.', 503);
     }
 
     private function limit(Organization $organization): int
