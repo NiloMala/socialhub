@@ -62,8 +62,8 @@ class PostContent
             $meta = in_array($network, ['facebook', 'instagram'], true);
             $videos = $media->where('kind', 'video')->count();
 
-            if ($videos > 0 && ! $meta) {
-                $errors[] = 'Vídeo ainda só é publicado no Facebook e no Instagram.';
+            if ($videos > 0 && ! $meta && $network !== 'threads') {
+                $errors[] = 'Vídeo ainda só é publicado no Facebook, no Instagram e no Threads.';
             }
             if ($videos > 0 && $media->count() > 1) {
                 $errors[] = 'Publique um vídeo sozinho, sem outros arquivos.';
@@ -101,6 +101,14 @@ class PostContent
             } elseif ($network === 'facebook') {
                 if ($media->count() > 1) {
                     $errors[] = 'No Facebook, por enquanto, só um arquivo por post.';
+                }
+            } elseif ($network === 'threads') {
+                // 500 caracteres; emoji conta pelos bytes.
+                $length = mb_strlen($text);
+                preg_match_all('/[\x{2600}-\x{27BF}\x{1F000}-\x{1FAFF}]/u', $text, $emojis);
+                $length += strlen(implode('', $emojis[0])) - count($emojis[0]);
+                if ($length > 500) {
+                    $errors[] = "O texto passa de 500 caracteres ({$length}).";
                 }
             } elseif ($network === 'linkedin') {
                 // A documentação não informa o limite; 3000 é o do compositor do LinkedIn.

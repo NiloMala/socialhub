@@ -35,6 +35,12 @@ return [
         'version' => env('LINKEDIN_VERSION', '202611'),
     ],
 
+    'threads' => [
+        'app_id' => env('THREADS_APP_ID'),
+        'app_secret' => env('THREADS_APP_SECRET'),
+        'redirect' => rtrim((string) env('APP_URL'), '/').'/auth/threads/callback',
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

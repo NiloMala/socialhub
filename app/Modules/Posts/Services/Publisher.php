@@ -107,7 +107,7 @@ class Publisher
         }
 
         $network = $target->account->provider;
-        $meta = in_array($network, ['facebook', 'instagram'], true);
+        $meta = in_array($network, ['facebook', 'instagram', 'threads'], true);
         $asset = $post->media->firstWhere('kind', 'video');
         $video = $asset ? ['disk' => $asset->disk, 'path' => $asset->path, 'mime' => $asset->mime] : null;
         $images = $post->media->where('kind', 'image')->values()->map(fn ($asset) => $meta

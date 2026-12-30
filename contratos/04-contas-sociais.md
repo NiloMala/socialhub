@@ -157,3 +157,8 @@ Devolve a conta. Conectar, verificar e desconectar continuam exigindo `accounts.
 
 `POST /api/v1/social-accounts/linkedin/start` `{brand_id, consent}` devolve `{url}`; o retorno cai em `/contas?rede=linkedin&meta=ok|erro`.
 Perfil pessoal, texto (até 3000) e até 4 imagens. A autorização vale 60 dias. A tela já está pronta.
+
+## Threads (acrescentado em 2026-12-29)
+
+`POST /api/v1/social-accounts/threads/start` `{brand_id, consent}` devolve `{url}`; retorno em `/contas?rede=threads&meta=ok|erro`.
+Texto até 500, até 4 imagens ou um vídeo. **Falta o botão na tela** (hoje só trata Meta e LinkedIn).

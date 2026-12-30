@@ -9,6 +9,7 @@ use App\Modules\Developers\Http\Middleware\AuthenticateApi;
 use App\Modules\Posts\Console\PublishDue;
 use App\Modules\Privacy\Console\PruneData;
 use App\Modules\Social\Console\CheckBluesky;
+use App\Modules\Social\Console\RefreshTokens;
 use App\Modules\Tenancy\Http\Middleware\RequirePermission;
 use App\Modules\Tenancy\Http\Middleware\ResolveOrganization;
 use App\Modules\Tenancy\Http\Middleware\ResolveWorkspace;
@@ -29,9 +30,10 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
-    ->withCommands([CheckBluesky::class, PublishDue::class, DeliverDue::class, GrantAdmin::class, PruneData::class, RunDue::class, Collect::class])
+    ->withCommands([CheckBluesky::class, PublishDue::class, DeliverDue::class, GrantAdmin::class, PruneData::class, RunDue::class, Collect::class, RefreshTokens::class])
     ->withSchedule(function (Schedule $schedule): void {
         $schedule->command('data:prune')->daily();
+        $schedule->command('social:refresh-tokens')->daily();
         $schedule->command('analytics:collect')->everySixHours();
         $schedule->command('automations:run-due')->everyMinute()->withoutOverlapping(10);
         $schedule->command('posts:publish-due')->everyMinute()->withoutOverlapping(10);

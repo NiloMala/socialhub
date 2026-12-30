@@ -3,9 +3,10 @@
 namespace App\Modules\Social\Http\Controllers;
 
 use App\Modules\Social\Models\SocialAccount;
-use App\Modules\Social\Providers\LinkedInProvider;
+use App\Modules\Social\Providers\ConnectsByOAuth;
 use App\Modules\Social\Providers\ProviderException;
 use App\Modules\Social\Services\AccountConnection;
+use App\Modules\Social\Services\ProviderRegistry;
 use App\Modules\Tenancy\Enums\Permission;
 use App\Modules\Tenancy\Models\OrganizationMember;
 use App\Modules\Tenancy\Models\Workspace;
@@ -19,13 +20,17 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
-class LinkedInAuthController
+/** Conexão das redes em que a pessoa autoriza lá e volta com um código (LinkedIn e Threads). */
+class OAuthController
 {
-    public function __construct(private readonly TenantContext $tenant, private readonly LinkedInProvider $provider) {}
+    public const NETWORKS = 'linkedin|threads';
 
-    public function start(Request $request): JsonResponse
+    public function __construct(private readonly TenantContext $tenant, private readonly ProviderRegistry $providers) {}
+
+    public function start(Request $request, string $network): JsonResponse
     {
-        abort_unless($this->provider->configured(), 404);
+        $provider = $this->provider($network);
+        abort_unless($provider->configured(), 404);
 
         $data = $request->validate([
             'brand_id' => ['sometimes', 'nullable', 'string', Rule::exists('brands', 'id')
@@ -34,21 +39,21 @@ class LinkedInAuthController
         ]);
 
         $state = Str::random(40);
-        Cache::put('linkedin-oauth:'.$state, [
+        Cache::put($network.'-oauth:'.$state, [
             'user_id' => $request->user()->id,
             'organization_id' => $this->tenant->organization()->id,
             'workspace_id' => $this->tenant->workspace()->id,
             'brand_id' => $data['brand_id'] ?? null,
         ], now()->addMinutes(10));
 
-        return new JsonResponse(['data' => ['url' => $this->provider->authorizeUrl($state)]]);
+        return new JsonResponse(['data' => ['url' => $provider->authorizeUrl($state)]]);
     }
 
-    public function callback(Request $request, AccountConnection $connection): RedirectResponse
+    public function callback(Request $request, AccountConnection $connection, string $network): RedirectResponse
     {
-        $back = fn (string $query) => redirect(config('socialhub.frontend_url').'/contas?rede=linkedin&'.$query);
+        $back = fn (string $query) => redirect(config('socialhub.frontend_url')."/contas?rede={$network}&{$query}");
         // O estado vale uma vez e só para quem iniciou.
-        $state = Cache::pull('linkedin-oauth:'.$request->query('state'));
+        $state = Cache::pull($network.'-oauth:'.$request->query('state'));
         $user = $request->user();
 
         if (! $state || ! $user || $state['user_id'] !== $user->id || ! is_string($request->query('code'))) {
@@ -66,8 +71,8 @@ class LinkedInAuthController
 
         try {
             $this->tenant->setWorkspace(Workspace::findOrFail($state['workspace_id']));
-            $session = $this->provider->exchangeCode($request->query('code'));
-            $account = SocialAccount::firstOrNew(['provider' => 'linkedin', 'external_id' => $session->externalId]);
+            $session = $this->provider($network)->exchangeCode($request->query('code'));
+            $account = SocialAccount::firstOrNew(['provider' => $network, 'external_id' => $session->externalId]);
             $isNew = ! $account->exists;
             $account->fill([
                 'workspace_id' => $isNew ? $state['workspace_id'] : $account->workspace_id,
@@ -89,5 +94,13 @@ class LinkedInAuthController
         }
 
         return $back('meta=ok&contas=1');
+    }
+
+    private function provider(string $network): ConnectsByOAuth
+    {
+        $provider = $this->providers->get($network);
+        assert($provider instanceof ConnectsByOAuth);
+
+        return $provider;
     }
 }

@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Http;
  * Posts API e Images API (learn.microsoft.com/linkedin/marketing/community-management/shares).
  * Sem token de renovação para este produto: a conexão vale 60 dias.
  */
-class LinkedInProvider implements SocialProvider
+class LinkedInProvider implements ConnectsByOAuth
 {
     use PublishesOnce;
 
