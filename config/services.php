@@ -27,6 +27,14 @@ return [
         'redirect' => rtrim((string) env('APP_URL'), '/').'/auth/meta/callback',
     ],
 
+    'linkedin' => [
+        'client_id' => env('LINKEDIN_CLIENT_ID'),
+        'client_secret' => env('LINKEDIN_CLIENT_SECRET'),
+        'redirect' => rtrim((string) env('APP_URL'), '/').'/auth/linkedin/callback',
+        // Versão da API no formato AAAAMM; o LinkedIn desativa as antigas depois de um ano.
+        'version' => env('LINKEDIN_VERSION', '202611'),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

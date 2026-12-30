@@ -2,6 +2,7 @@
 
 use App\Modules\Campaigns\Http\Controllers\RedirectController;
 use App\Modules\Identity\Http\Controllers\GoogleController;
+use App\Modules\Social\Http\Controllers\LinkedInAuthController;
 use App\Modules\Social\Http\Controllers\MetaAuthController;
 use App\Modules\Social\Services\TemporaryMedia;
 use App\Support\Http\SpaController;
@@ -16,6 +17,7 @@ Route::middleware('throttle:20,1')->group(function () {
     Route::get('auth/google/redirect', [GoogleController::class, 'redirect']);
     Route::get('auth/google/callback', [GoogleController::class, 'callback']);
     Route::get('auth/meta/callback', [MetaAuthController::class, 'callback']);
+    Route::get('auth/linkedin/callback', [LinkedInAuthController::class, 'callback']);
 });
 
 // Imagens temporárias que a Meta busca ao publicar; só com link assinado.

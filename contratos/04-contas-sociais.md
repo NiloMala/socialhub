@@ -152,3 +152,8 @@ Excluir um workspace com contas conectadas devolve `409 workspace_not_empty`.
 
 `PUT /api/v1/social-accounts/{id}/brand` `{"brand_id": "..."|null}`, permissão `brands.manage`, aceita chave de API.
 Devolve a conta. Conectar, verificar e desconectar continuam exigindo `accounts.manage`, que chaves não recebem.
+
+## LinkedIn (acrescentado em 2026-12-29)
+
+`POST /api/v1/social-accounts/linkedin/start` `{brand_id, consent}` devolve `{url}`; o retorno cai em `/contas?rede=linkedin&meta=ok|erro`.
+Perfil pessoal, texto (até 3000) e até 4 imagens. A autorização vale 60 dias. A tela já está pronta.

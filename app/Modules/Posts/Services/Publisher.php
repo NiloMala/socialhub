@@ -113,7 +113,7 @@ class Publisher
         $images = $post->media->where('kind', 'image')->values()->map(fn ($asset) => $meta
             // Largura máxima do Instagram; os dois recebem JPEG.
             ? $this->images->prepare($asset, $post->format === 'story' ? 1920 : 1440, jpegOnly: true)
-            : $this->images->prepare($asset))->all();
+            : $this->images->prepare($asset, jpegOnly: $network === 'linkedin'))->all();
         $text = $this->content->finalText($post, $target);
         $format = $post->format;
         $provider = $this->providers->get($network);

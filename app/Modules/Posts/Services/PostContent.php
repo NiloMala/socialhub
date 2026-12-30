@@ -102,6 +102,11 @@ class PostContent
                 if ($media->count() > 1) {
                     $errors[] = 'No Facebook, por enquanto, só um arquivo por post.';
                 }
+            } elseif ($network === 'linkedin') {
+                // A documentação não informa o limite; 3000 é o do compositor do LinkedIn.
+                if (mb_strlen($text) > 3000) {
+                    $errors[] = 'O texto passa de 3000 caracteres ('.mb_strlen($text).').';
+                }
             } elseif ($target->account?->provider === 'telegram') {
                 // sendMessage e legenda de mídia da Bot API.
                 $max = $media->isEmpty() ? 4096 : 1024;

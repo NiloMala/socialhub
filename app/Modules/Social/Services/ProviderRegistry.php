@@ -5,6 +5,7 @@ namespace App\Modules\Social\Services;
 use App\Modules\Social\Providers\BlueskyProvider;
 use App\Modules\Social\Providers\FacebookProvider;
 use App\Modules\Social\Providers\InstagramProvider;
+use App\Modules\Social\Providers\LinkedInProvider;
 use App\Modules\Social\Providers\MetaGraph;
 use App\Modules\Social\Providers\SocialProvider;
 use App\Modules\Social\Providers\TelegramProvider;
@@ -14,7 +15,8 @@ use InvalidArgumentException;
 class ProviderRegistry
 {
     private const PROVIDERS = ['bluesky' => BlueskyProvider::class, 'telegram' => TelegramProvider::class,
-        'facebook' => FacebookProvider::class, 'instagram' => InstagramProvider::class];
+        'facebook' => FacebookProvider::class, 'instagram' => InstagramProvider::class,
+        'linkedin' => LinkedInProvider::class];
 
     private const NAMES = [
         'bluesky' => 'Bluesky', 'instagram' => 'Instagram', 'facebook' => 'Facebook', 'tiktok' => 'TikTok',
@@ -74,11 +76,21 @@ class ProviderRegistry
                 ]);
             }
 
+            if ($key === 'linkedin') {
+                $capabilities = array_merge($capabilities, [
+                    'text' => 'supported', 'images' => 'supported', 'video' => 'planned', 'carousel' => 'supported',
+                    'scheduling' => 'supported', 'metrics' => 'planned', 'comments' => 'planned',
+                    'stories' => 'unsupported', 'reels' => 'unsupported', 'shorts' => 'unsupported',
+                ]);
+            }
+
             return [
                 'key' => $key,
                 'name' => $name,
-                'available' => isset(self::PROVIDERS[$key]) && (! $meta || app(MetaGraph::class)->configured()),
-                'auth_method' => ['bluesky' => 'app_password', 'telegram' => 'bot_token', 'facebook' => 'oauth', 'instagram' => 'oauth'][$key] ?? null,
+                'available' => isset(self::PROVIDERS[$key]) && (! $meta || app(MetaGraph::class)->configured())
+                    && ($key !== 'linkedin' || app(LinkedInProvider::class)->configured()),
+                'auth_method' => ['bluesky' => 'app_password', 'telegram' => 'bot_token', 'facebook' => 'oauth', 'instagram' => 'oauth',
+                    'linkedin' => 'oauth'][$key] ?? null,
                 'capabilities' => $capabilities,
                 // app.bsky.feed.post e app.bsky.embed.images
                 'limits' => $key === 'telegram' ? [
