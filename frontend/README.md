@@ -1,6 +1,6 @@
 # SocialHub AI — front
 
-SPA em React 19, TypeScript, Vite e Tailwind CSS. A interface segue os contratos `00` a `17` em `../contratos/`, com a identidade visual do SocialHub AI.
+SPA em React 19, TypeScript, Vite e Tailwind CSS. A interface segue os contratos `00` a `18` em `../contratos/`, com a identidade visual do SocialHub AI.
 
 ## Desenvolvimento
 
