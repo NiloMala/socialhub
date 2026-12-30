@@ -36,6 +36,7 @@ class PostResource extends JsonResource
                 'account' => [
                     'provider' => $t->account->provider,
                     'username' => $t->account->username,
+                    'display_name' => $t->account->display_name,
                     'avatar_url' => $t->account->avatar_url,
                 ],
                 'text' => $t->text,

@@ -129,3 +129,4 @@
 .provider-tag{display:inline-flex;align-items:center;gap:5px;vertical-align:middle}
 .post-media-list video{width:135px;height:75px;border-radius:8px;background:#000}
 .media-picker-item video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#000}
+.picker-upload{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:14px}.picker-upload label{cursor:pointer}.picker-upload label.is-disabled{opacity:.6;cursor:progress}
