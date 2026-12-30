@@ -1,6 +1,6 @@
 # SocialHub AI — instruções para agentes de desenvolvimento
 
-Produto: `prompt-mestre.md`. Infraestrutura: `VPS_AuroraTech_Padrao_Projetos.md`. Situação atual: `docs/DEVELOPMENT_STATUS.md`.
+Produto: `prompt-mestre.md`. Infraestrutura: `VPS_AuroraTech_Padrao_Projetos.md`. Situação atual: `docs/DEVELOPMENT_STATUS.md`. **Comece uma sessão nova por `docs/PROXIMA_SESSAO.md`.**
 
 ## Divisão de trabalho
 

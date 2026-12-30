@@ -22,3 +22,11 @@ Específico deste projeto:
 3. `php artisan optimize`. O cron do agendador roda `billing:tick` (avisos de teste e conferência das mensalidades).
 
 Organizações criadas antes de ligar ficam sem assinatura e sem limites. Ligada, só organizações novas entram em teste.
+
+## Backup
+
+Script em `deploy/backup-socialhub.sh`, instalado em `/opt/backups/` e executado todo dia às 04:10 pelo cron do root
+(log em `/var/log/backup-socialhub.log`). Guarda banco, `.env` (com a `APP_KEY`) e `storage/app` por 7 dias em
+`/opt/backups/socialhub`. Fica no mesmo servidor: falta um destino externo.
+
+Restaurar: `gzip -dc db_DATA.sql.gz | mariadb NOME_DO_BANCO` e `tar xzf arquivos_DATA.tar.gz -C PASTA_DA_APLICACAO`.

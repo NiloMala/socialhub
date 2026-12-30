@@ -59,6 +59,7 @@
 <li>Credenciais de redes sociais: apagadas quando você desconecta a conta.</li>
 <li>Registros de auditoria: {{ $auditMonths }} meses.</li>
 <li>Notificações: {{ $notificationDays }} dias.</li>
+<li>Cópias de segurança: feitas todos os dias e guardadas por 7 dias. Dados excluídos saem das cópias quando elas vencem.</li>
 </ul>
 
 <h2 id="exclusao">7. Como excluir seus dados</h2>
