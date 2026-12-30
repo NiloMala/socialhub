@@ -20,6 +20,7 @@ export const t = {
     usageWarning: 'Atenção: você já usou 80% ou mais deste recurso.', usageOf: 'de',
   },
   common: {
+    showPassword: 'Mostrar senha', hidePassword: 'Ocultar senha',
     loading: 'Carregando...', retry: 'Tentar novamente', save: 'Salvar alterações', saving: 'Salvando...', cancel: 'Cancelar', back: 'Voltar', continue: 'Continuar', previous: 'Anterior', next: 'Próxima', page: 'Página', of: 'de', search: 'Buscar', edit: 'Editar', delete: 'Excluir', confirmDelete: 'Confirmar exclusão',
     email: 'E-mail', password: 'Senha', confirmPassword: 'Confirme a senha', name: 'Nome completo', organization: 'Organização', timezone: 'Fuso horário',
     unavailable: 'Indisponível', soon: 'Em breve', create: 'Criar', error: 'Não foi possível carregar os dados.', unexpected: 'Ocorreu um erro inesperado.', request: 'Código da solicitação',
