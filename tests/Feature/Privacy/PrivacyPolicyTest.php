@@ -22,6 +22,6 @@ class PrivacyPolicyTest extends TestCase
     {
         $this->get('/termos')->assertOk()->assertSee('Termos de Uso')->assertSee('Lei e foro');
 
-        $this->assertSame('2026-12-29', config('socialhub.terms_version'));
+        $this->assertSame('2026-12-30', config('socialhub.terms_version'));
     }
 }

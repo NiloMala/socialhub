@@ -2,7 +2,7 @@
 @section('title', 'Termos de Uso')
 @section('content')
 <h1>Termos de Uso</h1>
-<small>Versão de 29 de dezembro de 2026.</small>
+<small>Versão de 30 de dezembro de 2026.</small>
 
 <p>Estes termos regem o uso do SocialHub AI, disponível em socialhub.teatende.online e operado por {{ $name }}@if($document), CNPJ {{ $document }}@endif. Ao criar uma conta ou usar o serviço, você concorda com eles e declara ter lido a <a href="/privacidade">Política de Privacidade</a>.</p>
 
@@ -43,8 +43,20 @@
 <li>contornar limites do serviço ou das redes, acessar dados de outras organizações, distribuir código malicioso ou testar a segurança sem autorização por escrito.</li>
 </ul>
 
-<h2>7. Planos e pagamento</h2>
-<p>Os planos podem ter limites de uso. Hoje o sistema não faz cobranças. Antes de qualquer cobrança, informaremos preço, forma de pagamento e condições, e só cobraremos com a sua concordância. Nas contratações pela internet, o consumidor pode desistir em 7 dias, conforme o Código de Defesa do Consumidor.</p>
+<h2>7. Planos, pagamento, cancelamento e reembolso</h2>
+<p>Os planos são cobrados por marca e têm limites de uso. O preço, a forma de pagamento e os limites aparecem antes da contratação. Enquanto o site não mostrar os preços e a opção de assinar, nenhuma cobrança é feita.</p>
+<ul>
+<li><strong>Teste grátis:</strong> quando oferecido, dura 14 dias, não pede cartão e não vira cobrança sozinho.</li>
+<li><strong>Plano mensal:</strong> cobrado no cartão e renovado automaticamente a cada mês, até ser cancelado.</li>
+<li><strong>Plano anual:</strong> pago de uma vez por 12 meses, sem renovação automática.</li>
+<li><strong>Onde se paga:</strong> na página do Mercado Pago. Não recebemos nem guardamos os dados do seu cartão.</li>
+<li><strong>Atraso:</strong> depois do vencimento há 7 dias de tolerância. Passado esse prazo, o uso fica bloqueado para novas ações até a regularização.</li>
+</ul>
+<p><strong>Desistência em 7 dias.</strong> Nas contratações pela internet, você pode desistir em até 7 dias da compra e receber de volta todo o valor pago, sem precisar explicar o motivo (art. 49 do Código de Defesa do Consumidor).</p>
+<p><strong>Cancelamento depois desse prazo.</strong> Você pode cancelar quando quiser. No plano mensal não há novas cobranças; no anual não há renovação. Nos dois casos o acesso continua até o fim do período já pago, sem devolução proporcional.</p>
+<p><strong>Outros reembolsos.</strong> Devolvemos cobranças feitas em duplicidade ou por erro e, se encerrarmos o serviço ou a sua conta sem que você tenha descumprido estes termos, a parte proporcional ao período não utilizado.</p>
+<p><strong>Como pedir.</strong> Escreva para <a href="mailto:{{ $email }}">{{ $email }}</a> com o e-mail da conta e a data da compra. O estorno é feito pelo Mercado Pago, no mesmo meio de pagamento; o prazo para aparecer depende do banco ou da operadora do cartão.</p>
+<p><strong>Mudança de preço.</strong> Avisaremos com pelo menos 30 dias de antecedência. O período já pago não muda.</p>
 
 <h2>8. Disponibilidade</h2>
 <p>Trabalhamos para manter o serviço funcionando, mas ele pode passar por manutenções, falhas ou indisponibilidade de fornecedores, e uma publicação pode atrasar ou não ser concluída. Acompanhe o status das publicações importantes e mantenha cópia dos seus arquivos originais.</p>
