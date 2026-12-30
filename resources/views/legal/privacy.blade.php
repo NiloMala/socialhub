@@ -2,7 +2,7 @@
 @section('title', 'Política de Privacidade')
 @section('content')
 <h1>Política de Privacidade</h1>
-<small>Atualizada em 29 de dezembro de 2026.</small>
+<small>Atualizada em 30 de dezembro de 2026.</small>
 
 <p>Esta política explica como o SocialHub AI, disponível em socialhub.teatende.online, trata dados pessoais, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
 

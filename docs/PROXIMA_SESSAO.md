@@ -20,7 +20,8 @@ SocialHub AI está no ar em https://socialhub.teatende.online, **com cobrança r
    testar o estorno.
 3. **TikTok:** app enviado para análise em 2026-12-30. Aprovado, trocar as chaves de Sandbox
    pelas de produção (no `.env` local com o sufixo `_PRODUCAO`).
-4. **Meta:** verificação da empresa e App Review (sem isso, cliente de fora não conecta
+4. **Operador nas páginas legais:** `LEGAL_NAME` e `LEGAL_DOCUMENT` no `.env` do servidor (desde 2026-12-30).
+5. **Meta:** verificação da empresa e App Review (sem isso, cliente de fora não conecta
    Instagram, Facebook nem Threads).
 5. **Google:** responder os e-mails da verificação do YouTube (enviada em 2026-12-30).
 6. Back ainda não feito: lote de posts, aprovação por link, pró-rata ao aumentar marcas, métricas do TikTok,
@@ -34,7 +35,7 @@ SocialHub AI está no ar em https://socialhub.teatende.online, **com cobrança r
 4. Na VPS (acesso no documento da infraestrutura, fora do Git), na pasta do site: `git pull --ff-only`,
    dono dos arquivos = usuário do site, `.env` com permissão 640, `artisan migrate --force` se houver
    migration, `artisan optimize` e `supervisorctl restart 'socialhub-queue:*'`.
-5. Se mudou o front, enviar `public/spa` junto (tar por SSH).
+6. Se mudou o front, enviar `public/spa` junto (tar por SSH).
 6. Conferir `/up` e a tela alterada.
 
 ## Cuidados
