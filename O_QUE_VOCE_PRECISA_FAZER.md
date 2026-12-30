@@ -5,7 +5,7 @@ Atualizado em 2026-12-30.
 ## Agora
 - [x] Landing premium publicada.
 - [x] TikTok: app enviado para análise em 30/12/2026.
-- [ ] TikTok: aguardar a resposta e avisar quando aprovar, para trocar as chaves no servidor.
+- [x] TikTok aprovado; chaves de produção no servidor.
 - [ ] Meta: verificação da empresa e App Review (sem isso, cliente não conecta Instagram, Facebook e Threads).
 - [ ] Google: responder os e-mails da verificação do YouTube.
 

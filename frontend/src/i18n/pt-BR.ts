@@ -86,8 +86,8 @@ export const t = {
     featureAnalytics: 'Analytics', featureAnalyticsText: 'Acompanhe as métricas que cada rede disponibiliza.',
     featureAgents: 'Agentes via API e MCP', featureAgentsText: 'Conecte o seu próprio agente para criar rascunhos e apoiar a operação.',
     available: 'Disponíveis', approval: 'Em aprovação pela plataforma', approvalText: 'A integração está pronta e aguarda a aprovação da plataforma para novos clientes.', soon: 'Em breve',
-    availableNetworks: [{ key: 'youtube', name: 'YouTube' }, { key: 'bluesky', name: 'Bluesky' }, { key: 'telegram', name: 'Telegram' }],
-    approvalNetworks: [{ key: 'instagram', name: 'Instagram' }, { key: 'facebook', name: 'Facebook (Páginas)' }, { key: 'threads', name: 'Threads' }, { key: 'tiktok', name: 'TikTok' }],
+    availableNetworks: [{ key: 'youtube', name: 'YouTube' }, { key: 'bluesky', name: 'Bluesky' }, { key: 'telegram', name: 'Telegram' }, { key: 'tiktok', name: 'TikTok' }],
+    approvalNetworks: [{ key: 'instagram', name: 'Instagram' }, { key: 'facebook', name: 'Facebook (Páginas)' }, { key: 'threads', name: 'Threads' }],
     soonNetworks: [{ key: 'linkedin', name: 'LinkedIn' }, { key: 'pinterest', name: 'Pinterest' }, { key: 'x', name: 'X' }],
     faqTitle: 'Respostas diretas para começar com clareza.',
     faq: [

@@ -18,8 +18,7 @@ SocialHub AI está no ar em https://socialhub.teatende.online, **com cobrança r
 1. Contrato 18 (landing premium): publicado em 2026-12-30. Ao aprovarem Meta e TikTok, mover as redes para "Disponíveis".
 2. **Primeira venda real:** conferir se o aviso do Mercado Pago (produção) foi aceito e o plano ativou;
    testar o estorno.
-3. **TikTok:** app enviado para análise em 2026-12-30. Aprovado, trocar as chaves de Sandbox
-   pelas de produção (no `.env` local com o sufixo `_PRODUCAO`).
+3. **TikTok:** aprovado em 2026-12-30; servidor usa as chaves de produção.
 4. **Operador nas páginas legais:** `LEGAL_NAME` e `LEGAL_DOCUMENT` no `.env` do servidor (desde 2026-12-30).
 5. **Meta:** verificação da empresa e App Review (sem isso, cliente de fora não conecta
    Instagram, Facebook nem Threads).
