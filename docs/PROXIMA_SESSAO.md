@@ -15,7 +15,7 @@ SocialHub AI está no ar em https://socialhub.teatende.online, **com cobrança r
 
 ## Próximas tarefas, em ordem
 
-1. **Contrato 18** (landing premium): o usuário manda ao GPT; depois revisar, testar em 390 px e publicar.
+1. Contrato 18 (landing premium): publicado em 2026-12-30. Ao aprovarem Meta e TikTok, mover as redes para "Disponíveis".
 2. **Primeira venda real:** conferir se o aviso do Mercado Pago (produção) foi aceito e o plano ativou;
    testar o estorno.
 3. **TikTok:** usuário grava o vídeo e envia o app para análise; aprovado, trocar as chaves de Sandbox
