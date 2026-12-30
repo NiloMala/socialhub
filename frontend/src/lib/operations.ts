@@ -1,6 +1,6 @@
 import { request } from './api'
 import type { Scope } from './modules'
-import type { AdminOrganization, AdminOverview, AiGeneration, AiImage, AiKind, AiStatus, ImageFormat, ApiData, ApiKeyCreated, ApiKeyList, ApiList, AuditLog, Billing, ContentTemplate, Dashboard, Notification, Plan, Post, PostEvent, PostInput, TargetValidation, Webhook, WebhookCreated, WebhookDelivery, WebhookList } from './types'
+import type { AdminOrganization, AdminOverview, AiGeneration, AiImage, AiKind, AiStatus, ImageFormat, ApiData, ApiKeyCreated, ApiKeyList, ApiList, AuditLog, Billing, BillingQuote, ContentTemplate, Dashboard, Notification, Plan, Post, PostEvent, PostInput, TargetValidation, Webhook, WebhookCreated, WebhookDelivery, WebhookList } from './types'
 
 function params(input: Record<string, string | number | null | undefined>) { const search = new URLSearchParams(); Object.entries(input).forEach(([key, value]) => { if (value !== null && value !== undefined && value !== '') search.set(key, String(value)) }); const result = search.toString(); return result ? `?${result}` : '' }
 function scoped(scope: Scope) { return { organizationId: scope.organizationId, workspaceId: scope.workspaceId } }
@@ -39,6 +39,10 @@ export const operations = {
   generateImage: (scope: Scope, body: { brand_id: string; prompt: string; format: ImageFormat }) => request<ApiData<AiImage>>('/ai/images', { ...scoped(scope), method: 'POST', body }),
   plans: () => request<ApiData<Plan[]>>('/plans'),
   billing: (scope: Scope) => request<ApiData<Billing>>('/billing', org(scope)),
+  billingQuote: (scope: Scope, input: { plan_id: string; cycle: 'monthly' | 'annual'; brands: number }) => request<ApiData<BillingQuote>>(`/billing/quote${params(input)}`, org(scope)),
+  billingCheckout: (scope: Scope, input: { plan_id: string; cycle: 'monthly' | 'annual'; brands: number; payer_email?: string }) => request<ApiData<{ checkout_url: string }>>('/billing/checkout', { ...org(scope), method: 'POST', body: input }),
+  billingSync: (scope: Scope) => request<ApiData<Billing>>('/billing/sync', { ...org(scope), method: 'POST' }),
+  billingCancel: (scope: Scope) => request<ApiData<Billing>>('/billing/cancel', { ...org(scope), method: 'POST' }),
   apiKeys: (scope: Scope) => request<ApiKeyList>('/api-keys', org(scope)),
   createApiKey: (scope: Scope, body: { name: string; scopes: string[]; expires_in_days?: number }) => request<ApiData<ApiKeyCreated>>('/api-keys', { ...org(scope), method: 'POST', body }),
   revokeApiKey: (scope: Scope, id: string) => request<void>(`/api-keys/${id}`, { ...org(scope), method: 'DELETE' }),
