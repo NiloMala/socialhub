@@ -62,8 +62,8 @@ class PostContent
             $meta = in_array($network, ['facebook', 'instagram'], true);
             $videos = $media->where('kind', 'video')->count();
 
-            if ($videos > 0 && ! $meta && $network !== 'threads') {
-                $errors[] = 'Vídeo ainda só é publicado no Facebook, no Instagram e no Threads.';
+            if ($videos > 0 && ! $meta && ! in_array($network, ['threads', 'youtube'], true)) {
+                $errors[] = 'Vídeo ainda não é publicado nesta rede.';
             }
             if ($videos > 0 && $media->count() > 1) {
                 $errors[] = 'Publique um vídeo sozinho, sem outros arquivos.';
@@ -109,6 +109,16 @@ class PostContent
                 $length += strlen(implode('', $emojis[0])) - count($emojis[0]);
                 if ($length > 500) {
                     $errors[] = "O texto passa de 500 caracteres ({$length}).";
+                }
+            } elseif ($network === 'youtube') {
+                if ($videos !== 1 || $media->count() !== 1) {
+                    $errors[] = 'O YouTube exige exatamente um vídeo.';
+                }
+                if ($text === '') {
+                    $errors[] = 'Escreva o texto: a primeira linha vira o título do vídeo.';
+                }
+                if (mb_strlen($text) > 5000) {
+                    $errors[] = 'A descrição passa de 5000 caracteres ('.mb_strlen($text).').';
                 }
             } elseif ($network === 'linkedin') {
                 // A documentação não informa o limite; 3000 é o do compositor do LinkedIn.

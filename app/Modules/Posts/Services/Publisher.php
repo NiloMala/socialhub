@@ -134,7 +134,7 @@ class Publisher
             return $provider->publish($this->connection->session($account), $target->record_key, $content);
         };
 
-        return $meta ? $this->temporary->share($images, $video, $deliver) : $deliver($images, null);
+        return $meta ? $this->temporary->share($images, $video, $deliver) : $deliver($images, $video);
     }
 
     private function fail(Post $post, PostTarget $target, string $code, string $message, bool $transient): void

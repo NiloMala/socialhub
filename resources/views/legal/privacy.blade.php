@@ -45,6 +45,9 @@
 <h2>5. Dados de plataformas da Meta</h2>
 <p>Quando a conexão com Facebook, Instagram ou Threads estiver disponível e você a autorizar, usaremos os dados recebidos (identificação das páginas e perfis, tokens de acesso, publicações e métricas) apenas para as funções que você pedir dentro do SocialHub AI. Você pode remover o acesso a qualquer momento, aqui ou nas configurações da própria Meta.</p>
 
+<h3>YouTube</h3>
+<p>Ao conectar um canal, usamos os Serviços de API do YouTube para enviar os vídeos que você pedir e ler o nome, a foto e os números do canal e dos vídeos enviados. Esses dados seguem também a <a href="https://policies.google.com/privacy">Política de Privacidade do Google</a>. Você pode retirar o acesso a qualquer momento desconectando a conta aqui ou em <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+
 <h2>6. Por quanto tempo guardamos</h2>
 <ul>
 <li>Conta e conteúdo: enquanto a conta e a organização existirem. Alguns itens removidos na tela, como marcas, ficam marcados como excluídos até a exclusão da organização.</li>

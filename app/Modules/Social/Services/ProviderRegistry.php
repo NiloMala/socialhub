@@ -10,6 +10,7 @@ use App\Modules\Social\Providers\MetaGraph;
 use App\Modules\Social\Providers\SocialProvider;
 use App\Modules\Social\Providers\TelegramProvider;
 use App\Modules\Social\Providers\ThreadsProvider;
+use App\Modules\Social\Providers\YouTubeProvider;
 use InvalidArgumentException;
 
 /** Redes conhecidas, implementações disponíveis e matriz de capacidades. */
@@ -17,7 +18,8 @@ class ProviderRegistry
 {
     private const PROVIDERS = ['bluesky' => BlueskyProvider::class, 'telegram' => TelegramProvider::class,
         'facebook' => FacebookProvider::class, 'instagram' => InstagramProvider::class,
-        'linkedin' => LinkedInProvider::class, 'threads' => ThreadsProvider::class];
+        'linkedin' => LinkedInProvider::class, 'threads' => ThreadsProvider::class,
+        'youtube' => YouTubeProvider::class];
 
     private const NAMES = [
         'bluesky' => 'Bluesky', 'instagram' => 'Instagram', 'facebook' => 'Facebook', 'tiktok' => 'TikTok',
@@ -93,14 +95,23 @@ class ProviderRegistry
                 ]);
             }
 
+            if ($key === 'youtube') {
+                $capabilities = array_merge($capabilities, [
+                    'text' => 'unsupported', 'images' => 'unsupported', 'video' => 'supported', 'carousel' => 'unsupported',
+                    'scheduling' => 'supported', 'metrics' => 'supported', 'comments' => 'planned',
+                    'stories' => 'unsupported', 'reels' => 'unsupported', 'shorts' => 'planned',
+                ]);
+            }
+
             return [
                 'key' => $key,
                 'name' => $name,
                 'available' => isset(self::PROVIDERS[$key]) && (! $meta || app(MetaGraph::class)->configured())
                     && ($key !== 'linkedin' || app(LinkedInProvider::class)->configured())
-                    && ($key !== 'threads' || app(ThreadsProvider::class)->configured()),
+                    && ($key !== 'threads' || app(ThreadsProvider::class)->configured())
+                    && ($key !== 'youtube' || app(YouTubeProvider::class)->configured()),
                 'auth_method' => ['bluesky' => 'app_password', 'telegram' => 'bot_token', 'facebook' => 'oauth', 'instagram' => 'oauth',
-                    'linkedin' => 'oauth', 'threads' => 'oauth'][$key] ?? null,
+                    'linkedin' => 'oauth', 'threads' => 'oauth', 'youtube' => 'oauth'][$key] ?? null,
                 'capabilities' => $capabilities,
                 // app.bsky.feed.post e app.bsky.embed.images
                 'limits' => $key === 'telegram' ? [

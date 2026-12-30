@@ -20,6 +20,8 @@
 <h2>3. Redes sociais conectadas</h2>
 <p>Conecte apenas contas que sejam suas ou que você tenha autorização para administrar. Você também precisa cumprir os termos de cada rede. Elas podem mudar regras, limitar, suspender ou encerrar o acesso, o que pode afetar o serviço sem que tenhamos controle sobre isso.</p>
 
+<p>Ao conectar um canal do YouTube, você também concorda com os <a href="https://www.youtube.com/t/terms">Termos de Serviço do YouTube</a>.</p>
+
 <h2>4. Seu conteúdo</h2>
 <p>O conteúdo continua sendo seu. Você nos autoriza a armazená-lo, processá-lo e enviá-lo às redes apenas para prestar o serviço. Você declara ter os direitos sobre textos, imagens, vídeos, marcas e músicas que usar, além das autorizações das pessoas que aparecem neles.</p>
 

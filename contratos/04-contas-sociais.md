@@ -162,3 +162,8 @@ Perfil pessoal, texto (até 3000) e até 4 imagens. A autorização vale 60 dias
 
 `POST /api/v1/social-accounts/threads/start` `{brand_id, consent}` devolve `{url}`; retorno em `/contas?rede=threads&meta=ok|erro`.
 Texto até 500, até 4 imagens ou um vídeo. **Falta o botão na tela** (hoje só trata Meta e LinkedIn).
+
+## YouTube (acrescentado em 2026-12-29)
+
+`POST /api/v1/social-accounts/youtube/start` `{brand_id, consent}`; retorno em `/contas?rede=youtube&meta=ok|erro`.
+Só vídeo (um por post). A primeira linha do texto vira o título; o texto inteiro, a descrição. Tela pronta.

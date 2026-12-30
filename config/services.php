@@ -41,6 +41,11 @@ return [
         'redirect' => rtrim((string) env('APP_URL'), '/').'/auth/threads/callback',
     ],
 
+    // Usa o ID e a chave de 'google' (mesmo cliente OAuth).
+    'youtube' => [
+        'redirect' => rtrim((string) env('APP_URL'), '/').'/auth/youtube/callback',
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],
