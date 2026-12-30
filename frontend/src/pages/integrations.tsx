@@ -10,7 +10,11 @@ import { Alert, Button, Card, Field } from '../components/ui'
 
 /** Publicar sozinho e gerenciar marcas vêm marcados; dá para desmarcar ao criar o token. */
 const BASE_SCOPES = ['workspaces.view', 'brands.view', 'accounts.view', 'media.view', 'media.manage', 'posts.view', 'posts.create']
-const PREFIX = 'Muse'
+const DEFAULT_NAME = 'Meu agente'
+
+function mcpCommand(origin: string) {
+  return `claude mcp add --transport http socialhub ${origin}/mcp --header "Authorization: Bearer SEU_TOKEN"`
+}
 
 function instructions(origin: string, canPublish: boolean, canBrands: boolean) {
   const api = `${origin}/api/v1`
@@ -52,29 +56,30 @@ export function IntegrationsPage() {
   const allowed = session.can('developers.manage')
   const queryClient = useQueryClient()
   const [open, setOpen] = useState(false)
-  const [name, setName] = useState(PREFIX)
+  const [name, setName] = useState(DEFAULT_NAME)
   const [publish, setPublish] = useState(true)
   const [brands, setBrands] = useState(true)
   const [token, setToken] = useState('')
   const [revoke, setRevoke] = useState<ApiKey | null>(null)
   const [copied, setCopied] = useState('')
+  const [kind, setKind] = useState<'api' | 'mcp'>('api')
   const [textMode, setTextMode] = useState({ publish: true, brands: true })
   const query = useQuery({ queryKey: ['api-keys', scope.organizationId], queryFn: () => operations.apiKeys(scope), enabled: Boolean(scope.organizationId && allowed) })
   const refresh = () => queryClient.invalidateQueries({ queryKey: ['api-keys', scope.organizationId] })
-  const create = useMutation({ mutationFn: () => operations.createApiKey(scope, { name: name.startsWith(PREFIX) ? name : `${PREFIX} - ${name}`, scopes: [...BASE_SCOPES, ...(publish ? ['posts.publish'] : []), ...(brands ? ['brands.manage'] : [])] }), onSuccess: async ({ data }) => { setToken(data.token); setTextMode({ publish, brands }); await refresh() } })
+  const create = useMutation({ mutationFn: () => operations.createApiKey(scope, { name, scopes: [...BASE_SCOPES, ...(publish ? ['posts.publish'] : []), ...(brands ? ['brands.manage'] : [])] }), onSuccess: async ({ data }) => { setToken(data.token); setTextMode({ publish, brands }); await refresh() } })
   const remove = useMutation({ mutationFn: (id: string) => operations.revokeApiKey(scope, id), onSuccess: async () => { setRevoke(null); await refresh() } })
   if (!allowed) return <div className="state-card"><h1>{t.common.noPermission}</h1></div>
-  const keys = (query.data?.data ?? []).filter((key) => key.name.startsWith(PREFIX) && !key.revoked_at)
-  const text = instructions(window.location.origin, textMode.publish, textMode.brands)
+  const keys = (query.data?.data ?? []).filter((key) => !key.revoked_at)
+  const text = kind === 'mcp' ? mcpCommand(window.location.origin) : instructions(window.location.origin, textMode.publish, textMode.brands)
   const date = (value: string | null) => value ? new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: session.me?.user.timezone }).format(new Date(value)) : t.integrations.never
   async function copy(value: string, label: string) { await navigator.clipboard.writeText(value); setCopied(label); window.setTimeout(() => setCopied(''), 2000) }
-  function close() { setOpen(false); setToken(''); setName(PREFIX); setPublish(true); create.reset() }
+  function close() { setOpen(false); setToken(''); setName(DEFAULT_NAME); setPublish(true); create.reset() }
   function submit(event: FormEvent) { event.preventDefault(); create.mutate() }
   return <><div className="page-header"><div><h1>{t.integrations.title}</h1><p>{t.integrations.subtitle}</p></div><Button onClick={() => setOpen(true)}><Plus size={16} />{t.integrations.connect}</Button></div>
     <DataState loading={query.isPending} error={query.error} empty={!keys.length} emptyTitle={t.integrations.empty} emptyText={t.integrations.emptyText} onRetry={() => query.refetch()}>
       <div className="resource-list">{keys.map((key) => <div className="card resource-row" key={key.id}><div className="resource-icon"><Bot size={20} /></div><div className="resource-main"><strong>{key.name}</strong><span>{t.integrations.lastUsed}: {date(key.last_used_at)} · {key.scopes.includes('posts.publish') ? t.integrations.canPublish : t.integrations.draftsOnly}</span></div><Button variant="secondary" onClick={() => setRevoke(key)}><Trash2 size={15} />{t.integrations.disconnect}</Button></div>)}</div>
     </DataState>
-    <Card className="settings-card integration-guide"><div className="section-heading"><h2>{t.integrations.howTitle}</h2></div><ol>{t.integrations.steps.map((step) => <li key={step}>{step}</li>)}</ol>{copied === 'guide' && <Alert tone="success">{t.integrations.copied}</Alert>}<pre className="integration-code">{text}</pre><Button variant="secondary" onClick={() => void copy(text, 'guide')}><Copy size={15} />{t.integrations.copyGuide}</Button></Card>
+    <Card className="settings-card integration-guide"><div className="section-heading"><h2>{t.integrations.howTitle}</h2></div><div className="field"><label htmlFor="agent-kind">{t.integrations.kind}</label><select id="agent-kind" value={kind} onChange={(e) => setKind(e.target.value as 'api' | 'mcp')}><option value="api">{t.integrations.kindApi}</option><option value="mcp">{t.integrations.kindMcp}</option></select></div><ol>{(kind === 'mcp' ? t.integrations.mcpSteps : t.integrations.steps).map((step) => <li key={step}>{step}</li>)}</ol>{copied === 'guide' && <Alert tone="success">{t.integrations.copied}</Alert>}<pre className="integration-code">{text}</pre><Button variant="secondary" onClick={() => void copy(text, 'guide')}><Copy size={15} />{kind === 'mcp' ? t.integrations.copyCommand : t.integrations.copyGuide}</Button></Card>
     <Dialog open={open} title={t.integrations.connect} onClose={close}>
       {token ? <div className="form-stack"><Alert tone="info">{t.integrations.oneTime}</Alert><Field label={t.integrations.token} name="token" value={token} readOnly onFocus={(e) => e.currentTarget.select()} />{copied === 'token' && <Alert tone="success">{t.integrations.copied}</Alert>}<Button onClick={() => void copy(token, 'token')}><Copy size={15} />{t.integrations.copyToken}</Button><Button variant="secondary" onClick={close}>{t.integrations.done}</Button></div>
         : <form className="form-stack" onSubmit={submit}><MutationNotice error={create.error} /><Field label={t.integrations.name} name="name" value={name} maxLength={70} onChange={(e) => setName(e.target.value)} required /><label className="check-label"><input type="checkbox" checked={publish} onChange={(e) => setPublish(e.target.checked)} />{t.integrations.allowPublish}</label><label className="check-label"><input type="checkbox" checked={brands} onChange={(e) => setBrands(e.target.checked)} />{t.integrations.allowBrands}</label><p className="muted-copy">{t.integrations.scopeHint}</p><Button type="submit" busy={create.isPending}>{t.integrations.create}</Button></form>}
