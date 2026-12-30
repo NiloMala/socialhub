@@ -2,7 +2,7 @@
 
 Pré-requisitos: [00](00-convencoes.md) e [03](03-equipe-convites-sessoes.md).
 
-**Não há pagamento.** Não crie checkout, cartão, botão "assinar" ou "comprar créditos".
+**Atualizado pelo [contrato 17](17-planos-pagamento.md), que trata de pagamento.** Antes dele não havia pagamento. Não crie checkout, cartão, botão "assinar" ou "comprar créditos".
 A assinatura é atribuída pelo administrador da plataforma. Não mostre preços que a API não devolva.
 
 ## Planos públicos — `GET /plans` (sem autenticação)

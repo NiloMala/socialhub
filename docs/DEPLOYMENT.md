@@ -14,3 +14,11 @@ Específico deste projeto:
 - **Guarde a `APP_KEY` no backup**: sem ela os tokens sociais não podem ser lidos.
 - Front: gerar `public/spa` com `npm run build` (em `frontend/`) fora da VPS ou antes do deploy, e enviar junto. A pasta não vai para o Git.
 - Com o proxy da Cloudflare ativo, configurar IP real do visitante (proxies confiáveis), senão os limites por IP valem para todos juntos.
+
+## Cobrança (Mercado Pago)
+
+1. No `.env`: `MERCADOPAGO_ACCESS_TOKEN`, `MERCADOPAGO_WEBHOOK_SECRET` e, por último, `BILLING_ENABLED=true`.
+2. No painel do Mercado Pago, webhook `https://DOMINIO/api/v1/webhooks/mercadopago`, eventos Pagamentos e Planos e assinaturas.
+3. `php artisan optimize`. O cron do agendador roda `billing:tick` (avisos de teste e conferência das mensalidades).
+
+Organizações criadas antes de ligar ficam sem assinatura e sem limites. Ligada, só organizações novas entram em teste.

@@ -13,11 +13,11 @@ class Subscription extends Model
 
     public const STATUSES = ['trialing', 'active', 'past_due', 'canceled'];
 
-    protected $fillable = ['organization_id', 'plan_id', 'status', 'trial_ends_at', 'current_period_end', 'grace_ends_at'];
+    protected $fillable = ['organization_id', 'plan_id', 'status', 'trial_ends_at', 'current_period_end', 'grace_ends_at', 'cycle', 'brands', 'provider_id', 'trial_notice'];
 
     protected function casts(): array
     {
-        return ['trial_ends_at' => 'datetime', 'current_period_end' => 'datetime', 'grace_ends_at' => 'datetime'];
+        return ['trial_ends_at' => 'datetime', 'current_period_end' => 'datetime', 'grace_ends_at' => 'datetime', 'brands' => 'integer', 'trial_notice' => 'integer'];
     }
 
     public function plan(): BelongsTo
@@ -32,7 +32,8 @@ class Subscription extends Model
             'trialing' => (bool) $this->trial_ends_at?->isPast(),
             'past_due' => ! $this->grace_ends_at || $this->grace_ends_at->isPast(),
             'canceled' => ! $this->current_period_end || $this->current_period_end->isPast(),
-            default => false,
+            // Ativa sem data de fim (atribuída pelo administrador) não vence.
+            default => (bool) $this->current_period_end?->copy()->addDays((int) config('billing.grace_days'))->isPast(),
         };
     }
 
@@ -40,6 +41,8 @@ class Subscription extends Model
     {
         return [
             'status' => $this->status,
+            'cycle' => $this->cycle,
+            'brands' => $this->brands,
             'blocked' => $this->blocked(),
             'trial_ends_at' => $this->trial_ends_at?->toIso8601ZuluString(),
             'current_period_end' => $this->current_period_end?->toIso8601ZuluString(),

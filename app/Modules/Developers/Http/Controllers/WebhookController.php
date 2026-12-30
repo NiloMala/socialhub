@@ -2,10 +2,12 @@
 
 namespace App\Modules\Developers\Http\Controllers;
 
+use App\Modules\Billing\Services\PlanLimits;
 use App\Modules\Developers\Models\WebhookDelivery;
 use App\Modules\Developers\Models\WebhookEndpoint;
 use App\Modules\Developers\Services\SafeUrl;
 use App\Modules\Developers\Services\Webhooks;
+use App\Modules\Tenancy\Support\TenantContext;
 use App\Support\Audit\Audit;
 use App\Support\Http\ApiException;
 use Illuminate\Http\JsonResponse;
@@ -31,6 +33,10 @@ class WebhookController
     {
         if (WebhookEndpoint::query()->count() >= 10) {
             throw new ApiException('webhook_limit', 'O limite é de 10 webhooks por organização.', 422);
+        }
+
+        if (! app(PlanLimits::class)->feature(app(TenantContext::class)->organization()->id, 'webhooks')) {
+            throw new ApiException('plan_feature_unavailable', 'Webhooks fazem parte do plano Agência.', 422);
         }
 
         $secret = 'whsec_'.Str::random(40);

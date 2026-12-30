@@ -2,10 +2,12 @@
 
 namespace App\Modules\Developers\Http\Controllers;
 
+use App\Modules\Billing\Services\PlanLimits;
 use App\Modules\Developers\Models\ApiKey;
 use App\Modules\Tenancy\Enums\Permission;
 use App\Modules\Tenancy\Support\TenantContext;
 use App\Support\Audit\Audit;
+use App\Support\Http\ApiException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -33,6 +35,11 @@ class ApiKeyController
             'scopes.*' => ['string', 'distinct', Rule::in($this->grantable())],
             'expires_in_days' => ['nullable', 'integer', 'min:1', 'max:730'],
         ]);
+
+        if (in_array('posts.publish', $data['scopes'], true)
+            && ! app(PlanLimits::class)->feature(app(TenantContext::class)->organization()->id, 'api_publish')) {
+            throw new ApiException('plan_feature_unavailable', 'No seu plano, o agente cria rascunhos e envia para aprovação. Publicar pela API exige o plano Pro.', 422);
+        }
 
         $token = ApiKey::PREFIX.Str::random(48);
         $key = ApiKey::create([

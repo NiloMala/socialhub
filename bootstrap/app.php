@@ -2,6 +2,7 @@
 
 use App\Modules\Analytics\Console\Collect;
 use App\Modules\Automations\Console\RunDue;
+use App\Modules\Billing\Console\BillingTick;
 use App\Modules\Billing\Console\GrantAdmin;
 use App\Modules\Billing\Http\Middleware\RequirePlatformAdmin;
 use App\Modules\Developers\Console\DeliverDue;
@@ -30,8 +31,9 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
-    ->withCommands([CheckBluesky::class, PublishDue::class, DeliverDue::class, GrantAdmin::class, PruneData::class, RunDue::class, Collect::class, RefreshTokens::class])
+    ->withCommands([CheckBluesky::class, PublishDue::class, DeliverDue::class, GrantAdmin::class, PruneData::class, RunDue::class, Collect::class, RefreshTokens::class, BillingTick::class])
     ->withSchedule(function (Schedule $schedule): void {
+        $schedule->command('billing:tick')->dailyAt('09:00');
         $schedule->command('data:prune')->daily();
         $schedule->command('social:refresh-tokens')->daily();
         $schedule->command('analytics:collect')->everySixHours();

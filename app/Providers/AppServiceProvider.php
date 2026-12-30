@@ -10,7 +10,6 @@ use App\Modules\Developers\Models\ApiKey;
 use App\Modules\Developers\Services\Webhooks;
 use App\Modules\Insights\Listeners\NotifyPostResult;
 use App\Modules\Posts\Events\PostFinished;
-use App\Modules\Posts\Models\Post;
 use App\Modules\Posts\Models\PostEvent;
 use App\Modules\Social\Models\SocialAccount;
 use App\Modules\Tenancy\Models\Invitation;
@@ -74,7 +73,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $limited = [
             Workspace::class => 'workspaces', Brand::class => 'brands', SocialAccount::class => 'social_accounts',
-            Invitation::class => 'members', Post::class => 'posts_per_month', ApiKey::class => 'api_keys',
+            Invitation::class => 'members', ApiKey::class => 'api_keys',
         ];
 
         foreach ($limited as $model => $limit) {

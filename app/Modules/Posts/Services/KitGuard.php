@@ -2,6 +2,7 @@
 
 namespace App\Modules\Posts\Services;
 
+use App\Modules\Billing\Services\PlanLimits;
 use App\Modules\Brands\Models\Brand;
 use App\Modules\Brands\Models\BrandKit;
 use App\Modules\Posts\Models\Post;
@@ -51,6 +52,11 @@ class KitGuard
             if ($found) {
                 $errors[] = "O kit da marca {$brand->name} proíbe: {$term}";
             }
+        }
+
+        // Plano básico: só as palavras proibidas.
+        if (app(PlanLimits::class)->feature($brand->organization_id, 'kit', 'full') !== 'full') {
+            return ['errors' => $errors, 'warnings' => $warnings];
         }
 
         $phones = $this->phones($known);

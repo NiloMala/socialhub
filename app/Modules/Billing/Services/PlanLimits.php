@@ -17,6 +17,8 @@ use App\Support\Http\ApiException;
 
 class PlanLimits
 {
+    private const PER_BRAND = ['social_accounts', 'posts_per_month', 'storage_mb', 'ai_generations'];
+
     public function __construct(private readonly TenantContext $tenant) {}
 
     public function subscription(string $organizationId): ?Subscription
@@ -34,9 +36,44 @@ class PlanLimits
     /** null = o plano não define esse limite. */
     public function limit(string $organizationId, string $name): ?int
     {
-        $value = $this->plan($organizationId)?->limits[$name] ?? null;
+        $plan = $this->plan($organizationId);
+        $subscription = $this->subscription($organizationId);
+        $value = $plan?->limits[$name] ?? null;
 
-        return $value === null ? null : (int) $value;
+        if (! $plan?->per_brand) {
+            return $value === null ? null : (int) $value;
+        }
+
+        if ($name === 'brands') {
+            return $subscription?->brands ?? 1;
+        }
+
+        if ($subscription?->status === 'trialing' && isset(config('billing.trial_limits')[$name])) {
+            return (int) config('billing.trial_limits')[$name];
+        }
+
+        if ($value === null) {
+            return null;
+        }
+
+        return in_array($name, self::PER_BRAND, true) ? (int) $value * ($subscription?->brands ?? 1) : (int) $value;
+    }
+
+    /** Recurso ligado no plano. Plano sem definição libera. */
+    public function feature(string $organizationId, string $name, mixed $default = true): mixed
+    {
+        return $this->plan($organizationId)?->features[$name] ?? $default;
+    }
+
+    /** Publicação passa a contar quando é agendada ou publicada pela primeira vez. */
+    public function consumePost(Post $post): void
+    {
+        if (Post::whereKey($post->id)->whereNotNull('billed_at')->exists()) {
+            return;
+        }
+
+        $this->assertCanCreate($post->organization_id, 'posts_per_month');
+        Post::whereKey($post->id)->update(['billed_at' => now()]);
     }
 
     public function assertActive(string $organizationId): void
@@ -68,11 +105,21 @@ class PlanLimits
                 // Convites pendentes ocupam vaga.
                 'members' => $of(OrganizationMember::class)->count()
                     + $of(Invitation::class)->whereNull('accepted_at')->where('expires_at', '>', now())->count(),
-                'posts_per_month' => $of(Post::class)->where('created_at', '>=', now()->startOfMonth())->count(),
+                'posts_per_month' => $of(Post::class)->where('billed_at', '>=', $this->periodStart($organizationId))->count(),
                 'storage_mb' => (int) ceil($of(MediaAsset::class)->sum('size') / 1048576),
                 'api_keys' => $of(ApiKey::class)->whereNull('revoked_at')->count(),
                 default => 0,
             };
         });
+    }
+
+    /** No teste vale o período inteiro, para a virada do mês não zerar a contagem. */
+    private function periodStart(string $organizationId): \DateTimeInterface
+    {
+        $subscription = $this->subscription($organizationId);
+
+        return $subscription?->status === 'trialing' && $subscription->trial_ends_at
+            ? $subscription->trial_ends_at->copy()->subDays((int) config('billing.trial_days'))
+            : now()->startOfMonth();
     }
 }

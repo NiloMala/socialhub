@@ -166,6 +166,7 @@ class PublishingController
                     $errors["line.{$line}"] = [$problems->implode(' ')];
                 }
 
+                app(PlanLimits::class)->consumePost($post);
                 $post->update(['status' => 'scheduled', 'scheduled_at' => $at]);
                 $post->targets()->update(['status' => 'scheduled']);
                 $post->log('created', 'Importado de CSV', userId: $request->user()->id);
@@ -191,9 +192,15 @@ class PublishingController
 
     private function claim(Post $post, array $from, array $values): void
     {
-        if (! Post::whereKey($post->id)->whereIn('status', $from)->update($values)) {
-            throw new ApiException('invalid_post_status', 'O post não está em um estado que permita essa ação.', 409);
-        }
+        DB::transaction(function () use ($post, $from, $values) {
+            if (! Post::whereKey($post->id)->whereIn('status', $from)->update($values)) {
+                throw new ApiException('invalid_post_status', 'O post não está em um estado que permita essa ação.', 409);
+            }
+
+            if (in_array($values['status'], ['scheduled', 'queued'], true)) {
+                app(PlanLimits::class)->consumePost($post);
+            }
+        });
 
         $post->refresh();
     }

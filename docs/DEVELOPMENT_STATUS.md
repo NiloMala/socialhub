@@ -68,3 +68,10 @@ Atualizado em 2026-12-29.
 ## Arquivos
 
 `app/`, `config/`, `routes/`, `database/migrations/`, `dev/`, `lang/`, `tests/`, `contratos/`, `docs/`.
+
+## Planos e cobrança (30/12/2026)
+
+Back pronto e desligado (`BILLING_ENABLED=false`): planos por marca, teste de 14 dias, limites, Mercado Pago.
+Testado só com respostas simuladas. Front: contrato 17.
+Não feito: pró-rata ao aumentar marcas, troca de plano anual em vigor, redução no próximo ciclo,
+exclusão automática de mídias após o cancelamento, recibos, e exigência de e-mail verificado no teste.

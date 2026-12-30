@@ -30,5 +30,6 @@ O back (Laravel, raiz do repositório) e o front (`frontend/`) são feitos por a
 | 14 | [Agentes e automações](14-agentes-automacoes.md) | Liberado | Pronto |
 | 15 | [Analytics](15-analytics.md) | Liberado | Pronto, falta validar com conta real |
 | 16 | [Landing page, onboarding e Analytics vazio](16-landing-onboarding.md) | Liberado | Back pronto; falta o front |
+| 17 | [Planos, teste grátis e pagamento](17-planos-pagamento.md) | Liberado | Back pronto; falta o front |
 
 Ainda sem contrato: portal do creator, social inbox, tendências, imagem e vídeo por IA, social commerce.
