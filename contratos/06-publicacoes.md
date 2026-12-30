@@ -127,3 +127,9 @@ Salvar rascunho inválido é permitido. A validação barra o envio para aprova�
 - `posts.format`: `feed` (padrão) ou `story`. Aceito em `POST`/`PATCH /posts` e devolvido no post.
 - Vídeo (MP4/MOV) publica no Facebook e no Instagram, sozinho no post. No feed do Instagram vira Reels.
 - Story: só Facebook e Instagram, exatamente um arquivo; o texto não é exibido.
+
+## Trava pelo kit da marca (acrescentado em 2026-12-29)
+
+`GET /posts/{id}/validation` e o bloqueio de publicar/agendar passam a conferir o texto contra o kit:
+erro para palavra ou telefone proibido, telefone fora do kit e conta de outra marca; aviso para endereço ou preço fora do kit.
+Mesma resposta de antes, sem mudança na tela. Texto dentro de imagem não é conferido; Stories não são conferidos.

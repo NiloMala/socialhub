@@ -119,6 +119,11 @@ class PostContent
             } elseif (strlen($text) > 3000) {
                 $errors[] = 'O texto passa de 3000 bytes.';
             }
+            if ($post->format !== 'story') {
+                $kit = app(KitGuard::class)->check($post, $target->account, $text);
+                array_push($errors, ...$kit['errors']);
+                array_push($warnings, ...$kit['warnings']);
+            }
             if ($media->count() > 4) {
                 $errors[] = 'No máximo 4 imagens.';
             }
