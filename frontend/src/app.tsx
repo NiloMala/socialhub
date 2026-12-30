@@ -11,7 +11,6 @@ const Register = lazy(() => import('./pages/auth').then(({ Register }) => ({ def
 const ForgotPassword = lazy(() => import('./pages/auth').then(({ ForgotPassword }) => ({ default: ForgotPassword })))
 const ResetPassword = lazy(() => import('./pages/auth').then(({ ResetPassword }) => ({ default: ResetPassword })))
 const EmailVerified = lazy(() => import('./pages/auth').then(({ EmailVerified }) => ({ default: EmailVerified })))
-const LegalPage = lazy(() => import('./pages/auth').then(({ LegalPage }) => ({ default: LegalPage })))
 const Profile = lazy(() => import('./pages/private').then(({ Profile }) => ({ default: Profile })))
 const OrganizationPage = lazy(() => import('./pages/private').then(({ OrganizationPage }) => ({ default: OrganizationPage })))
 const CreateOrganization = lazy(() => import('./pages/private').then(({ CreateOrganization }) => ({ default: CreateOrganization })))
@@ -52,7 +51,7 @@ function AppGate() {
   const session = useSession()
   const location = useLocation()
   const isAuthEntry = location.pathname === '/login' || location.pathname === '/cadastro'
-  const isPublic = isAuthEntry || ['/', '/esqueci-senha', '/redefinir-senha', '/email-verificado', '/termos', '/privacidade', '/convite', '/planos'].includes(location.pathname)
+  const isPublic = isAuthEntry || ['/', '/esqueci-senha', '/redefinir-senha', '/email-verificado', '/convite', '/planos'].includes(location.pathname)
   if (session.loading) return <div className="full-loading"><span className="brand-mark">S</span><span>{t.common.loading}</span></div>
   if (session.error && !isUnauthenticated(session.error)) return <div className="full-loading"><Alert>{errorMessage(session.error)}{session.error instanceof ApiError && session.error.status >= 500 && session.error.requestId && <small className="request-id">{t.common.request}: {session.error.requestId}</small>}</Alert><Button variant="secondary" onClick={session.refetch}>{t.common.retry}</Button></div>
   if (!session.me && !isPublic) return <Navigate to="/login" state={{ from: location.pathname + location.search }} replace />
@@ -65,8 +64,6 @@ function AppGate() {
     <Route path="/esqueci-senha" element={<ForgotPassword />} />
     <Route path="/redefinir-senha" element={<ResetPassword />} />
     <Route path="/email-verificado" element={<EmailVerified />} />
-    <Route path="/termos" element={<LegalPage kind="terms" />} />
-    <Route path="/privacidade" element={<LegalPage kind="privacy" />} />
     <Route path="/convite" element={<InvitationPage />} />
     <Route path="/planos" element={<PlansPage />} />
     <Route element={<Shell />}>

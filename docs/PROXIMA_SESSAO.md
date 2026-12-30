@@ -44,3 +44,5 @@ SocialHub AI está no ar em https://socialhub.teatende.online, **com cobrança r
   chaves de teste e uma conta compradora de teste, nunca em cima da venda ligada sem combinar.
 - Não declarar integração pronta sem teste com conta real.
 - Produção usa MariaDB; os testes rodam em SQLite.
+
+**Vídeo da landing:** `frontend/src/assets/demo.mp4` fica fora do Git (repositório público, gravação com dados reais; o dono autorizou publicar no site em 2026-12-30). Sem esse arquivo no computador, `npm run build` falha. Há uma cópia só no computador do dono e no site publicado.
