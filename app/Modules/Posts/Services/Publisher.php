@@ -80,7 +80,9 @@ class Publisher
                 'status' => 'published', 'external_id' => $result->externalId, 'external_url' => $result->url,
                 'published_at' => now(), 'next_attempt_at' => null, 'error_code' => null, 'error_message' => null,
             ]);
-            $post->log('published', 'Publicado em @'.$target->account->username, $target->id);
+            $post->log('published', $target->account->provider === 'tiktok'
+                ? 'Rascunho enviado ao TikTok de '.$target->account->username.'. Abra o aplicativo para publicar.'
+                : 'Publicado em @'.$target->account->username, $target->id);
         } catch (ApiException $e) {
             $this->fail($post, $target, $e->errorCode, $e->getMessage(),
                 in_array($e->errorCode, ['provider_unavailable', 'provider_rate_limited'], true));

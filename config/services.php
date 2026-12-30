@@ -42,6 +42,12 @@ return [
     ],
 
     // Usa o ID e a chave de 'google' (mesmo cliente OAuth).
+    'tiktok' => [
+        'client_key' => env('TIKTOK_CLIENT_KEY'),
+        'client_secret' => env('TIKTOK_CLIENT_SECRET'),
+        'redirect' => rtrim((string) env('APP_URL'), '/').'/auth/tiktok/callback',
+    ],
+
     'youtube' => [
         'redirect' => rtrim((string) env('APP_URL'), '/').'/auth/youtube/callback',
     ],

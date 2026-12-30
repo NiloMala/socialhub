@@ -10,6 +10,7 @@ use App\Modules\Social\Providers\MetaGraph;
 use App\Modules\Social\Providers\SocialProvider;
 use App\Modules\Social\Providers\TelegramProvider;
 use App\Modules\Social\Providers\ThreadsProvider;
+use App\Modules\Social\Providers\TikTokProvider;
 use App\Modules\Social\Providers\YouTubeProvider;
 use InvalidArgumentException;
 
@@ -19,7 +20,7 @@ class ProviderRegistry
     private const PROVIDERS = ['bluesky' => BlueskyProvider::class, 'telegram' => TelegramProvider::class,
         'facebook' => FacebookProvider::class, 'instagram' => InstagramProvider::class,
         'linkedin' => LinkedInProvider::class, 'threads' => ThreadsProvider::class,
-        'youtube' => YouTubeProvider::class];
+        'youtube' => YouTubeProvider::class, 'tiktok' => TikTokProvider::class];
 
     private const NAMES = [
         'bluesky' => 'Bluesky', 'instagram' => 'Instagram', 'facebook' => 'Facebook', 'tiktok' => 'TikTok',
@@ -103,15 +104,25 @@ class ProviderRegistry
                 ]);
             }
 
+            if ($key === 'tiktok') {
+                // O vídeo vai como rascunho: a pessoa publica no aplicativo.
+                $capabilities = array_merge($capabilities, [
+                    'text' => 'unsupported', 'images' => 'unsupported', 'video' => 'supported', 'carousel' => 'unsupported',
+                    'scheduling' => 'supported', 'metrics' => 'planned', 'comments' => 'planned',
+                    'stories' => 'unsupported', 'reels' => 'unsupported', 'shorts' => 'unsupported',
+                ]);
+            }
+
             return [
                 'key' => $key,
                 'name' => $name,
                 'available' => isset(self::PROVIDERS[$key]) && (! $meta || app(MetaGraph::class)->configured())
                     && ($key !== 'linkedin' || app(LinkedInProvider::class)->configured())
                     && ($key !== 'threads' || app(ThreadsProvider::class)->configured())
-                    && ($key !== 'youtube' || app(YouTubeProvider::class)->configured()),
+                    && ($key !== 'youtube' || app(YouTubeProvider::class)->configured())
+                    && ($key !== 'tiktok' || app(TikTokProvider::class)->configured()),
                 'auth_method' => ['bluesky' => 'app_password', 'telegram' => 'bot_token', 'facebook' => 'oauth', 'instagram' => 'oauth',
-                    'linkedin' => 'oauth', 'threads' => 'oauth', 'youtube' => 'oauth'][$key] ?? null,
+                    'linkedin' => 'oauth', 'threads' => 'oauth', 'youtube' => 'oauth', 'tiktok' => 'oauth'][$key] ?? null,
                 'capabilities' => $capabilities,
                 // app.bsky.feed.post e app.bsky.embed.images
                 'limits' => $key === 'telegram' ? [

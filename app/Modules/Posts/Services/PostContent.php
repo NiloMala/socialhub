@@ -62,7 +62,7 @@ class PostContent
             $meta = in_array($network, ['facebook', 'instagram'], true);
             $videos = $media->where('kind', 'video')->count();
 
-            if ($videos > 0 && ! $meta && ! in_array($network, ['threads', 'youtube'], true)) {
+            if ($videos > 0 && ! $meta && ! in_array($network, ['threads', 'youtube', 'tiktok'], true)) {
                 $errors[] = 'Vídeo ainda não é publicado nesta rede.';
             }
             if ($videos > 0 && $media->count() > 1) {
@@ -110,6 +110,11 @@ class PostContent
                 if ($length > 500) {
                     $errors[] = "O texto passa de 500 caracteres ({$length}).";
                 }
+            } elseif ($network === 'tiktok') {
+                if ($videos !== 1 || $media->count() !== 1) {
+                    $errors[] = 'O TikTok recebe exatamente um vídeo.';
+                }
+                $warnings[] = 'O TikTok recebe como rascunho: abra o aplicativo, escreva a legenda e publique por lá.';
             } elseif ($network === 'youtube') {
                 if ($videos !== 1 || $media->count() !== 1) {
                     $errors[] = 'O YouTube exige exatamente um vídeo.';

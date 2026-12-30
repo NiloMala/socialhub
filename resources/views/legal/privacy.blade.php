@@ -45,6 +45,9 @@
 <h2>5. Dados de plataformas da Meta</h2>
 <p>Quando a conexão com Facebook, Instagram ou Threads estiver disponível e você a autorizar, usaremos os dados recebidos (identificação das páginas e perfis, tokens de acesso, publicações e métricas) apenas para as funções que você pedir dentro do SocialHub AI. Você pode remover o acesso a qualquer momento, aqui ou nas configurações da própria Meta.</p>
 
+<h3>TikTok</h3>
+<p>Ao conectar o TikTok, recebemos a identificação, o nome e a foto da conta e os tokens de acesso. Usamos apenas para enviar, como rascunho, os vídeos que você pedir; a publicação é concluída por você no aplicativo do TikTok. Você pode retirar o acesso desconectando a conta aqui ou nas configurações do TikTok.</p>
+
 <h3>YouTube</h3>
 <p>Ao conectar um canal, usamos os Serviços de API do YouTube para enviar os vídeos que você pedir e ler o nome, a foto e os números do canal e dos vídeos enviados. Esses dados seguem também a <a href="https://policies.google.com/privacy">Política de Privacidade do Google</a>. Você pode retirar o acesso a qualquer momento desconectando a conta aqui ou em <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
 <p>O uso e a transferência, para qualquer outro aplicativo, das informações que o SocialHub AI recebe das APIs do Google seguem a <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de Dados do Usuário dos Serviços de API do Google</a>, incluindo os requisitos de Uso Limitado (<em>Limited Use</em>).</p>
