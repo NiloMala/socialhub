@@ -87,7 +87,7 @@ class MercadoPago
 
         if ($response->failed()) {
             // Sem o corpo: ele pode trazer dados do pagador.
-            Log::warning('mercadopago.failed', ['status' => $response->status(), 'error' => $response->json('message')]);
+            Log::error('mercadopago.failed', ['status' => $response->status(), 'error' => $response->json('message')]);
             throw new ApiException('payment_unavailable', 'O Mercado Pago recusou o pedido. Confira os dados e tente de novo.', 502);
         }
 
