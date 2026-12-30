@@ -47,6 +47,8 @@
 
 <h3>YouTube</h3>
 <p>Ao conectar um canal, usamos os Serviços de API do YouTube para enviar os vídeos que você pedir e ler o nome, a foto e os números do canal e dos vídeos enviados. Esses dados seguem também a <a href="https://policies.google.com/privacy">Política de Privacidade do Google</a>. Você pode retirar o acesso a qualquer momento desconectando a conta aqui ou em <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+<p>O uso e a transferência, para qualquer outro aplicativo, das informações que o SocialHub AI recebe das APIs do Google seguem a <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de Dados do Usuário dos Serviços de API do Google</a>, incluindo os requisitos de Uso Limitado (<em>Limited Use</em>).</p>
+<p lang="en">SocialHub AI's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 
 <h2>6. Por quanto tempo guardamos</h2>
 <ul>
