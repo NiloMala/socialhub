@@ -45,4 +45,4 @@ SocialHub AI está no ar em https://socialhub.teatende.online, **com cobrança r
 - Não declarar integração pronta sem teste com conta real.
 - Produção usa MariaDB; os testes rodam em SQLite.
 
-**Vídeo da landing:** `frontend/src/assets/demo.mp4` fica fora do Git (repositório público, gravação com dados reais; o dono autorizou publicar no site em 2026-12-30). Sem esse arquivo no computador, `npm run build` falha. Há uma cópia só no computador do dono e no site publicado.
+**Vídeo da landing:** `frontend/src/assets/demo.mp4` é uma gravação da tela real com marcas fictícias (versionada). O CSS recorta a área 786×1008 a partir de x=567, y=36 de um quadro 1920×1080; um vídeo novo precisa seguir esse formato. Nunca gravar com contas ou dados reais.
