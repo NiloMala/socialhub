@@ -2053,7 +2053,7 @@
         ]
       },
       "patch": {
-        "summary": "PATCH social-accounts/{account}",
+        "summary": "PATCH social-accounts/{account} (só no painel; com chave de API, use PUT .../brand)",
         "tags": [
           "social-accounts"
         ],
@@ -2107,6 +2107,57 @@
             "$ref": "#/components/parameters/Workspace"
           }
         ]
+      }
+    },
+    "/social-accounts/{account}/brand": {
+      "put": {
+        "summary": "Vincular a conta a uma marca (aceita chave de API). Corpo: {\"brand_id\": \"...\"} ou null",
+        "tags": [
+          "social-accounts"
+        ],
+        "x-required-scope": "brands.manage",
+        "responses": {
+          "2XX": {
+            "description": "Sucesso"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "account",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Workspace"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "brand_id"
+                ],
+                "properties": {
+                  "brand_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/social-accounts/{account}/reconnect": {
