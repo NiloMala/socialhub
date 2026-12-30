@@ -1,6 +1,6 @@
 # SocialHub AI — front
 
-SPA em React 19, TypeScript, Vite e Tailwind CSS. A interface segue os contratos `00` a `15` em `../contratos/`, com a identidade visual do SocialHub AI.
+SPA em React 19, TypeScript, Vite e Tailwind CSS. A interface segue os contratos `00` a `16` em `../contratos/`, com a identidade visual do SocialHub AI.
 
 ## Desenvolvimento
 
@@ -30,6 +30,7 @@ O build sai em `../public/spa` e é servido pelo Laravel nas rotas da SPA. As p�
 - Estúdio IA, API, MCP, webhooks, planos, assinatura e administração global.
 - Exportação de dados e exclusão de conta ou organização conforme o contrato de privacidade.
 - Campanhas, creators, links, vendas, entregas, agentes, automações e analytics.
+- Landing pública, primeiros passos por workspace e orientação quando Analytics ainda não tem dados.
 
 Integrações externas exigem credenciais e validação real no back. Recursos sem contrato liberado aparecem desabilitados no menu.
 

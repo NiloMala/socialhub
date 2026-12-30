@@ -17,7 +17,7 @@ function downloadJson(data: unknown) {
   document.body.append(link)
   link.click()
   link.remove()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
+  setTimeout(() => URL.revokeObjectURL(url), 60_000)
 }
 
 export function AccountPrivacy() {

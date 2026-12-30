@@ -59,7 +59,7 @@ export function ComposerPage() {
   const fullPreview = previewLink && !previewText.includes(previewLink) ? `${previewText}\n${previewLink}` : previewText
   const characterCount = useMemo(() => graphemes(fullPreview), [fullPreview])
   const activeProvider = activeTarget ? accounts.data?.find((item) => item.id === activeTarget.account_id)?.provider : undefined
-  const characterLimit = activeProvider === 'telegram' ? (form.media_ids.length ? 1024 : 4096) : activeProvider === 'instagram' ? 2200 : activeProvider === 'linkedin' ? 3000 : activeProvider === 'facebook' ? Infinity : 300
+  const characterLimit = activeProvider === 'telegram' ? (form.media_ids.length ? 1024 : 4096) : activeProvider === 'instagram' ? 2200 : activeProvider === 'linkedin' ? 3000 : activeProvider === 'threads' ? 500 : activeProvider === 'facebook' ? Infinity : 300
   function setField<K extends keyof PostInput>(key: K, value: PostInput[K]) { setForm((current) => ({ ...current, [key]: value })) }
   function toggleAccount(accountId: string) { setForm((current) => ({ ...current, targets: current.targets.some((item) => item.account_id === accountId) ? current.targets.filter((item) => item.account_id !== accountId) : [...current.targets, { account_id: accountId, text: null }] })) }
   function saveSubmit(event: FormEvent) { event.preventDefault(); setSuccess(''); save.mutate() }

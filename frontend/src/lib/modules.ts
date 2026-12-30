@@ -45,6 +45,7 @@ export const modules = {
   verifyAccount: (scope: Scope, id: string) => request<ApiData<SocialAccount>>(`/social-accounts/${id}/verify`, { ...scoped(scope), method: 'POST' }),
   startMeta: (scope: Scope, body: { brand_id: string | null; consent: true }) => request<ApiData<{ url: string }>>('/social-accounts/meta/start', { ...scoped(scope), method: 'POST', body }),
   startLinkedIn: (scope: Scope, body: { brand_id: string | null; consent: true }) => request<ApiData<{ url: string }>>('/social-accounts/linkedin/start', { ...scoped(scope), method: 'POST', body }),
+  startThreads: (scope: Scope, body: { brand_id: string | null; consent: true }) => request<ApiData<{ url: string }>>('/social-accounts/threads/start', { ...scoped(scope), method: 'POST', body }),
   reconnectAccount: (scope: Scope, id: string, body: { app_password: string } | { bot_token: string }) => request<ApiData<SocialAccount>>(`/social-accounts/${id}/reconnect`, { ...scoped(scope), method: 'POST', body }),
   deleteAccount: (scope: Scope, id: string) => request<void>(`/social-accounts/${id}`, { ...scoped(scope), method: 'DELETE' }),
   media: (scope: Scope, options: { search?: string; kind?: string; folder_id?: string; brand_id?: string; tag?: string; favorite?: string; page?: number } = {}) => request<ApiList<MediaAsset>>(`/media${params(options)}`, scoped(scope)),

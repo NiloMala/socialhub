@@ -50,5 +50,5 @@ export async function downloadAnalytics(scope: Scope, filters: { from?: string; 
   if (!response.ok) { const body = await response.json().catch(() => null); throw new ApiError(response.status, body?.error?.code ?? '', body?.error?.message ?? 'Não foi possível baixar o relatório.') }
   const url = URL.createObjectURL(await response.blob())
   const link = document.createElement('a'); link.href = url; link.download = 'analytics.csv'; document.body.append(link); link.click(); link.remove()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
+  setTimeout(() => URL.revokeObjectURL(url), 60_000)
 }
