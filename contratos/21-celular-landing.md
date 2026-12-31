@@ -24,6 +24,10 @@ Todos os dados são fictícios.
 - Celular (390 px): o aparelho abaixo do título e do botão, sem rolagem lateral.
 - Remover o vídeo antigo `demo.mp4` e o CSS de recorte que ficar sem uso.
 
+## Também: centralizar a seção de ferramentas
+
+Na seção "Ferramentas para uma operação completa", hoje alinhada à esquerda: centralizar o título, o subtítulo e o conteúdo dos seis cartões (ícone, nome e descrição). Manter a grade e o efeito ao passar o mouse. Conferir no computador e no celular.
+
 ## Fora do escopo
 
 Textos, preços e listas de redes da landing. Não mexer no menu lateral.
