@@ -74,7 +74,24 @@ class KitGuard
             }
         }
 
-        $prices = $this->prices($known);
+        // Tabela de preços: os produtos do kit que têm preço informado.
+        $table = [];
+        foreach ($kit?->products ?? [] as $product) {
+            if (! empty($product['price'])) {
+                $table[$product['name']] = $this->prices('R$ '.preg_replace('/^\s*R\$\s?/', '', trim($product['price'])))[0] ?? null;
+            }
+        }
+
+        $inText = $this->prices($text);
+        foreach (array_filter($table) as $name => $price) {
+            $named = preg_match('/(?<![\p{L}\p{N}])'.preg_quote($this->plain((string) $name), '/').'(?![\p{L}\p{N}])/u', $plain);
+
+            if ($named && $inText !== [] && ! in_array($price, $inText, true)) {
+                $warnings[] = "Na tabela da marca {$brand->name}, {$name} custa R$ {$price}. Confira o preço no texto.";
+            }
+        }
+
+        $prices = array_merge($this->prices($known), array_values(array_filter($table)));
         foreach (array_diff($this->prices($text), $prices) as $price) {
             if ($prices !== []) {
                 $warnings[] = "O preço R$ {$price} não está no kit da marca {$brand->name}.";

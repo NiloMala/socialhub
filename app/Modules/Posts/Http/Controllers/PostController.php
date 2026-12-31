@@ -5,6 +5,7 @@ namespace App\Modules\Posts\Http\Controllers;
 use App\Modules\Insights\Services\Notifier;
 use App\Modules\Posts\Http\Resources\PostResource;
 use App\Modules\Posts\Models\Post;
+use App\Modules\Posts\Services\LinkChecker;
 use App\Modules\Posts\Services\PostContent;
 use App\Modules\Posts\Services\PostWriter;
 use App\Modules\Tenancy\Enums\Permission;
@@ -110,7 +111,16 @@ class PostController
 
     public function validation(string $post): JsonResponse
     {
-        return new JsonResponse(['data' => $this->content->validate($this->find($post))]);
+        $model = $this->find($post);
+        $results = collect($this->content->validate($model));
+        // Só aqui: publicar não espera sites de terceiros responderem.
+        $links = app(LinkChecker::class)->warnings([(string) $model->link, $model->text, ...$model->targets->pluck('text')->filter()->all()]);
+
+        return new JsonResponse(['data' => $results->map(function (array $result) use ($links) {
+            $result['warnings'] = [...$result['warnings'], ...$links];
+
+            return $result;
+        })->all()]);
     }
 
     public function submit(Request $request, string $post): PostResource

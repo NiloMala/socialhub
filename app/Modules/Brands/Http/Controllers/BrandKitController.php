@@ -44,6 +44,7 @@ class BrandKitController
             'products' => $list(50),
             'products.*.name' => ['required', 'string', 'max:120'],
             'products.*.description' => ['nullable', 'string', 'max:1000'],
+            'products.*.price' => ['nullable', 'string', 'max:20', 'regex:/^\s*(R\$\s?)?(\d{1,3}(\.\d{3})+|\d{1,7})(,\d{2})?\s*$/'],
             'colors' => $list(12),
             'colors.*.name' => ['nullable', 'string', 'max:40'],
             'colors.*.hex' => ['required', 'string', 'regex:/^#[0-9A-Fa-f]{6}$/'],
@@ -64,7 +65,7 @@ class BrandKitController
             fn (array $item) => array_replace(array_fill_keys($keys, null), $item),
             $items,
         );
-        $data['products'] = $shape($data['products'] ?? [], ['name', 'description']);
+        $data['products'] = $shape($data['products'] ?? [], ['name', 'description', 'price']);
         $data['colors'] = $shape($data['colors'] ?? [], ['name', 'hex']);
         $data['fonts'] = $shape($data['fonts'] ?? [], ['name', 'usage']);
         $data['approved_examples'] = $shape($data['approved_examples'] ?? [], ['title', 'content']);

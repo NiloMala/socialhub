@@ -109,7 +109,7 @@ class BrandTest extends TestCase
 
         $this->putJson($url, $this->kit(), $headers)->assertOk();
         $this->getJson($url, $headers)->assertOk()
-            ->assertJsonPath('data.products.0', ['name' => 'Camiseta', 'description' => null])
+            ->assertJsonPath('data.products.0', ['name' => 'Camiseta', 'description' => null, 'price' => null])
             ->assertJsonPath('data.colors.0', ['name' => null, 'hex' => '#1A2B3C'])
             ->assertJsonPath('data.forbidden_words', []);
 

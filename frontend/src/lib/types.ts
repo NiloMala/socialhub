@@ -45,7 +45,7 @@ export interface BrandKit {
   target_audience: string | null
   tone_of_voice: string | null
   differentials: string[]
-  products: { name: string; description: string | null }[]
+  products: { name: string; description: string | null; price?: string | null }[]
   colors: { name: string | null; hex: string }[]
   fonts: { name: string; usage: 'heading' | 'body' | 'accent' | null }[]
   recommended_words: string[]

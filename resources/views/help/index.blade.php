@@ -116,6 +116,8 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 <p>Abra a marca e role até <b>Brand Kit</b>. É o “manual” que protege os seus posts e orienta o assistente de IA: descrição, público, tom de voz, logotipo, diferenciais, palavras recomendadas e palavras a evitar.</p>
 {{ $print('kit-da-marca', 'Kit da marca') }}
 <div class="dica"><b>Proteção contra erros:</b> palavras cadastradas como “a evitar” impedem a publicação. Nos planos com kit completo, um telefone que não está no kit também é barrado, e o sistema avisa sobre site ou preço diferente. Por isso, coloque no kit o telefone, o site e os preços corretos.</div>
+<h3 id="precos-e-links">Tabela de preços e links</h3>
+<p>No kit, informe o preço de cada produto. Se o texto citar o produto com outro valor, a publicação mostra um aviso. Na tela do post, os links que começam com https também são testados: se não abrirem, aparece um aviso. Os avisos não impedem publicar, então revise antes.</p>
 </section>
 
 <section id="contas">

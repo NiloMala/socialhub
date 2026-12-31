@@ -32,7 +32,7 @@ Não mostre o token em respostas, arquivos ou registros.
 ${canBrands ? `   Você pode organizar as marcas. Confira em GET /brands antes, para não duplicar.
    - Criar: POST /brands {"name":"...","description":"...","website":"https://..."}. Alterar: PATCH /brands/{marca}.
    - Kit: PUT /brands/{marca}/kit. Envie todos estes campos (null ou [] quando não houver informação):
-     {"institutional_description":null,"target_audience":null,"tone_of_voice":null,"differentials":["..."],"products":[{"name":"...","description":"..."}],"colors":[{"name":"...","hex":"#000000"}],"fonts":[{"name":"...","usage":"heading"}],"recommended_words":[],"forbidden_words":[],"approved_examples":[{"title":"...","content":"..."}]}
+     {"institutional_description":null,"target_audience":null,"tone_of_voice":null,"differentials":["..."],"products":[{"name":"...","description":"...","price":"99,90 ou null"}],"colors":[{"name":"...","hex":"#000000"}],"fonts":[{"name":"...","usage":"heading"}],"recommended_words":[],"forbidden_words":[],"approved_examples":[{"title":"...","content":"..."}]}
      O PUT substitui o kit inteiro: antes de alterar, leia o atual com GET e reenvie o que deve continuar.
    - Vincular uma conta à marca: PUT /social-accounts/{conta}/brand {"brand_id":"..."}.
    Não apague marcas sem o usuário pedir. Você não conecta nem desconecta contas.

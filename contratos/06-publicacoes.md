@@ -145,3 +145,7 @@ Mesma resposta de antes, sem mudança na tela. Texto dentro de imagem não é co
 Corpo opcional: `publish_at` (exige `posts.publish`). Só `draft` e `pending_approval`; o rascunho passa a `pending_approval`. Link novo cancela o anterior; vale 7 dias e deixa de valer se o post mudar. A página pública é `/aprovar/{token}` (fora da SPA). Aprovar leva a `approved`, ou `scheduled` com data futura; pedir ajuste volta a `draft`.
 
 Erros: `invalid_post_status` (409), `post_invalid` (422), `human_approval_required` (403 por chave de API; 422 ao agendar para YouTube).
+
+## Links e tabela de preços (2026-12-31)
+
+`GET /posts/{id}/validation` acrescenta em `warnings` os links `https` que não abriram (até 5, sem seguir redirecionamento, só endereços públicos). O kit aceita `products[].price` (opcional, ex.: `99,90`); preço diferente para um produto citado gera aviso no plano com kit completo.
