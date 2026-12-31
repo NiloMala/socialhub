@@ -180,6 +180,15 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 <p>Quando um botão está apagado, o motivo aparece junto dele. <b>Duplicar</b> e <b>Excluir</b> aparecem depois que a publicação existe.</p>
 {{ $print('publicar-agendar', 'Data, hora e ações da publicação') }}
 <p>Se uma rede falhar, abra a publicação para ver o motivo na conta correspondente e tente de novo. O histórico fica no fim da página.</p>
+<h3 id="aprovacao-cliente">Pedir aprovação ao cliente pelo WhatsApp</h3>
+<p>O seu cliente aprova pelo celular, sem criar conta.</p>
+<ol>
+<li>Abra a publicação salva e clique em <b>Pedir aprovação pelo WhatsApp</b>.</li>
+<li>Se quiser, escolha a data: ao ser aprovada, a publicação fica agendada sozinha. Não vale para o YouTube.</li>
+<li>Clique em <b>Gerar link</b> e depois em <b>Abrir o WhatsApp</b>, ou copie o link.</li>
+<li>O cliente vê a imagem e o texto e toca em <b>Aprovar</b> ou <b>Pedir ajuste</b>.</li>
+</ol>
+<p>A resposta aparece nas notificações e no histórico da publicação. O link vale por 7 dias e deixa de funcionar se a publicação for editada ou se você gerar outro. Envie só para o cliente: quem tiver o link consegue responder.</p>
 </section>
 
 <section id="calendario">

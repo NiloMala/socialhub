@@ -1,3 +1,4 @@
+import { ApprovalLink } from '../components/approval-link'
 import { CopyCaption } from '../components/copy-caption'
 import { accountLabel } from '../lib/account-label'
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
@@ -217,6 +218,8 @@ export function ComposerPage() {
           <Button onClick={() => runAction('approve')}>{t.posts.approve}</Button>
           <Button variant="secondary" onClick={() => runAction('reject')}>{t.posts.reject}</Button>
         </>}
+        {post && session.can('posts.approve') && (post.status === 'draft' || post.status === 'pending_approval') &&
+          <ApprovalLink scope={scope} postId={post.id} dirty={dirty} canSchedule={canPublish} onCreated={() => queryClient.invalidateQueries({ predicate: (query) => String(query.queryKey[0]).startsWith('post') })} />}
         {canCancel && <Button variant="secondary" onClick={() => runAction('cancel')}>{t.posts.cancel}</Button>}
         {canRetry && <Button variant="secondary" onClick={() => runAction('retry')}>{t.posts.retry}</Button>}
         {canDuplicate && <Button variant="secondary" onClick={() => runAction('duplicate')}><Copy size={15} />{t.posts.duplicate}</Button>}

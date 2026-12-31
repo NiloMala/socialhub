@@ -134,3 +134,14 @@ Salvar rascunho inválido é permitido. A validação barra o envio para aprova�
 `GET /posts/{id}/validation` e o bloqueio de publicar/agendar passam a conferir o texto contra o kit:
 erro para palavra ou telefone proibido, telefone fora do kit e conta de outra marca; aviso para endereço ou preço fora do kit.
 Mesma resposta de antes, sem mudança na tela. Texto dentro de imagem não é conferido; Stories não são conferidos.
+
+## Aprovação por link (2026-12-31)
+
+| Método | Rota | Permissão | Resposta |
+|---|---|---|---|
+| POST | `/posts/{id}/approval-link` | `posts.approve`, só pessoa logada | `201` `{url, message, publish_at, expires_at}` |
+| DELETE | `/posts/{id}/approval-link` | `posts.approve`, só pessoa logada | `204` |
+
+Corpo opcional: `publish_at` (exige `posts.publish`). Só `draft` e `pending_approval`; o rascunho passa a `pending_approval`. Link novo cancela o anterior; vale 7 dias e deixa de valer se o post mudar. A página pública é `/aprovar/{token}` (fora da SPA). Aprovar leva a `approved`, ou `scheduled` com data futura; pedir ajuste volta a `draft`.
+
+Erros: `invalid_post_status` (409), `post_invalid` (422), `human_approval_required` (403 por chave de API; 422 ao agendar para YouTube).

@@ -3,6 +3,7 @@
 use App\Modules\Campaigns\Http\Controllers\RedirectController;
 use App\Modules\Developers\Http\Controllers\OAuthConsentController;
 use App\Modules\Identity\Http\Controllers\GoogleController;
+use App\Modules\Posts\Http\Controllers\PublicApprovalController;
 use App\Modules\Social\Http\Controllers\MetaAuthController;
 use App\Modules\Social\Http\Controllers\OAuthController;
 use App\Modules\Social\Services\TemporaryMedia;
@@ -45,10 +46,16 @@ Route::get('privacidade', fn () => view('legal.privacy', [
     'notificationDays' => config('socialhub.retention.notification_days'),
 ]))->withoutMiddleware('web');
 
+// Aprovação pelo cliente final, sem conta: o token do endereço é a credencial.
+Route::middleware('throttle:30,1')->group(function () {
+    Route::get('aprovar/{token}', [PublicApprovalController::class, 'show'])->where('token', '[A-Za-z0-9]{48}');
+    Route::post('aprovar/{token}', [PublicApprovalController::class, 'decide'])->where('token', '[A-Za-z0-9]{48}');
+});
+
 Route::view('ajuda', 'help.index', ['email' => config('socialhub.legal.email')])->withoutMiddleware('web');
 
 Route::get('termos', fn () => view('legal.terms', config('socialhub.legal')))->withoutMiddleware('web');
 
 Route::get('/{path?}', SpaController::class)
-    ->where('path', '^(?!(?:api|sanctum|storage|spa|up|oauth|\.well-known)(?:/|$)).*$')
+    ->where('path', '^(?!(?:api|sanctum|storage|spa|up|oauth|aprovar|\.well-known)(?:/|$)).*$')
     ->withoutMiddleware('web');

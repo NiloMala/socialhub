@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\Posts\Http\Controllers\ApprovalLinkController;
 use App\Modules\Posts\Http\Controllers\PostController;
 use App\Modules\Posts\Http\Controllers\PublishingController;
 use App\Modules\Posts\Http\Controllers\TemplateController;
@@ -29,6 +30,8 @@ Route::middleware(['api-or-session', 'organization', 'workspace'])->group(functi
     Route::middleware('permission:posts.approve')->group(function () {
         Route::post('posts/{post}/approve', [PostController::class, 'approve']);
         Route::post('posts/{post}/reject', [PostController::class, 'reject']);
+        Route::post('posts/{post}/approval-link', [ApprovalLinkController::class, 'store']);
+        Route::delete('posts/{post}/approval-link', [ApprovalLinkController::class, 'destroy']);
     });
 
     Route::middleware('permission:posts.publish')->group(function () {
