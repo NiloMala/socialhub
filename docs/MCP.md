@@ -13,6 +13,7 @@
 | Ferramentas | Escopo |
 |---|---|
 | `list_workspaces` | `workspaces.view` |
+| `get_pending_actions` (`GET /api/v1/attention`) | `posts.view`; contas expiradas também `accounts.view` |
 | `list_brands`, `get_brand_context` | `brands.view` |
 | `list_social_accounts`, `get_account_capabilities` | `accounts.view` |
 | `list_media` | `media.view` |

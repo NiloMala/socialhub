@@ -208,6 +208,7 @@ usando o kit da marca. Não publique nem agende. Depois valide e me mostre o res
 </ul>
 <p>O endereço de conexão, usado nos passos abaixo, é:</p>
 <pre>{{ $mcp }}</pre>
+<p>Para saber das pendências, pergunte: <b>“o que precisa de mim no SocialHub?”</b>. O assistente lista o que falhou, o que aguarda aprovação, os rascunhos, o que sai nas próximas 24 horas e as contas expiradas.</p>
 <h3>A tela de autorização</h3>
 <p>No ChatGPT, no Claude e no Gemini, o SocialHub abre uma tela de autorização. Entre com a sua conta, escolha a organização e marque o que o assistente pode fazer. <b>Deixe “Publicar e agendar” desmarcado</b>, a menos que você queira que ele publique sem revisão.</p>
 <div class="estreita">{{ $print('autorizar', 'Tela em que você escolhe as permissões') }}</div>

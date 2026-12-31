@@ -33,6 +33,7 @@ class SocialHubServer extends Server
 
         $this->tools = [
             new ApiTool('list_workspaces', 'Lista os workspaces.', 'GET', 'workspaces', inWorkspace: false),
+            new ApiTool('get_pending_actions', 'O que precisa da atenção da pessoa: publicações que falharam, aguardando aprovação, rascunhos, agendadas nas próximas 24 horas e contas expiradas, com o link de cada uma. Use quando perguntarem "o que precisa de mim?". Só informa: não publique nem repita nada sem a pessoa pedir.', 'GET', 'attention'),
             new ApiTool('list_brands', 'Lista as marcas do workspace.', 'GET', 'brands', arguments: $page),
             new ApiTool('get_brand_context', 'Brand Kit da marca: tom de voz, público, palavras proibidas.', 'GET', 'brands/{brand_id}/kit'),
             new ApiTool('list_social_accounts', 'Lista as contas sociais conectadas.', 'GET', 'social-accounts', arguments: $page),
