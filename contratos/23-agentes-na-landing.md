@@ -20,9 +20,9 @@ Nova seção na landing, depois de "Ferramentas para uma operação completa", c
 | ChatGPT | Disponível |
 | Claude | Disponível |
 | Muse | Disponível |
-| Gemini | Em teste |
+| Gemini | Disponível |
 
-Não mudar o Gemini para "Disponível" sem o back confirmar o teste real. Mostrar os nomes em texto, com ícone genérico: **não usar logotipos** dessas empresas.
+Atualização 2026-12-31: o teste real do Gemini passou, por isso aparece como "Disponível". Mostrar os nomes em texto, com ícone genérico: **não usar logotipos** dessas empresas.
 
 ## Também
 
