@@ -1,10 +1,11 @@
 import { useState, type FormEvent } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Bot, Copy, Plus, Trash2 } from 'lucide-react'
+import { Copy, Plus, Trash2 } from 'lucide-react'
 import { operations } from '../lib/operations'
 import { useSession } from '../lib/session'
 import type { ApiKey } from '../lib/types'
 import { t } from '../i18n/pt-BR'
+import { AgentIcon } from '../components/agent-icon'
 import { DataState, Dialog, MutationNotice } from '../components/data'
 import { Alert, Button, Card, Field } from '../components/ui'
 
@@ -79,7 +80,7 @@ export function IntegrationsPage() {
   function submit(event: FormEvent) { event.preventDefault(); create.mutate() }
   return <><div className="page-header"><div><h1>{t.integrations.title}</h1><p>{t.integrations.subtitle}</p></div><Button onClick={() => setOpen(true)}><Plus size={16} />{t.integrations.connect}</Button></div>
     <DataState loading={query.isPending} error={query.error} empty={!keys.length} emptyTitle={t.integrations.empty} emptyText={t.integrations.emptyText} onRetry={() => query.refetch()}>
-      <div className="resource-list">{keys.map((key) => <div className="card resource-row" key={key.id}><div className="resource-icon"><Bot size={20} /></div><div className="resource-main"><strong>{key.name}</strong><span>{t.integrations.lastUsed}: {date(key.last_used_at)} · {key.scopes.includes('posts.publish') ? t.integrations.canPublish : t.integrations.draftsOnly}</span></div><Button variant="secondary" onClick={() => setRevoke(key)}><Trash2 size={15} />{t.integrations.disconnect}</Button></div>)}</div>
+      <div className="resource-list">{keys.map((key) => <div className="card resource-row" key={key.id}><div className="resource-icon"><AgentIcon name={key.name} prefix={key.prefix} /></div><div className="resource-main"><strong>{key.name}</strong><span>{t.integrations.lastUsed}: {date(key.last_used_at)} · {key.scopes.includes('posts.publish') ? t.integrations.canPublish : t.integrations.draftsOnly}</span></div><Button variant="secondary" onClick={() => setRevoke(key)}><Trash2 size={15} />{t.integrations.disconnect}</Button></div>)}</div>
     </DataState>
     <Card className="settings-card integration-guide"><div className="section-heading"><h2>{t.integrations.howTitle}</h2></div><div className="field"><label htmlFor="agent-kind">{t.integrations.kind}</label><select id="agent-kind" value={kind} onChange={(e) => setKind(e.target.value as 'api' | 'mcp')}><option value="api">{t.integrations.kindApi}</option><option value="mcp">{t.integrations.kindMcp}</option></select></div><ol>{(kind === 'mcp' ? t.integrations.mcpSteps : t.integrations.steps).map((step) => <li key={step}>{step}</li>)}</ol>{copied === 'guide' && <Alert tone="success">{t.integrations.copied}</Alert>}<pre className="integration-code">{text}</pre><Button variant="secondary" onClick={() => void copy(text, 'guide')}><Copy size={15} />{kind === 'mcp' ? t.integrations.copyCommand : t.integrations.copyGuide}</Button></Card>
     <Dialog open={open} title={t.integrations.connect} onClose={close}>
