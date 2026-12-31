@@ -48,3 +48,9 @@ SocialHub AI está no ar em https://socialhub.teatende.online, **com cobrança r
 - Produção usa MariaDB; os testes rodam em SQLite.
 
 **Vídeo da landing:** `frontend/src/assets/demo.mp4` é uma gravação da tela real com marcas fictícias (versionada). O CSS recorta a área 786×1008 a partir de x=567, y=36 de um quadro 1920×1080; um vídeo novo precisa seguir esse formato. Nunca gravar com contas ou dados reais.
+
+## MCP com login (2026-12-31)
+
+- Publicado OAuth 2.1 no `/mcp` (Laravel Passport) para ChatGPT e Claude; chaves `shk_` seguem iguais. Detalhes em `docs/MCP.md`.
+- Testado em PHPUnit e num servidor local de ponta a ponta. **Falta a conexão real pelo ChatGPT**, feita pelo dono.
+
