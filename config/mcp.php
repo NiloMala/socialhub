@@ -7,6 +7,13 @@ return [
         'https://chat.openai.com',
         'https://claude.ai',
         'https://claude.com',
+        // Gemini: endereços de retorno documentados pelo Google, só a parte de conectores MCP.
+        'https://oauth-redirect.googleusercontent.com/r/user_bound_custom-mcp-',
+        'https://oauth-redirect.googleusercontent.com/a/user_bound_custom-mcp-',
+        'https://oauth-redirect-sandbox.googleusercontent.com/r/user_bound_custom-mcp-',
+        'https://oauth-redirect-sandbox.googleusercontent.com/a/user_bound_custom-mcp-',
+        'https://oauth-redirect-test.googleusercontent.com/r/user_bound_custom-mcp-',
+        'https://oauth-redirect-test.googleusercontent.com/a/user_bound_custom-mcp-',
         'http://localhost',
         'http://127.0.0.1',
     ],

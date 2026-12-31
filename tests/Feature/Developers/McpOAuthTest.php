@@ -107,6 +107,20 @@ class McpOAuthTest extends TestCase
         $this->register('https://atacante.example/cb')->assertStatus(400);
     }
 
+    public function test_gemini_can_register_but_other_google_redirects_cannot(): void
+    {
+        $uris = [];
+        foreach (['oauth-redirect', 'oauth-redirect-sandbox', 'oauth-redirect-test'] as $host) {
+            foreach (['r', 'a'] as $path) {
+                $uris[] = "https://{$host}.googleusercontent.com/{$path}/user_bound_custom-mcp-52daa21ec0e9";
+            }
+        }
+        $this->postJson('/oauth/register', ['client_name' => 'Gemini', 'redirect_uris' => $uris])->assertCreated();
+
+        $this->register('https://oauth-redirect.googleusercontent.com/r/projeto-de-outra-pessoa')->assertStatus(400);
+        $this->register('https://oauth-redirect.googleusercontent.com/r/user_bound_custom-mcp-1/../projeto')->assertStatus(400);
+    }
+
     public function test_a_guest_is_sent_to_the_login_and_comes_back(): void
     {
         $url = $this->authorizeUrl($this->register()->json('client_id'));

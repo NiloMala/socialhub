@@ -6,6 +6,7 @@ use App\Modules\Ai\Services\ClaudeTextGenerator;
 use App\Modules\Ai\Services\TextGenerator;
 use App\Modules\Billing\Services\PlanLimits;
 use App\Modules\Brands\Models\Brand;
+use App\Modules\Developers\Http\Controllers\AgentRegisterController;
 use App\Modules\Developers\Http\Controllers\OAuthConsentController;
 use App\Modules\Developers\Models\ApiKey;
 use App\Modules\Developers\Services\Webhooks;
@@ -24,6 +25,7 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Laravel\Mcp\Server\Http\Controllers\OAuthRegisterController;
 use Laravel\Passport\Passport;
 
 class AppServiceProvider extends ServiceProvider
@@ -76,6 +78,7 @@ class AppServiceProvider extends ServiceProvider
     /** OAuth para agentes do MCP: código com PKCE; a permissão é a escolhida na tela de autorização. */
     private function configureOAuth(): void
     {
+        $this->app->bind(OAuthRegisterController::class, AgentRegisterController::class);
         Passport::tokensExpireIn(now()->addDay());
         Passport::refreshTokensExpireIn(now()->addDays(60));
         Passport::authorizationView(fn (array $parameters) => OAuthConsentController::screen($parameters));
