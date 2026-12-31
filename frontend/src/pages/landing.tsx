@@ -7,7 +7,8 @@ import { CyclePicker, PlanCard, type BillingCycle } from '../components/plan-car
 import { t } from '../i18n/pt-BR'
 import { operations } from '../lib/operations'
 import type { Plan } from '../lib/types'
-import demoVideo from '../assets/demo.mp4'
+import demoVideo from '../assets/demo-celular.mp4'
+import demoPoster from '../assets/telas/painel.jpg'
 import './landing-premium.css'
 
 const copy = t.landingPremium
@@ -35,7 +36,7 @@ function HeroVideo() {
     if (reducedMotion) { video.pause(); video.currentTime = 0 }
     else void video.play().catch(() => {})
   }, [reducedMotion])
-  return <div className="hero-video"><video ref={videoRef} src={demoVideo} autoPlay={!reducedMotion} muted loop playsInline controls={reducedMotion} preload="metadata" aria-label={copy.demoDescription} onLoadedData={(event) => { if (reducedMotion) { event.currentTarget.pause(); event.currentTarget.currentTime = 0 } }} /></div>
+  return <div className="hero-video"><video ref={videoRef} src={demoVideo} poster={demoPoster} autoPlay={!reducedMotion} muted loop playsInline controls={reducedMotion} preload="metadata" aria-label={copy.demoDescription} onLoadedData={(event) => { if (reducedMotion) { event.currentTarget.pause(); event.currentTarget.currentTime = 0 } }} /></div>
 }
 
 function NetworkGroup({ title, text, networks, tone }: { title: string; text?: string; networks: readonly { key: string; name: string }[]; tone: string }) {
