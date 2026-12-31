@@ -44,11 +44,18 @@ class LinkChecker
         [$host, $port, $ip] = $target;
 
         try {
-            // O IP conferido é o mesmo que será acessado.
-            $status = Http::withOptions([
-                'allow_redirects' => false, 'stream' => true,
+            // O IP conferido é o mesmo que será acessado. Sem "stream": ele troca de motor e ignora essa trava.
+            $request = fn () => Http::withOptions([
+                'allow_redirects' => false,
                 'curl' => [CURLOPT_RESOLVE => ["{$host}:{$port}:{$ip}"]],
-            ])->withUserAgent('SocialHubAI-LinkCheck/1.0')->connectTimeout(3)->timeout(5)->get($url)->status();
+            ])->withUserAgent('SocialHubAI-LinkCheck/1.0')->connectTimeout(3)->timeout(5);
+
+            $status = $request()->head($url)->status();
+
+            // Há sites que não respondem bem ao HEAD: confirma pedindo só o começo da página.
+            if ($status >= 400) {
+                $status = $request()->withHeaders(['Range' => 'bytes=0-2047'])->get($url)->status();
+            }
         } catch (Throwable) {
             return $broken;
         }
