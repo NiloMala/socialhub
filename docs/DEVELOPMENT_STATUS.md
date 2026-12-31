@@ -22,6 +22,7 @@ Atualizado em 2026-12-30. Para retomar o trabalho: [PROXIMA_SESSAO.md](PROXIMA_S
 | TikTok | Sim, como rascunho, já com as chaves de produção (2026-12-30) | App aprovado, disponível |
 | Bluesky, Telegram | Sim, texto (2026-12-30) | Disponível |
 | LinkedIn | Sim, perfil pessoal (2026-12-30) | Disponível |
+| Pinterest | Sim, no sandbox do Trial (2026-12-31) | Depende do acesso Standard |
 
 ## Pagamento testado (modo de teste, 2026-12-30)
 
