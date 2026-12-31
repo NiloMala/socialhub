@@ -41,7 +41,7 @@ export const t = {
     goDashboard: 'Ir para o painel', goLogin: 'Ir para o login',
   },
   nav: {
-    overview: 'Visão geral', content: 'Conteúdo', intelligence: 'Inteligência', operation: 'Operação', automation: 'Automação', developers: 'Desenvolvedores', settings: 'Configurações',
+    overview: 'Visão geral', main: 'Principal', manage: 'Gestão', system: 'Sistema', content: 'Conteúdo', intelligence: 'Inteligência', operation: 'Operação', automation: 'Automação', developers: 'Desenvolvedores', settings: 'Configurações',
     posts: 'Publicações', calendar: 'Calendário', studio: 'Estúdio IA', media: 'Biblioteca de mídia', templates: 'Templates', trends: 'Tendências', analytics: 'Analytics', recommendations: 'Recomendações',
     accounts: 'Contas sociais', brands: 'Marcas', campaigns: 'Campanhas', creators: 'Creators', inbox: 'Social Inbox', agents: 'Agentes IA', automations: 'Automações', history: 'Histórico de execução',
     rest: 'API REST', mcp: 'MCP Server', webhooks: 'Webhooks', integrations: 'Integrações', logs: 'Logs', organization: 'Organização', team: 'Equipe', permissions: 'Permissões', billing: 'Assinatura', usage: 'Consumo',
