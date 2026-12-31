@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
-import { ArrowRight, BarChart3, Bot, CalendarDays, Check, ChevronDown, ClipboardCheck, Image as ImageIcon, Layers3, Menu, ShieldCheck, X } from 'lucide-react'
+import { ArrowRight, BarChart3, Bot, CalendarDays, Check, MessageSquare, ChevronDown, ClipboardCheck, Image as ImageIcon, Layers3, Menu, ShieldCheck, X } from 'lucide-react'
 import { ProviderIcon } from '../components/brand-icons'
 import { CyclePicker, PlanCard, type BillingCycle } from '../components/plan-card'
 import { t } from '../i18n/pt-BR'
@@ -71,6 +71,29 @@ export function LandingPage() {
       <section className="premium-kit premium-reveal"><div className="premium-container premium-kit-grid"><div className="premium-section-heading"><h2>{t.landing.kitTitle}</h2><p>{t.landing.kitText}</p><span className="premium-kit-scope">{t.landing.kitScope}</span></div><div className="premium-kit-panel"><div className="premium-kit-panel-head"><ShieldCheck size={23} /><strong>{t.landing.kitEyebrow}</strong></div><ul>{t.landing.kitChecks.map((item, index) => <li key={item}><span className={index < 3 ? 'is-blocked' : 'is-warning'}>{index < 3 ? <X size={14} /> : <Check size={14} />}</span>{item}</li>)}</ul></div></div></section>
       <section className="premium-steps premium-reveal"><div className="premium-container"><div className="premium-section-heading"><h2>{copy.howTitle}</h2><p>{copy.howText}</p></div><ol>{copy.steps.map((step, index) => <li key={step.title}><span className="premium-step-number">0{index + 1}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol></div></section>
       <section id="recursos" className="premium-resources premium-reveal"><div className="premium-container"><div className="premium-section-heading"><h2>{copy.resourcesTitle}</h2><p>{copy.resourcesText}</p></div><div className="premium-feature-grid">{resources.map((feature) => <article key={feature.title}><span className="premium-feature-icon"><feature.icon size={21} /></span><h3>{feature.title}</h3><p>{feature.text}</p></article>)}</div></div></section>
+      <section className="premium-agents premium-reveal">
+        <div className="premium-container">
+          <div className="premium-section-heading">
+            <h2>{copy.agentsTitle}</h2>
+            <p>{copy.agentsSubtitle}</p>
+          </div>
+          <ul className="assistant-list">
+            {copy.assistants.map(({ name, testing }) => (
+              <li key={name}>
+                <MessageSquare size={20} aria-hidden="true" />
+                <strong>{name}</strong>
+                <small className={testing ? 'is-testing' : undefined}>
+                  {testing ? copy.testing : copy.ready}
+                </small>
+              </li>
+            ))}
+          </ul>
+          <ol className="assistant-steps">
+            {copy.agentsSteps.map((step) => <li key={step}>{step}</li>)}
+          </ol>
+          <p className="assistant-note">{copy.agentsNote}</p>
+        </div>
+      </section>
       <section id="redes" className="premium-networks premium-reveal"><div className="premium-container"><div className="premium-section-heading"><h2>{t.landing.networks}</h2></div><div className="premium-network-groups"><NetworkGroup title={copy.available} networks={copy.availableNetworks} tone="is-available" /><NetworkGroup title={copy.approval} text={copy.approvalText} networks={copy.approvalNetworks} tone="is-approval" /><NetworkGroup title={copy.soon} networks={copy.soonNetworks} tone="is-soon" /></div></div></section>
       {visiblePlans.length > 0 && <LandingPlans plans={visiblePlans} />}
       <section id="duvidas" className="premium-faq premium-reveal"><div className="premium-container premium-faq-grid"><div className="premium-section-heading"><h2>{copy.faqTitle}</h2></div><div className="premium-faq-list">{copy.faq.filter((_, index) => visiblePlans.length > 0 || index >= 3).map((item) => <details key={item.question}><summary>{item.question}<ChevronDown size={18} aria-hidden="true" /></summary><p>{item.answer}</p></details>)}</div></div></section>
