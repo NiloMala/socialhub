@@ -229,3 +229,4 @@
 
 a.sidebar-help{text-decoration:none}a.sidebar-help:hover{color:#fff}
 .agent-pill{display:inline-block;margin:0 0 0 8px;padding:1px 8px;border-radius:999px;background:#ede9fe;color:#6d28d9;font-size:11px;font-weight:650;vertical-align:middle;white-space:nowrap}
+.field-help{margin:0;font-size:12px;line-height:1.5;color:var(--muted)}.field-help a{color:#7c3aed;font-weight:650;text-decoration:underline}
