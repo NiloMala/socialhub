@@ -35,7 +35,8 @@ O back (Laravel, raiz do repositório) e o front (`frontend/`) são feitos por a
 | 19 | [Vídeo real na landing](19-video-landing.md) | Liberado | Pronto e publicado |
 | 20 | [Pinterest](20-pinterest.md) | Liberado | Pronto e publicado |
 | 21 | [Vídeo em formato de celular na landing](21-celular-landing.md) | Liberado | Pronto e publicado |
-| 22 | [Prévia da publicação no calendário](22-previa-no-calendario.md) | Liberado | Pendente |
-| 23 | [Assistentes de IA na landing](23-agentes-na-landing.md) | Liberado | Pendente |
+| 22 | [Prévia da publicação no calendário](22-previa-no-calendario.md) | Liberado | Pronto e publicado |
+| 23 | [Assistentes de IA na landing](23-agentes-na-landing.md) | Liberado | Pronto e publicado |
+| 24 | [Agendar na tela de criação](24-agendar-na-criacao.md) | Liberado | Pendente |
 
 Ainda sem contrato: portal do creator, social inbox, tendências, imagem e vídeo por IA, social commerce.
