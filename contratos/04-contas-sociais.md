@@ -9,7 +9,7 @@ Primeira integração real: **Bluesky**. As demais redes aparecem como "Em breve
 ```ts
 export type ProviderKey =
   | 'bluesky' | 'instagram' | 'facebook' | 'tiktok' | 'youtube' | 'linkedin'
-  | 'x' | 'threads' | 'pinterest' | 'google_business' | 'telegram'
+  | 'threads' | 'pinterest' | 'google_business' | 'telegram'
 
 export type Capability =
   | 'text' | 'images' | 'video' | 'carousel' | 'stories' | 'reels' | 'shorts'

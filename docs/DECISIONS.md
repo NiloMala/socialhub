@@ -16,3 +16,4 @@
 | 2026-12-29 | Geração de texto síncrona, com cota reservada | Resposta curta; imagem e vídeo serão assíncronos |
 | 2026-12-29 | Planos sem preço nem limite de fábrica | Decisão comercial, configurada pelo administrador |
 | 2026-12-29 | Senha de app antes de OAuth | OAuth exige URL pública com metadados; a atproto recomenda OAuth, então será migrado |
+| 2026-12-31 | X (Twitter) fora do produto | A API cobra por publicação, e mais caro com link; não cabe no preço dos planos |

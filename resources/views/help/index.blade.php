@@ -136,7 +136,7 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
     <tr><td>Bluesky</td><td>Use o seu usuário e uma <b>senha de app</b>, criada nas configurações do Bluesky. Não use a senha principal.</td></tr>
     <tr><td>Telegram</td><td>No Telegram, fale com @BotFather, envie <code>/newbot</code> e copie o token. Depois adicione o bot como administrador do canal, com permissão para publicar.</td></tr>
     <tr><td>Instagram, Facebook e Threads</td><td>Em aprovação pela Meta: a conexão pode não estar disponível para todos ainda. O Instagram precisa ser profissional e estar ligado a uma Página.</td></tr>
-    <tr><td>Pinterest e X</td><td>Em breve.</td></tr>
+    <tr><td>Pinterest</td><td>Em breve.</td></tr>
 </table></div>
 <p>Depois de conectar, a conta aparece na lista. Clique nela para trocar a marca, ver o que ela aceita, reconectar ou desconectar.</p>
 {{ $print('contas', 'Contas conectadas') }}

@@ -26,7 +26,7 @@ class ProviderRegistry
 
     private const NAMES = [
         'bluesky' => 'Bluesky', 'instagram' => 'Instagram', 'facebook' => 'Facebook', 'tiktok' => 'TikTok',
-        'youtube' => 'YouTube', 'linkedin' => 'LinkedIn', 'x' => 'X', 'threads' => 'Threads',
+        'youtube' => 'YouTube', 'linkedin' => 'LinkedIn', 'threads' => 'Threads',
         'pinterest' => 'Pinterest', 'google_business' => 'Google Business Profile', 'telegram' => 'Telegram',
     ];
 

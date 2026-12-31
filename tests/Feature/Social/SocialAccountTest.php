@@ -147,6 +147,6 @@ class SocialAccountTest extends TestCase
         $foreign = $this->headers();
         $this->getJson("/api/v1/social-accounts/{$id}", $foreign)->assertNotFound();
         $this->deleteJson("/api/v1/social-accounts/{$id}", [], $foreign)->assertNotFound();
-        $this->getJson('/api/v1/social-providers', $foreign)->assertOk()->assertJsonCount(11, 'data');
+        $this->getJson('/api/v1/social-providers', $foreign)->assertOk()->assertJsonCount(10, 'data');
     }
 }

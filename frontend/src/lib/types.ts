@@ -63,7 +63,7 @@ export interface Invitation { id: Ulid; email: string; role: Role; role_label: s
 export interface UserSession { id: string; ip_address: string | null; user_agent: string | null; last_active_at: IsoDate; current: boolean }
 export interface InvitationLookup { organization_name: string; email: string; role_label: string; account_exists: boolean }
 
-export type ProviderKey = 'bluesky' | 'instagram' | 'facebook' | 'tiktok' | 'youtube' | 'linkedin' | 'x' | 'threads' | 'pinterest' | 'google_business' | 'telegram'
+export type ProviderKey = 'bluesky' | 'instagram' | 'facebook' | 'tiktok' | 'youtube' | 'linkedin' | 'threads' | 'pinterest' | 'google_business' | 'telegram'
 export type Capability = 'text' | 'images' | 'video' | 'carousel' | 'stories' | 'reels' | 'shorts' | 'scheduling' | 'metrics' | 'comments' | 'direct_messages' | 'webhooks'
 export type CapabilityStatus = 'supported' | 'planned' | 'unsupported' | 'unknown'
 export interface SocialProvider { key: ProviderKey; name: string; available: boolean; auth_method: 'app_password' | 'bot_token' | 'oauth' | null; capabilities: Record<Capability, CapabilityStatus>; limits: { text_max_graphemes: number; text_max_bytes: number; images_max: number; image_max_bytes: number } | null }

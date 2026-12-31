@@ -20,7 +20,7 @@ Seções, nesta ordem:
 4. **Recursos:** calendário e agendamento; aprovação antes de publicar; várias marcas; biblioteca de mídia;
    agentes de IA via API e MCP (o cliente conecta o próprio agente).
 5. **Redes:** disponíveis: Instagram, Facebook (Páginas), Bluesky e Telegram. "Em breve": LinkedIn, TikTok,
-   YouTube, Threads, Pinterest e X. Ícones em `components/brand-icons.tsx`.
+   YouTube, Threads, Pinterest. Ícones em `components/brand-icons.tsx`.
 6. **Planos:** `GET /api/v1/plans` (público). Cada item: `name`, `description`, `price_cents` (null = "Sob consulta"),
    `currency`, `limits` (null = sem limite definido; não escrever "ilimitado"). Lista vazia: não mostrar a seção.
    Link "Ver planos" para `/planos`.

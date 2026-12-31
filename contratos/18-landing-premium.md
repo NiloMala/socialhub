@@ -37,7 +37,7 @@ Passar percepção de produto premium e levar ao cadastro. Hoje a página é cor
    - **Disponíveis:** YouTube, Bluesky, Telegram.
    - **Em aprovação pela plataforma:** Instagram, Facebook (Páginas), Threads, TikTok.
      Texto: "A integração está pronta e aguarda a aprovação da plataforma para novos clientes."
-   - **Em breve:** LinkedIn, Pinterest, X.
+   - **Em breve:** LinkedIn, Pinterest.
 8. **Planos:** `GET /api/v1/plans`, com o `plan-card` atual, anual e mensal. Lista vazia: não mostrar a seção
    nem o botão "Ver planos". Só quando houver planos, dizer "14 dias de teste grátis, sem cartão".
 9. **Dúvidas** (acordeão acessível), com estas respostas:

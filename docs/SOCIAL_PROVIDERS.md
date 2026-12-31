@@ -30,7 +30,6 @@ Bot API (https://core.telegram.org/bots/api). Cada cliente usa o próprio bot; n
 | LinkedIn | Produto "Share on LinkedIn" (`w_member_social`) para perfil; página de empresa exige Community Management API |
 | YouTube | `youtube.upload`; só vídeo; 100 envios/dia por projeto |
 | TikTok | Content Posting API; antes da auditoria os posts ficam privados |
-| X | Pago por uso: US$ 0,015 por post, US$ 0,20 com link |
 | Pinterest | Página de níveis de acesso indisponível na consulta |
 | Google Business | Acesso por formulário; exige site da empresa |
 
