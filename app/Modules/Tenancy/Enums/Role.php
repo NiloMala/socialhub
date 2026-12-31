@@ -51,13 +51,13 @@ enum Role: string
             self::MarketingManager => [
                 ...$read, Permission::MembersView, Permission::WorkspacesManage, Permission::BrandsManage,
                 Permission::AccountsManage, Permission::MediaManage, Permission::PostsCreate,
-                Permission::PostsApprove, Permission::PostsPublish, Permission::AnalyticsView,
+                Permission::PostsApprove, Permission::PostsSchedule, Permission::PostsPublish, Permission::AnalyticsView,
                 Permission::CampaignsView, Permission::CampaignsManage,
                 Permission::AutomationsManage,
             ],
             self::SocialMedia => [
                 ...$read, Permission::MediaManage, Permission::PostsCreate,
-                Permission::PostsPublish, Permission::AnalyticsView, Permission::CampaignsView,
+                Permission::PostsSchedule, Permission::PostsPublish, Permission::AnalyticsView, Permission::CampaignsView,
             ],
             self::Designer, self::Editor => [...$read, Permission::MediaManage, Permission::PostsCreate],
             self::Analyst => [...$read, Permission::AnalyticsView, Permission::CampaignsView],

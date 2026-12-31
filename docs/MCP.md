@@ -37,3 +37,7 @@ Testado em processo (`tests/Feature/Developers`). Leitura validada em 2026-12-31
 ## YouTube
 
 A política da API do YouTube proíbe publicar por agente ou MCP sem a aprovação de uma pessoa a cada envio. Com chave de API, publicar, agendar, repetir e importar em lote para uma conta do YouTube devolvem `403 human_approval_required`. Criar o rascunho e enviar para aprovação continua valendo.
+
+## Níveis (2026-12-31)
+
+`posts.create` = rascunho; `posts.schedule` = agenda e cancela, com pelo menos 1 h de antecedência (`schedule_too_soon`); `posts.publish` = publica e agenda. Chaves antigas com `posts.publish` continuam agendando. Relatório mensal: `GET /api/v1/reports/agents?month=AAAA-MM` (`analytics.view`).

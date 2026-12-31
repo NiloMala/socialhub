@@ -16,6 +16,7 @@
     <label class="option"><input type="checkbox" checked disabled> Ler marcas, contas, mídia, publicações, campanhas e relatórios</label>
     <label class="option"><input type="checkbox" name="allow[]" value="draft" checked> Criar e editar rascunhos e enviar para aprovação</label>
     <label class="option"><input type="checkbox" name="allow[]" value="campaigns"> Criar e gerenciar campanhas</label>
+    <label class="option"><input type="checkbox" name="allow[]" value="schedule"> Agendar com pelo menos 1 hora de antecedência (no YouTube, só uma pessoa)</label>
     <label class="option"><input type="checkbox" name="allow[]" value="publish"> Publicar e agendar sem revisão (no YouTube, sempre só uma pessoa)</label>
     <button type="submit">Autorizar</button>
 </form>

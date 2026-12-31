@@ -37,9 +37,9 @@ class ApiKeyController
             'expires_in_days' => ['nullable', 'integer', 'min:1', 'max:730'],
         ]);
 
-        if (in_array('posts.publish', $data['scopes'], true)
+        if (array_intersect(['posts.schedule', 'posts.publish'], $data['scopes'])
             && ! app(PlanLimits::class)->feature(app(TenantContext::class)->organization()->id, 'api_publish')) {
-            throw new ApiException('plan_feature_unavailable', 'No seu plano, o agente cria rascunhos e envia para aprovação. Publicar pela API exige o plano Pro.', 422);
+            throw new ApiException('plan_feature_unavailable', 'No seu plano, o agente cria rascunhos e envia para aprovação. Agendar ou publicar pela API exige o plano Pro.', 422);
         }
 
         $token = ApiKey::PREFIX.Str::random(48);

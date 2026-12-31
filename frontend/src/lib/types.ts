@@ -2,7 +2,7 @@ export type Ulid = string
 export type IsoDate = string
 export type Locale = 'pt_BR' | 'en' | 'es'
 export type Role = 'owner' | 'admin' | 'marketing_manager' | 'social_media' | 'designer' | 'editor' | 'analyst' | 'approver' | 'creator' | 'client' | 'ai_agent'
-export type Permission = 'organization.view' | 'organization.update' | 'members.view' | 'members.manage' | 'workspaces.view' | 'workspaces.manage' | 'brands.view' | 'brands.manage' | 'accounts.view' | 'accounts.manage' | 'media.view' | 'media.manage' | 'posts.view' | 'posts.create' | 'posts.approve' | 'posts.publish' | 'campaigns.view' | 'campaigns.manage' | 'automations.manage' | 'analytics.view' | 'billing.manage' | 'developers.manage' | 'audit.view'
+export type Permission = 'organization.view' | 'organization.update' | 'members.view' | 'members.manage' | 'workspaces.view' | 'workspaces.manage' | 'brands.view' | 'brands.manage' | 'accounts.view' | 'accounts.manage' | 'media.view' | 'media.manage' | 'posts.view' | 'posts.create' | 'posts.approve' | 'posts.schedule' | 'posts.publish' | 'campaigns.view' | 'campaigns.manage' | 'automations.manage' | 'analytics.view' | 'billing.manage' | 'developers.manage' | 'audit.view'
 
 export interface User {
   id: Ulid

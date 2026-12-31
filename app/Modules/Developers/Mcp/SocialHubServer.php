@@ -47,7 +47,7 @@ class SocialHubServer extends Server
             new ApiTool('update_post', 'Altera um post; ele volta a rascunho.', 'PATCH', 'posts/{post_id}', arguments: $post),
             new ApiTool('validate_post', 'Valida o post contra cada conta de destino.', 'GET', 'posts/{post_id}/validation'),
             new ApiTool('submit_for_approval', 'Envia o rascunho para aprovação.', 'POST', 'posts/{post_id}/submit'),
-            new ApiTool('schedule_post', 'Agenda a publicação (efeito externo). Não vale para o YouTube: lá só uma pessoa agenda, no painel.', 'POST', 'posts/{post_id}/schedule', arguments: fn (S $s) => [
+            new ApiTool('schedule_post', 'Agenda a publicação (efeito externo). Conexões que não podem publicar precisam agendar com 1 hora de antecedência. Não vale para o YouTube: lá só uma pessoa agenda, no painel.', 'POST', 'posts/{post_id}/schedule', arguments: fn (S $s) => [
                 'scheduled_at' => $s->string()->description('ISO 8601 com fuso.')->required(),
             ]),
             new ApiTool('publish_post', 'Publica agora na rede (efeito externo e público). Não vale para o YouTube: lá só uma pessoa publica, no painel.', 'POST', 'posts/{post_id}/publish'),

@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\Posts\Http\Controllers\AgentReportController;
 use App\Modules\Posts\Http\Controllers\ApprovalLinkController;
 use App\Modules\Posts\Http\Controllers\PostController;
 use App\Modules\Posts\Http\Controllers\PublishingController;
@@ -36,9 +37,14 @@ Route::middleware(['api-or-session', 'organization', 'workspace'])->group(functi
 
     Route::middleware('permission:posts.publish')->group(function () {
         Route::post('posts/import', [PublishingController::class, 'import']);
-        Route::post('posts/{post}/schedule', [PublishingController::class, 'schedule']);
         Route::post('posts/{post}/publish', [PublishingController::class, 'publish']);
         Route::post('posts/{post}/retry', [PublishingController::class, 'retry']);
+    });
+
+    Route::middleware('permission:posts.schedule')->group(function () {
+        Route::post('posts/{post}/schedule', [PublishingController::class, 'schedule']);
         Route::post('posts/{post}/cancel', [PublishingController::class, 'cancel']);
     });
+
+    Route::get('reports/agents', [AgentReportController::class, 'show'])->middleware('permission:analytics.view');
 });

@@ -18,7 +18,7 @@ class ApiKey extends Model
         Permission::WorkspacesView, Permission::BrandsView, Permission::BrandsManage,
         Permission::AccountsView, Permission::MediaView, Permission::MediaManage,
         Permission::PostsView, Permission::PostsCreate, Permission::PostsApprove,
-        Permission::PostsPublish, Permission::CampaignsView, Permission::CampaignsManage, Permission::AnalyticsView,
+        Permission::PostsSchedule, Permission::PostsPublish, Permission::CampaignsView, Permission::CampaignsManage, Permission::AnalyticsView,
     ];
 
     protected $fillable = [
@@ -34,7 +34,9 @@ class ApiKey extends Model
 
     public function allows(Permission $permission): bool
     {
-        return in_array($permission->value, $this->scopes, true);
+        // Quem pode publicar também pode agendar, inclusive as chaves criadas antes de o agendamento ser separado.
+        return in_array($permission->value, $this->scopes, true)
+            || ($permission === Permission::PostsSchedule && in_array(Permission::PostsPublish->value, $this->scopes, true));
     }
 
     /** Nome para mostrar como autor. O app do Gemini se cadastra como "Google". */

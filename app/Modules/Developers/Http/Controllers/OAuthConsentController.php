@@ -28,6 +28,7 @@ class OAuthConsentController
         ],
         'draft' => [Permission::PostsCreate],
         'campaigns' => [Permission::CampaignsManage],
+        'schedule' => [Permission::PostsSchedule],
         'publish' => [Permission::PostsPublish],
     ];
 
@@ -76,7 +77,7 @@ class OAuthConsentController
         $data = $request->validate([
             'organization_id' => ['required', 'string'],
             'allow' => ['sometimes', 'array'],
-            'allow.*' => ['string', 'in:draft,campaigns,publish'],
+            'allow.*' => ['string', 'in:draft,campaigns,schedule,publish'],
         ]);
         $user = $request->user();
         $member = self::organizations($user)->firstWhere('organization_id', $data['organization_id']);
@@ -84,8 +85,8 @@ class OAuthConsentController
 
         $allow = ['read', ...($data['allow'] ?? [])];
 
-        if (in_array('publish', $allow, true) && ! app(PlanLimits::class)->feature($member->organization_id, 'api_publish')) {
-            return back()->withErrors(['allow' => 'No seu plano, o agente cria rascunhos. Publicar por agente exige o plano Pro.']);
+        if (array_intersect(['schedule', 'publish'], $allow) && ! app(PlanLimits::class)->feature($member->organization_id, 'api_publish')) {
+            return back()->withErrors(['allow' => 'No seu plano, o agente cria rascunhos. Agendar ou publicar por agente exige o plano Pro.']);
         }
 
         // Ninguém entrega a um agente mais do que o próprio papel permite.

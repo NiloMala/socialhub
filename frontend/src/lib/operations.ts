@@ -17,6 +17,7 @@ export const operations = {
   postEvents: (scope: Scope, id: string) => request<ApiData<PostEvent[]>>(`/posts/${id}/events`, scoped(scope)),
   approvalLink: (scope: Scope, id: string, publishAt: string | null) => request<ApiData<{ url: string; message: string }>>(`/posts/${id}/approval-link`, { ...scoped(scope), method: 'POST', body: { publish_at: publishAt } }),
   revokeApprovalLink: (scope: Scope, id: string) => request<void>(`/posts/${id}/approval-link`, { ...scoped(scope), method: 'DELETE' }),
+  agentReport: (scope: Scope, month: string) => request<ApiData<{ month: string; agents: { name: string; created: number; published: number; approved: number; waiting: number; returned: number; discarded: number }[] }>>(`/reports/agents?month=${month}`, scoped(scope)),
   submitPost: (scope: Scope, id: string) => request<ApiData<Post>>(`/posts/${id}/submit`, { ...scoped(scope), method: 'POST' }),
   approvePost: (scope: Scope, id: string) => request<ApiData<Post>>(`/posts/${id}/approve`, { ...scoped(scope), method: 'POST' }),
   rejectPost: (scope: Scope, id: string, comment: string) => request<ApiData<Post>>(`/posts/${id}/reject`, { ...scoped(scope), method: 'POST', body: { comment } }),

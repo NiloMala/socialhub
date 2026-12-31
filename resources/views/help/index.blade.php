@@ -223,6 +223,13 @@ usando o kit da marca. Não publique nem agende. Depois valide e me mostre o res
 <p>No ChatGPT, no Claude e no Gemini, o SocialHub abre uma tela de autorização. Entre com a sua conta, escolha a organização e marque o que o assistente pode fazer. <b>Deixe “Publicar e agendar” desmarcado</b>, a menos que você queira que ele publique sem revisão.</p>
 <div class="estreita">{{ $print('autorizar', 'Tela em que você escolhe as permissões') }}</div>
 <p>Para cortar o acesso depois: <b>Desenvolvedores → API REST</b> e exclua a conexão com “(login)” no nome. Cada conexão conta no limite de chaves do plano.</p>
+<h3 id="niveis">O quanto o assistente pode fazer</h3>
+<ul>
+<li><b>Só rascunhos:</b> ele cria e envia para aprovação. Uma pessoa publica.</li>
+<li><b>Agendar:</b> ele agenda com pelo menos 1 hora de antecedência, para você poder ver e cancelar. Não publica na hora.</li>
+<li><b>Publicar:</b> ele publica e agenda sozinho. A publicação é pública na hora.</li>
+</ul>
+<p>Agendar e publicar dependem do plano, e no YouTube só uma pessoa faz isso. Para mudar o nível, desconecte e conecte de novo. O quanto cada assistente preparou e foi aproveitado no mês aparece em <b>Analytics</b>.</p>
 </section>
 
 <section id="chatgpt">

@@ -19,6 +19,7 @@ enum Permission: string
     case PostsView = 'posts.view';
     case PostsCreate = 'posts.create';
     case PostsApprove = 'posts.approve';
+    case PostsSchedule = 'posts.schedule';
     case PostsPublish = 'posts.publish';
     case CampaignsView = 'campaigns.view';
     case CampaignsManage = 'campaigns.manage';

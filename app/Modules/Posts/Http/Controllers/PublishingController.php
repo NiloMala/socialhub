@@ -9,6 +9,7 @@ use App\Modules\Posts\Services\PostContent;
 use App\Modules\Posts\Services\PostWriter;
 use App\Modules\Posts\Services\Publisher;
 use App\Modules\Social\Models\SocialAccount;
+use App\Modules\Tenancy\Enums\Permission;
 use App\Modules\Tenancy\Support\TenantContext;
 use App\Support\Audit\Audit;
 use App\Support\Http\ApiException;
@@ -35,6 +36,12 @@ class PublishingController
         $this->assertPersonForYouTube($request, $model->targets()->pluck('social_account_id')->all());
         $this->assertValid($model);
         $at = Carbon::parse($data['scheduled_at'])->utc();
+
+        // Quem só agenda não publica na prática: a pessoa precisa de tempo para ver e cancelar.
+        $key = $request->attributes->get('api_key');
+        if ($key && ! $key->allows(Permission::PostsPublish) && $at->lt(now()->addHour())) {
+            throw new ApiException('schedule_too_soon', 'Esta conexão só agenda com pelo menos 1 hora de antecedência, para uma pessoa poder revisar.', 422);
+        }
 
         $this->claim($model, self::STARTABLE, ['status' => 'scheduled', 'scheduled_at' => $at]);
         $model->targets()->where('status', '!=', 'published')
