@@ -166,6 +166,9 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 {{ $print('novo-post', 'Preenchendo uma publicação') }}
 {{ $print('escolher-imagem', 'Escolhendo a imagem: clique nela e depois em “Usar seleção”') }}
 <p>Também há <b>Importar CSV</b>, para subir várias publicações de uma vez, e <b>Templates</b>, para reaproveitar textos.</p>
+<h3 id="adaptar">Um conteúdo, um texto para cada rede</h3>
+<p>Salve o rascunho com duas ou mais contas e clique em <b>Adaptar para cada rede com a IA</b>. O pedido é copiado: cole no assistente conectado (ChatGPT, Claude, Gemini ou Muse). Quando ele terminar, recarregue a página e revise o texto de cada conta. O Pinterest aceita só uma imagem.</p>
+<p>Para aprovar várias de uma vez, use <b>Aprovar em lote</b> na lista de publicações.</p>
 </section>
 
 <section id="agendar">
