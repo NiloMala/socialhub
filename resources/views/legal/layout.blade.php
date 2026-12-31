@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@yield('title') — SocialHub AI</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
 :root{color-scheme:light dark;--bg:#fff;--text:#17213a;--muted:#5b6780;--line:#e6eaf2;--link:#6d28d9}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1424;--text:#e8ebf5;--muted:#a5adc3;--line:#2a3352;--link:#b79cff}}

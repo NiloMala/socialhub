@@ -32,7 +32,7 @@
 
 <h2>4. Com quem os dados são compartilhados</h2>
 <ul>
-<li><strong>Redes sociais que você conectar</strong> (hoje Bluesky e Telegram): recebem o conteúdo que você manda publicar. O que for publicado passa a seguir a política de cada rede.</li>
+<li><strong>Redes sociais que você conectar</strong> (Bluesky, Telegram, Facebook, Instagram, Threads, LinkedIn, YouTube, TikTok e Pinterest, conforme estiverem disponíveis para a sua conta): recebem o conteúdo que você manda publicar. O que for publicado passa a seguir a política de cada rede.</li>
 <li><strong>Google:</strong> no login com Google e no carregamento das fontes da interface.</li>
 <li><strong>Cloudflare:</strong> entrega e proteção do site.</li>
 <li><strong>Provedor de hospedagem:</strong> onde ficam o banco de dados e os arquivos.</li>
