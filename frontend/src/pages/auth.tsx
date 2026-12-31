@@ -23,7 +23,7 @@ function AuthNetworkArt() {
 }
 
 function AuthFrame({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
-  return <div className="auth-layout"><aside className="auth-side"><Link to="/login" className="auth-brand"><span className="brand-mark" aria-hidden="true" /><span>SocialHub <strong>AI</strong></span></Link><AuthNetworkArt /><div className="auth-side-copy"><h2>{t.auth.tagline}</h2><p>{t.auth.description}</p></div><div className="auth-side-foot">{t.auth.footer}</div></aside><main className="auth-main"><div className="auth-main-top"><span className="brand-mark" aria-hidden="true" /><span>SocialHub AI</span></div><div className="auth-form-wrap"><div className="auth-heading"><h1>{title}</h1><p>{subtitle}</p></div>{children}</div></main></div>
+  return <div className="auth-layout"><aside className="auth-side"><Link to="/" className="auth-brand"><span className="brand-mark" aria-hidden="true" /><span>SocialHub <strong>AI</strong></span></Link><AuthNetworkArt /><div className="auth-side-copy"><h2>{t.auth.tagline}</h2><p>{t.auth.description}</p></div><div className="auth-side-foot">{t.auth.footer}</div></aside><main className="auth-main"><div className="auth-main-top"><span className="brand-mark" aria-hidden="true" /><span>SocialHub AI</span></div><div className="auth-form-wrap"><div className="auth-heading"><h1>{title}</h1><p>{subtitle}</p></div>{children}</div></main></div>
 }
 
 function FormError({ error }: { error: unknown }) {
