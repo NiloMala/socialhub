@@ -40,7 +40,7 @@ export const t = {
     emailSuccessTitle: 'E-mail verificado', emailSuccess: 'Seu endereço de e-mail foi confirmado.', emailInvalidTitle: 'Link inválido ou expirado', emailInvalid: 'Entre na sua conta para pedir outro e-mail de verificação.',
     goDashboard: 'Ir para o painel', goLogin: 'Ir para o login',
   },
-  nav: {
+  nav: { help: 'Central de ajuda',
     overview: 'Visão geral', main: 'Principal', manage: 'Gestão', system: 'Sistema', content: 'Conteúdo', intelligence: 'Inteligência', operation: 'Operação', automation: 'Automação', developers: 'Desenvolvedores', settings: 'Configurações',
     posts: 'Publicações', calendar: 'Calendário', studio: 'Estúdio IA', media: 'Biblioteca de mídia', templates: 'Templates', trends: 'Tendências', analytics: 'Analytics', recommendations: 'Recomendações',
     accounts: 'Contas sociais', brands: 'Marcas', campaigns: 'Campanhas', creators: 'Creators', inbox: 'Social Inbox', agents: 'Agentes IA', automations: 'Automações', history: 'Histórico de execução',
@@ -55,7 +55,7 @@ export const t = {
     greeting: 'Olá', subtitle: 'Bem-vindo ao seu espaço de trabalho.',
     startTitle: 'Seu espaço está pronto para crescer', startText: 'Sua organização e seu workspace já estão preparados. As ferramentas de conteúdo, análise e automação aparecerão aqui à medida que forem disponibilizadas.',
     orgTitle: 'Organização ativa', workspaceTitle: 'Workspace ativo', nextTitle: 'Próximos passos', nextText: 'Confira os dados da sua organização e deixe seu perfil atualizado para a equipe.',
-    editOrganization: 'Ver organização', editProfile: 'Editar perfil', pending: 'Central de ajuda em breve.',
+    editOrganization: 'Ver organização', editProfile: 'Editar perfil',
   },
   profile: {
     title: 'Meu perfil', subtitle: 'Atualize seus dados e proteja sua conta.', details: 'Dados pessoais', detailsText: 'Seu nome e preferências de idioma e horário.',

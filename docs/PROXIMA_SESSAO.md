@@ -54,3 +54,6 @@ SocialHub AI está no ar em https://socialhub.teatende.online, **com cobrança r
 - Publicado OAuth 2.1 no `/mcp` (Laravel Passport) para ChatGPT e Claude; chaves `shk_` seguem iguais. Detalhes em `docs/MCP.md`.
 - Testado em PHPUnit e num servidor local de ponta a ponta. **Conexão real pelo ChatGPT validada pelo dono em 2026-12-31** (26 ferramentas, leitura de workspaces, marcas e contas). Rascunho criado pelo ChatGPT com o kit da marca (conferido no banco: `draft`, sem publicar). Gemini validado pelo dono em 2026-12-31 (login OAuth, leitura das marcas). Claude usa chave; conector do claude.ai por login ainda não testado.
 
+## Central de Ajuda
+
+`/ajuda` (`resources/views/help/index.blade.php`, prints em `public/ajuda-img/`, só dados fictícios). Mudou uma tela ou uma regra, atualize o texto e o print. Os passos do Claude vieram da ajuda oficial; o conector por login no claude.ai ainda não foi testado.

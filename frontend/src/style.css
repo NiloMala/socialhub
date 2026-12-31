@@ -226,3 +226,5 @@
 .calendar-preview-meta strong { text-transform: none; }
 .calendar-preview-meta .status-pill { margin-left: auto; }
 .calendar-preview .dialog-actions { flex-wrap: wrap; }
+
+a.sidebar-help{text-decoration:none}a.sidebar-help:hover{color:#fff}
