@@ -22,6 +22,7 @@ SocialHub AI está no ar em https://socialhub.teatende.online, **com cobrança r
 4. **Operador nas páginas legais:** `LEGAL_NAME` e `LEGAL_DOCUMENT` no `.env` do servidor (desde 2026-12-30).
 - **Pinterest:** publicado e validado no sandbox. Acesso **Standard** pedido em 2026-12-31 (app 1665422), pendente. Aprovado: trocar PINTEREST_API_URL do servidor para https://api.pinterest.com/v5, reconectar a conta, publicar um Pin real e mover o Pinterest para "Disponíveis" na landing.
 - **Google/YouTube:** e-mail de requisitos recebido em 2026-12-31. Agentes e chaves não publicam nem agendam no YouTube (`human_approval_required`); não reabrir. Respondido em 2026-12-31 com uma conta de teste dedicada (organização "Google Review", sem prazo; senha fora do repositório). Não excluir a conta nem trocar a senha até o fim da análise; aguardar o retorno do Google.
+- **Google Perfil da Empresa:** acesso à API pedido em 2026-12-31 (projeto do login do Google, perfil da AuroraTech). Prazo informado: 7 a 10 dias úteis. Não abrir outro caso. Liberado = cota de 300 QPM no console (0 = não). O provedor `google_business` ainda não foi escrito.
 5. **Meta:** verificação da empresa enviada em 2026-12-30 (textos da análise em `docs/meta/app-review.md`). verificação da empresa e App Review (sem isso, cliente de fora não conecta
    Instagram, Facebook nem Threads).
 5. **Google:** responder os e-mails da verificação do YouTube (enviada em 2026-12-30).
