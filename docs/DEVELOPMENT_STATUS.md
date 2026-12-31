@@ -52,4 +52,4 @@ depende de chave (`ANTHROPIC_API_KEY` ou Muse).
 - Pedido pronto para a IA adaptar por rede e aprovação em lote.
 - Aviso de link quebrado e tabela de preços no kit.
 
-Testes: 129 passaram. Falta o dono testar em produção, e a política de privacidade ainda não cita o nome e o recado de quem aprova por link.
+Testes: 129 passaram. Falta o dono testar em produção.

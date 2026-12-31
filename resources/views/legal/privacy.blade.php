@@ -18,6 +18,7 @@
 <li><strong>Conteúdo:</strong> publicações, imagens, vídeos, identidade de marca, modelos, agendamentos e o resultado de cada publicação (endereço e identificador na rede).</li>
 <li><strong>Métricas:</strong> números que a rede social disponibiliza, como seguidores e interações, quando disponíveis.</li>
 <li><strong>Campanhas:</strong> dados de creators e conversões que a organização informar. Nos links rastreáveis contamos apenas o número de cliques, sem guardar quem clicou.</li>
+<li><strong>Aprovação por link:</strong> quando um cliente responde a um link de aprovação, sem ter conta, guardamos o nome que informar, o recado, a decisão e a data. A organização que enviou o link vê esses dados. Eles ficam no histórico da publicação até ela ou a organização ser excluída, e nos registros de auditoria pelo prazo indicado abaixo.</li>
 <li><strong>Segurança e funcionamento:</strong> endereço IP, navegador, data e ações realizadas, em sessões, registros de auditoria e registros do servidor.</li>
 </ul>
 
