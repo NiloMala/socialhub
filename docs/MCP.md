@@ -28,3 +28,7 @@ Upload de mídia, geração de imagem e vídeo.
 ## Situação
 
 Testado em processo (`tests/Feature/Developers`). Não testado com um cliente MCP real.
+
+## YouTube
+
+A política da API do YouTube proíbe publicar por agente ou MCP sem a aprovação de uma pessoa a cada envio. Com chave de API, publicar, agendar, repetir e importar em lote para uma conta do YouTube devolvem `403 human_approval_required`. Criar o rascunho e enviar para aprovação continua valendo.

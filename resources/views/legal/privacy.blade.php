@@ -2,7 +2,7 @@
 @section('title', 'Política de Privacidade')
 @section('content')
 <h1>Política de Privacidade</h1>
-<small>Atualizada em 30 de dezembro de 2026.</small>
+<small>Atualizada em 31 de dezembro de 2026.</small>
 
 <p>Esta política explica como o SocialHub AI, disponível em socialhub.teatende.online, trata dados pessoais, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
 
@@ -50,6 +50,14 @@
 
 <h3>TikTok</h3>
 <p>Ao conectar o TikTok, recebemos a identificação, o nome e a foto da conta e os tokens de acesso. Usamos apenas para enviar, como rascunho, os vídeos que você pedir; a publicação é concluída por você no aplicativo do TikTok. Você pode retirar o acesso desconectando a conta aqui ou nas configurações do TikTok.</p>
+
+<h3>Dados das APIs do Google</h3>
+<p>Vale para o login com Google e para os canais do YouTube.</p>
+<ul>
+<li>Compartilhamento: não vendemos esses dados, não os usamos em publicidade, não os enviamos a provedores de inteligência artificial e não os usamos para treinar modelos. Eles ficam nos servidores do provedor de hospedagem e passam pela Cloudflare. Se a organização criar um token para um agente ou integração, ele pode ler o nome do canal e os números que o token permitir, mas não pode publicar nem agendar no YouTube.</li>
+<li>Proteção: conexão criptografada (HTTPS), tokens de acesso guardados criptografados, separação entre organizações e controle de permissões.</li>
+<li>Guarda e exclusão: ao desconectar o canal, apagamos os tokens e pedimos ao Google a revogação do acesso. O nome e a foto do canal, o histórico de publicações e os números já coletados ficam até a exclusão da organização, ou até você pedir a exclusão pelo contato desta política (atendida em até 15 dias).</li>
+</ul>
 
 <h3>YouTube</h3>
 <p>Ao conectar um canal, usamos os Serviços de API do YouTube para enviar os vídeos que você pedir e ler o nome, a foto e os números do canal e dos vídeos enviados. Esses dados seguem também a <a href="https://policies.google.com/privacy">Política de Privacidade do Google</a>. Você pode retirar o acesso a qualquer momento desconectando a conta aqui ou em <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>

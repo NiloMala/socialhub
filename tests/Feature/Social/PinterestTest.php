@@ -18,6 +18,12 @@ class PinterestTest extends TestCase
 
     private const API = 'https://api.pinterest.com/v5';
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+        config(['services.pinterest.api_url' => self::API]);
+    }
+
     public function test_login_sends_the_app_credentials_and_reads_the_user(): void
     {
         config(['services.pinterest.app_id' => '1', 'services.pinterest.app_secret' => 's']);

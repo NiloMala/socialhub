@@ -6,6 +6,7 @@ use App\Modules\Developers\Services\HostResolver;
 use App\Modules\Social\Models\SocialAccount;
 use App\Modules\Tenancy\Enums\Role;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
@@ -54,6 +55,33 @@ class DeveloperAccessTest extends TestCase
         $this->flushHeaders();
 
         return $this->withToken($token)->withHeader('X-Workspace-Id', $this->workspace);
+    }
+
+    public function test_a_key_cannot_publish_to_youtube(): void
+    {
+        $channel = SocialAccount::withoutEvents(fn () => SocialAccount::forceCreate([
+            'organization_id' => $this->organization->id, 'workspace_id' => $this->workspace, 'provider' => 'youtube',
+            'external_id' => 'UC1', 'username' => '@loja', 'auth_method' => 'oauth', 'status' => 'connected', 'connected_at' => now(),
+        ]));
+        $token = $this->createKey(['posts.view', 'posts.create', 'posts.publish']);
+        $at = ['scheduled_at' => now()->addDay()->toIso8601String()];
+
+        $id = $this->external($token)->postJson('/api/v1/posts', ['text' => 'Vídeo', 'targets' => [['account_id' => $channel->id]]])
+            ->assertCreated()->json('data.id');
+        foreach (['publish' => [], 'schedule' => $at] as $action => $body) {
+            $this->external($token)->postJson("/api/v1/posts/{$id}/{$action}", $body)
+                ->assertForbidden()->assertJsonPath('error.code', 'human_approval_required');
+        }
+        $csv = UploadedFile::fake()->createWithContent('p.csv', "scheduled_at,text\n2030-01-01 10:00,Oi\n");
+        $this->external($token)->post('/api/v1/posts/import', ['file' => $csv, 'account_ids' => [$channel->id]], ['Accept' => 'application/json'])
+            ->assertForbidden();
+
+        // A pessoa logada passa pelo bloqueio; aqui só falta o vídeo.
+        $this->actingAs($this->owner);
+        $this->app['auth']->shouldUse('web');
+        $this->flushHeaders()->withHeader('Origin', 'http://localhost:5173')
+            ->postJson("/api/v1/posts/{$id}/publish", [], $this->headers + ['X-Workspace-Id' => $this->workspace])
+            ->assertUnprocessable()->assertJsonPath('error.code', 'post_invalid');
     }
 
     public function test_key_is_limited_to_its_scopes_and_organization(): void

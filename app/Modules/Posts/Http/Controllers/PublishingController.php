@@ -8,6 +8,7 @@ use App\Modules\Posts\Models\Post;
 use App\Modules\Posts\Services\PostContent;
 use App\Modules\Posts\Services\PostWriter;
 use App\Modules\Posts\Services\Publisher;
+use App\Modules\Social\Models\SocialAccount;
 use App\Modules\Tenancy\Support\TenantContext;
 use App\Support\Audit\Audit;
 use App\Support\Http\ApiException;
@@ -31,6 +32,7 @@ class PublishingController
     {
         $data = $request->validate(['scheduled_at' => ['required', 'date', 'after:now', 'before:+1 year']]);
         $model = $this->find($post);
+        $this->assertPersonForYouTube($request, $model->targets()->pluck('social_account_id')->all());
         $this->assertValid($model);
         $at = Carbon::parse($data['scheduled_at'])->utc();
 
@@ -45,6 +47,7 @@ class PublishingController
     public function publish(Request $request, string $post): PostResource
     {
         $model = $this->find($post);
+        $this->assertPersonForYouTube($request, $model->targets()->pluck('social_account_id')->all());
         $this->assertValid($model);
         $this->claim($model, self::STARTABLE, ['status' => 'queued', 'scheduled_at' => null]);
         $this->record($request, $model, 'publish_requested');
@@ -60,6 +63,8 @@ class PublishingController
         if (! in_array($model->status, ['failed', 'partially_published'], true)) {
             throw new ApiException('invalid_post_status', 'Não há falhas para tentar de novo.', 409);
         }
+
+        $this->assertPersonForYouTube($request, $model->targets()->where('status', 'failed')->pluck('social_account_id')->all());
 
         $this->record($request, $model, 'retry_requested');
         $this->publisher->enqueue($model, onlyStatuses: ['failed']);
@@ -110,6 +115,8 @@ class PublishingController
             'account_ids' => ['required', 'array', 'list', 'min:1', 'max:20'],
             'account_ids.*' => ['string', 'distinct'],
         ]);
+
+        $this->assertPersonForYouTube($request, $data['account_ids']);
 
         $handle = fopen($request->file('file')->getRealPath(), 'r');
         $header = array_map(fn ($h) => strtolower(trim((string) $h, " \t\xEF\xBB\xBF")), fgetcsv($handle, escape: '') ?: []);
@@ -183,6 +190,21 @@ class PublishingController
         Audit::record('post.imported', $request->user()->id, $this->tenant->organization()->id, metadata: ['count' => $created]);
 
         return new JsonResponse(['data' => ['created' => $created]], 201);
+    }
+
+    /**
+     * A política da API do YouTube proíbe publicar por agente, MCP ou automação sem a aprovação
+     * de uma pessoa a cada envio: chave de API cria o rascunho, quem publica é quem está logado.
+     *
+     * @param  list<string>  $accountIds
+     */
+    private function assertPersonForYouTube(Request $request, array $accountIds): void
+    {
+        if ($request->attributes->has('api_key')
+            && SocialAccount::whereKey($accountIds)->where('provider', 'youtube')->exists()) {
+            throw new ApiException('human_approval_required',
+                'Publicações no YouTube precisam ser publicadas ou agendadas por uma pessoa no painel. Envie o rascunho para aprovação.', 403);
+        }
     }
 
     private function find(string $id): Post
