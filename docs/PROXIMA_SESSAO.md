@@ -56,4 +56,4 @@ SocialHub AI está no ar em https://socialhub.teatende.online, **com cobrança r
 
 ## Central de Ajuda
 
-`/ajuda` (`resources/views/help/index.blade.php`, prints em `public/ajuda-img/`, só dados fictícios). Mudou uma tela ou uma regra, atualize o texto e o print. Os passos do Claude vieram da ajuda oficial; o conector por login no claude.ai ainda não foi testado.
+`/ajuda` (`resources/views/help/index.blade.php`, prints em `public/ajuda-img/`, só dados fictícios). Mudou uma tela ou uma regra, atualize o texto e o print. A conexão do claude.ai por login foi testada pelo dono em 2026-12-31.

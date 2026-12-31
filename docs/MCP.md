@@ -31,7 +31,7 @@ Upload de mídia, geração de imagem e vídeo.
 
 ## Situação
 
-Testado em processo (`tests/Feature/Developers`). Leitura validada em 2026-12-31 com o ChatGPT (login OAuth); e criação de rascunho também. Leitura validada também com o app do Gemini.
+Testado em processo (`tests/Feature/Developers`). Leitura validada em 2026-12-31 com o ChatGPT (login OAuth); e criação de rascunho também. Leitura validada também com o app do Gemini. Conexão do claude.ai por login testada em 2026-12-31.
 
 ## YouTube
 
