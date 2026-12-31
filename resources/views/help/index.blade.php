@@ -62,6 +62,7 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
     <a href="#claude">Conectar o Claude</a>
     <a href="#gemini">Conectar o Gemini</a>
     <a href="#muse">Muse e outros agentes</a>
+    <a href="#avisos">Receber avisos no WhatsApp</a>
     <strong>Conta</strong>
     <a href="#equipe">Equipe e permissões</a>
     <a href="#assinatura">Planos e assinatura</a>
@@ -263,6 +264,20 @@ usando o kit da marca. Não publique nem agende. Depois valide e me mostre o res
 </ol>
 {{ $print('criar-chave', 'Criando uma chave e escolhendo as permissões') }}
 <p>Se uma chave vazar, exclua-a na mesma tela e crie outra.</p>
+
+<h3 id="avisos">Deixar o Muse vigiar e avisar você</h3>
+<p>Um agente que consegue agir sozinho de tempos em tempos, como o Muse, pode consultar o SocialHub e avisar você no WhatsApp quando algo precisar de atenção: publicação que falhou, post aguardando aprovação ou conta expirada.</p>
+<ol>
+    <li>Na chave do agente, marque <b>Ver workspaces</b>, <b>Ver publicações</b> e <b>Ver contas sociais</b>.</li>
+    <li>Envie a ele o pedido abaixo.</li>
+</ol>
+<pre>Ative o monitoramento do SocialHub. Use a ferramenta get_pending_actions, ou
+GET {{ rtrim((string) config('app.url'), '/') }}/api/v1/attention com o cabeçalho X-Workspace-Id.
+Verifique a cada 30 minutos e me avise só quando houver algo novo: publicação que falhou,
+post aguardando aprovação ou conta expirada. Apenas avise: não publique, não agende e não
+tente de novo sem eu confirmar.</pre>
+<p>O aviso não é instantâneo: chega na próxima verificação. Quem envia a mensagem é o seu agente, pelo canal dele; o SocialHub ainda não manda WhatsApp.</p>
+<p class="muted">Se o seu agente não faz tarefas periódicas, pergunte quando quiser: “o que precisa de mim no SocialHub?”.</p>
 </section>
 
 <section id="equipe">
