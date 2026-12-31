@@ -20,6 +20,7 @@ SocialHub AI está no ar em https://socialhub.teatende.online, **com cobrança r
    testar o estorno.
 3. **TikTok:** aprovado em 2026-12-30; servidor usa as chaves de produção.
 4. **Operador nas páginas legais:** `LEGAL_NAME` e `LEGAL_DOCUMENT` no `.env` do servidor (desde 2026-12-30).
+- **Pinterest:** back publicado (contrato 20); Trial pedido em 2026-12-30 (app 1665422). Faltam o front, as chaves no servidor, o teste e o pedido de Standard.
 5. **Meta:** verificação da empresa enviada em 2026-12-30 (textos da análise em `docs/meta/app-review.md`). verificação da empresa e App Review (sem isso, cliente de fora não conecta
    Instagram, Facebook nem Threads).
 5. **Google:** responder os e-mails da verificação do YouTube (enviada em 2026-12-30).
