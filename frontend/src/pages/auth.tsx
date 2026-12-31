@@ -17,13 +17,13 @@ function AuthNetworkArt() {
       <path d="M210 210 C204 142 201 83 202 38 M210 210 C154 164 105 109 71 84 M210 210 C265 164 308 109 344 84 M210 210 C275 209 337 207 386 206 M210 210 C268 256 312 305 336 336 M210 210 C209 274 207 335 206 382 M210 210 C156 262 103 310 68 340 M210 210 C146 208 84 207 34 206" />
       <path className="auth-network-cross" d="M71 84 Q128 30 202 38 Q278 25 344 84 M68 340 Q128 389 206 382 Q280 386 336 336" />
     </svg>
-    <div className="auth-network-core"><span className="auth-network-core-mark">S</span><span>SocialHub AI</span></div>
+    <div className="auth-network-core"><span className="brand-mark" /><span>SocialHub AI</span></div>
     {authNetworks.map((provider) => <div className={`auth-network-node auth-network-${provider}`} key={provider}><ProviderIcon provider={provider} size={27} /></div>)}
   </div>
 }
 
 function AuthFrame({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
-  return <div className="auth-layout"><aside className="auth-side"><Link to="/login" className="auth-brand"><span className="brand-mark">S</span><span>SocialHub <strong>AI</strong></span></Link><AuthNetworkArt /><div className="auth-side-copy"><h2>{t.auth.tagline}</h2><p>{t.auth.description}</p></div><div className="auth-side-foot">{t.auth.footer}</div></aside><main className="auth-main"><div className="auth-main-top"><span className="brand-mark">S</span><span>SocialHub AI</span></div><div className="auth-form-wrap"><div className="auth-heading"><h1>{title}</h1><p>{subtitle}</p></div>{children}</div></main></div>
+  return <div className="auth-layout"><aside className="auth-side"><Link to="/login" className="auth-brand"><span className="brand-mark" aria-hidden="true" /><span>SocialHub <strong>AI</strong></span></Link><AuthNetworkArt /><div className="auth-side-copy"><h2>{t.auth.tagline}</h2><p>{t.auth.description}</p></div><div className="auth-side-foot">{t.auth.footer}</div></aside><main className="auth-main"><div className="auth-main-top"><span className="brand-mark" aria-hidden="true" /><span>SocialHub AI</span></div><div className="auth-form-wrap"><div className="auth-heading"><h1>{title}</h1><p>{subtitle}</p></div>{children}</div></main></div>
 }
 
 function FormError({ error }: { error: unknown }) {

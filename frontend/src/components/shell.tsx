@@ -73,7 +73,7 @@ export function Shell() {
   return <div className={`app-layout ${collapsed ? 'is-collapsed' : ''}`}>
     {mobileOpen && <button className="mobile-scrim" aria-label={t.common.cancel} onClick={() => setMobileOpen(false)} />}
     <aside className={`sidebar ${mobileOpen ? 'mobile-open' : ''}`}>
-      <div className="sidebar-top"><Link to="/painel" className="sidebar-brand" onClick={() => setMobileOpen(false)}><span className="brand-mark">S</span><span className="brand-name">SocialHub <strong>AI</strong></span></Link><button className="icon-button sidebar-close" aria-label={t.common.cancel} onClick={() => setMobileOpen(false)}><X size={18} /></button></div>
+      <div className="sidebar-top"><Link to="/painel" className="sidebar-brand" onClick={() => setMobileOpen(false)}><span className="brand-mark" aria-hidden="true" /><span className="brand-name">SocialHub <strong>AI</strong></span></Link><button className="icon-button sidebar-close" aria-label={t.common.cancel} onClick={() => setMobileOpen(false)}><X size={18} /></button></div>
       <div className="sidebar-scroll"><SideMenu collapsed={collapsed} onNavigate={() => setMobileOpen(false)} canDevelop={session.can('developers.manage')} isAdmin={Boolean(session.me?.user.is_platform_admin)} /></div>
       <div className="sidebar-bottom"><button className="nav-row collapse-button" onClick={() => setCollapsed(!collapsed)} title={collapsed ? t.nav.expand : t.nav.collapse}>{collapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}<span className="nav-label">{collapsed ? t.nav.expand : t.nav.collapse}</span></button><div className="sidebar-help"><CircleHelp size={17} /><span className="nav-label">{t.dashboard.pending}</span></div></div>
     </aside>

@@ -52,12 +52,12 @@ function AppGate() {
   const location = useLocation()
   const isAuthEntry = location.pathname === '/login' || location.pathname === '/cadastro'
   const isPublic = isAuthEntry || ['/', '/esqueci-senha', '/redefinir-senha', '/email-verificado', '/convite', '/planos'].includes(location.pathname)
-  if (session.loading) return <div className="full-loading"><span className="brand-mark">S</span><span>{t.common.loading}</span></div>
+  if (session.loading) return <div className="full-loading"><span className="brand-mark" aria-hidden="true" /><span>{t.common.loading}</span></div>
   if (session.error && !isUnauthenticated(session.error)) return <div className="full-loading"><Alert>{errorMessage(session.error)}{session.error instanceof ApiError && session.error.status >= 500 && session.error.requestId && <small className="request-id">{t.common.request}: {session.error.requestId}</small>}</Alert><Button variant="secondary" onClick={session.refetch}>{t.common.retry}</Button></div>
   if (!session.me && !isPublic) return <Navigate to="/login" state={{ from: location.pathname + location.search }} replace />
   if (session.me && isAuthEntry) return <Navigate to="/painel" replace />
   if (session.me && session.me.organizations.length === 0 && !isPublic && location.pathname !== '/organizacoes/nova') return <Navigate to="/organizacoes/nova" replace />
-  return <Suspense fallback={<div className="full-loading"><span className="brand-mark">S</span><span>{t.common.loading}</span></div>}><Routes>
+  return <Suspense fallback={<div className="full-loading"><span className="brand-mark" aria-hidden="true" /><span>{t.common.loading}</span></div>}><Routes>
     <Route path="/" element={session.me ? <Navigate to="/painel" replace /> : <LandingPage />} />
     <Route path="/login" element={<Login />} />
     <Route path="/cadastro" element={<Register />} />
