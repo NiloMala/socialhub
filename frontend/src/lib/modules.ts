@@ -1,5 +1,5 @@
 import { request } from './api'
-import type { ApiData, ApiList, Brand, BrandKit, BrandKitInput, Invitation, InvitationLookup, Me, MediaAsset, MediaFolder, MediaUsage, Member, RoleInfo, SocialAccount, SocialProvider, UserSession, Workspace } from './types'
+import type { ApiData, ApiList, Brand, BrandKit, BrandKitInput, Invitation, InvitationLookup, Me, MediaAsset, MediaFolder, MediaUsage, Member, PinterestBoard, RoleInfo, SocialAccount, SocialProvider, UserSession, Workspace } from './types'
 
 export type Scope = { organizationId: string; workspaceId?: string }
 function params(input: Record<string, string | number | boolean | null | undefined>) {
@@ -40,6 +40,8 @@ export const modules = {
   providers: (scope: Scope) => request<ApiData<SocialProvider[]>>('/social-providers', org(scope)),
   accounts: (scope: Scope, options: { brand_id?: string; provider?: string; status?: string; page?: number } = {}) => request<ApiList<SocialAccount>>(`/social-accounts${params(options)}`, scoped(scope)),
   account: (scope: Scope, id: string) => request<ApiData<SocialAccount>>(`/social-accounts/${id}`, scoped(scope)),
+  accountBoards: (scope: Scope, id: string) => request<ApiData<PinterestBoard[]>>(`/social-accounts/${id}/boards`, scoped(scope)),
+  saveAccountBoard: (scope: Scope, id: string, board_id: string | null) => request<ApiData<SocialAccount>>(`/social-accounts/${id}/board`, { ...scoped(scope), method: 'PUT', body: { board_id } }),
   connectAccount: (scope: Scope, body: ({ provider: 'bluesky'; app_password: string } | { provider: 'telegram'; bot_token: string }) & { identifier: string; brand_id: string | null; consent: true }) => request<ApiData<SocialAccount>>('/social-accounts', { ...scoped(scope), method: 'POST', body }),
   updateAccount: (scope: Scope, id: string, body: { brand_id?: string | null; responsible_user_id?: string | null }) => request<ApiData<SocialAccount>>(`/social-accounts/${id}`, { ...scoped(scope), method: 'PATCH', body }),
   verifyAccount: (scope: Scope, id: string) => request<ApiData<SocialAccount>>(`/social-accounts/${id}/verify`, { ...scoped(scope), method: 'POST' }),

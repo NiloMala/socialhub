@@ -68,7 +68,8 @@ export type Capability = 'text' | 'images' | 'video' | 'carousel' | 'stories' | 
 export type CapabilityStatus = 'supported' | 'planned' | 'unsupported' | 'unknown'
 export interface SocialProvider { key: ProviderKey; name: string; available: boolean; auth_method: 'app_password' | 'bot_token' | 'oauth' | null; capabilities: Record<Capability, CapabilityStatus>; limits: { text_max_graphemes: number; text_max_bytes: number; images_max: number; image_max_bytes: number } | null }
 export type AccountStatus = 'connected' | 'expired' | 'disconnected'
-export interface SocialAccount { id: Ulid; workspace_id: Ulid; brand_id: Ulid | null; provider: ProviderKey; external_id: string; username: string; display_name: string | null; avatar_url: string | null; profile_url: string; auth_method: 'app_password' | 'bot_token' | 'oauth'; status: AccountStatus; responsible_user_id: Ulid | null; connected_at: IsoDate; last_verified_at: IsoDate | null }
+export interface SocialAccount { id: Ulid; workspace_id: Ulid; brand_id: Ulid | null; board_id: string | null; provider: ProviderKey; external_id: string; username: string; display_name: string | null; avatar_url: string | null; profile_url: string; auth_method: 'app_password' | 'bot_token' | 'oauth'; status: AccountStatus; responsible_user_id: Ulid | null; connected_at: IsoDate; last_verified_at: IsoDate | null }
+export interface PinterestBoard { id: string; name: string }
 
 export interface MediaAsset { id: Ulid; name: string; kind: 'image' | 'video'; mime: string; size: number; width: number | null; height: number | null; alt_text: string | null; tags: string[]; is_favorite: boolean; folder_id: Ulid | null; brand_id: Ulid | null; duplicate_of: Ulid | null; url: string; thumbnail_url: string | null; created_at: IsoDate }
 export interface MediaFolder { id: Ulid; name: string; assets_count: number }

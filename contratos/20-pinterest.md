@@ -35,7 +35,7 @@ Na tela da conta do Pinterest: campo **"Pasta"** com as pastas e botão de salva
 
 - Exatamente **uma imagem**; vídeo e carrossel ainda não.
 - Texto de até **800** caracteres. A primeira linha vira o título (cortado em 100) e o primeiro endereço `http(s)` do texto vira o link do Pin.
-- `POST /posts/{id}/validate` já devolve esses erros.
+- `GET /posts/{id}/validation` já devolve esses erros.
 
 ## Landing
 

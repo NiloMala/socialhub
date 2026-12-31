@@ -33,6 +33,6 @@ O back (Laravel, raiz do repositório) e o front (`frontend/`) são feitos por a
 | 17 | [Planos, teste grátis e pagamento](17-planos-pagamento.md) | Liberado | Pronto e publicado |
 | 18 | [Landing page premium](18-landing-premium.md) | Liberado | Pronto e publicado |
 | 19 | [Vídeo real na landing](19-video-landing.md) | Liberado | Pronto e publicado |
-| 20 | [Pinterest](20-pinterest.md) | Liberado | Falta o front |
+| 20 | [Pinterest](20-pinterest.md) | Liberado | Pronto e publicado |
 
 Ainda sem contrato: portal do creator, social inbox, tendências, imagem e vídeo por IA, social commerce.
