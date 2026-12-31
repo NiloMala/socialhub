@@ -13,6 +13,7 @@
         "anthropic-ai/sdk": "^1.25",
         "laravel/framework": "^13.17",
         "laravel/mcp": "^1.4",
+        "laravel/passport": "^13.15",
         "laravel/sanctum": "^4.5",
         "laravel/socialite": "^5.33",
         "laravel/tinker": "^3.0"

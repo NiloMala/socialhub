@@ -41,6 +41,9 @@ return [
         // Usuário definido por requisição pelo middleware AuthenticateApi.
         'apikey' => ['driver' => 'api-key'],
 
+        // Token OAuth de agentes; só vale no /mcp.
+        'api' => ['driver' => 'passport', 'provider' => 'users'],
+
         'web' => [
             'driver' => 'session',
             'provider' => 'users',

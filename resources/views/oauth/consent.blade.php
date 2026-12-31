@@ -1,0 +1,32 @@
+@extends('oauth.layout')
+@section('title', 'Autorizar agente')
+@section('content')
+<h1>{{ $client->name }} quer acessar sua conta</h1>
+<p>A autorização será enviada para <strong>{{ $hosts }}</strong>. Só continue se foi você que pediu essa conexão.</p>
+@if ($organizations->isEmpty())
+    <div class="error">Seu usuário não tem permissão para conectar agentes. Peça ao proprietário ou a um administrador.</div>
+@else
+<form method="post" action="/oauth/consentir">
+    @csrf
+    <input type="hidden" name="auth_token" value="{{ $authToken }}">
+    <label for="organization_id">Organização</label>
+    <select id="organization_id" name="organization_id">
+        @foreach ($organizations as $member)<option value="{{ $member->organization_id }}">{{ $member->organization->name }}</option>@endforeach
+    </select>
+    <label class="option"><input type="checkbox" checked disabled> Ler marcas, contas, mídia, publicações, campanhas e relatórios</label>
+    <label class="option"><input type="checkbox" name="allow[]" value="draft" checked> Criar e editar rascunhos e enviar para aprovação</label>
+    <label class="option"><input type="checkbox" name="allow[]" value="campaigns"> Criar e gerenciar campanhas</label>
+    <label class="option"><input type="checkbox" name="allow[]" value="publish"> Publicar e agendar sem revisão (no YouTube, sempre só uma pessoa)</label>
+    <button type="submit">Autorizar</button>
+</form>
+@endif
+<form method="post" action="/oauth/authorize">
+    @csrf
+    @method('DELETE')
+    <input type="hidden" name="state" value="{{ $state }}">
+    <input type="hidden" name="client_id" value="{{ $client->getKey() }}">
+    <input type="hidden" name="auth_token" value="{{ $authToken }}">
+    <button type="submit" class="secondary">Recusar</button>
+</form>
+<small>Conectado como {{ $user->email }}. Você pode cancelar o acesso quando quiser em Desenvolvedores → API REST.</small>
+@endsection

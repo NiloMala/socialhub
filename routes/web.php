@@ -1,6 +1,7 @@
 <?php
 
 use App\Modules\Campaigns\Http\Controllers\RedirectController;
+use App\Modules\Developers\Http\Controllers\OAuthConsentController;
 use App\Modules\Identity\Http\Controllers\GoogleController;
 use App\Modules\Social\Http\Controllers\MetaAuthController;
 use App\Modules\Social\Http\Controllers\OAuthController;
@@ -18,6 +19,13 @@ Route::middleware('throttle:20,1')->group(function () {
     Route::get('auth/google/callback', [GoogleController::class, 'callback']);
     Route::get('auth/meta/callback', [MetaAuthController::class, 'callback']);
     Route::get('auth/{network}/callback', [OAuthController::class, 'callback'])->where('network', OAuthController::NETWORKS);
+});
+
+// Autorização de agentes (OAuth): login próprio e escolha do que o agente pode fazer.
+Route::middleware('throttle:30,1')->group(function () {
+    Route::get('oauth/entrar', [OAuthConsentController::class, 'loginForm']);
+    Route::post('oauth/entrar', [OAuthConsentController::class, 'login']);
+    Route::post('oauth/consentir', [OAuthConsentController::class, 'approve'])->middleware('auth:web');
 });
 
 // Imagens temporárias que a Meta busca ao publicar; só com link assinado.
@@ -40,5 +48,5 @@ Route::get('privacidade', fn () => view('legal.privacy', [
 Route::get('termos', fn () => view('legal.terms', config('socialhub.legal')))->withoutMiddleware('web');
 
 Route::get('/{path?}', SpaController::class)
-    ->where('path', '^(?!(?:api|sanctum|storage|spa|up)(?:/|$)).*$')
+    ->where('path', '^(?!(?:api|sanctum|storage|spa|up|oauth|\.well-known)(?:/|$)).*$')
     ->withoutMiddleware('web');

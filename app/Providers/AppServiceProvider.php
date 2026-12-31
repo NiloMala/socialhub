@@ -6,6 +6,7 @@ use App\Modules\Ai\Services\ClaudeTextGenerator;
 use App\Modules\Ai\Services\TextGenerator;
 use App\Modules\Billing\Services\PlanLimits;
 use App\Modules\Brands\Models\Brand;
+use App\Modules\Developers\Http\Controllers\OAuthConsentController;
 use App\Modules\Developers\Models\ApiKey;
 use App\Modules\Developers\Services\Webhooks;
 use App\Modules\Insights\Listeners\NotifyPostResult;
@@ -23,11 +24,14 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Laravel\Passport\Passport;
 
 class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        // Antes das rotas do Passport serem registradas: o fluxo por dispositivo não é usado.
+        Passport::$deviceCodeGrantEnabled = false;
         $this->app->scoped(TenantContext::class);
         $this->app->bind(TextGenerator::class, ClaudeTextGenerator::class);
     }
@@ -39,6 +43,7 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(PostFinished::class, NotifyPostResult::class);
         Auth::viaRequest('api-key', fn () => null);
         $this->enforcePlanLimits();
+        $this->configureOAuth();
         PostEvent::created(function (PostEvent $event) {
             if (in_array($event->type, ['created', 'approved', 'scheduled'], true)) {
                 app(Webhooks::class)->emit($event->organization_id, "post.{$event->type}", ['post_id' => $event->post_id]);
@@ -66,6 +71,14 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('uploads', fn (Request $r) => Limit::perMinute(60)->by('uploads:'.$by($r)));
         RateLimiter::for('ai', fn (Request $r) => Limit::perMinute(10)->by('ai:'.$by($r)));
         RateLimiter::for('organizations', fn (Request $r) => Limit::perHour(10)->by('organizations:'.$by($r)));
+    }
+
+    /** OAuth para agentes do MCP: código com PKCE; a permissão é a escolhida na tela de autorização. */
+    private function configureOAuth(): void
+    {
+        Passport::tokensExpireIn(now()->addDay());
+        Passport::refreshTokensExpireIn(now()->addDays(60));
+        Passport::authorizationView(fn (array $parameters) => OAuthConsentController::screen($parameters));
     }
 
     /** Limites valem na gravação, então cobrem painel, API, MCP e importação. */

@@ -6,6 +6,7 @@ use App\Modules\Billing\Console\BillingTick;
 use App\Modules\Billing\Console\GrantAdmin;
 use App\Modules\Billing\Http\Middleware\RequirePlatformAdmin;
 use App\Modules\Developers\Console\DeliverDue;
+use App\Modules\Developers\Http\Middleware\AskConsentEveryTime;
 use App\Modules\Developers\Http\Middleware\AuthenticateApi;
 use App\Modules\Posts\Console\PublishDue;
 use App\Modules\Privacy\Console\PruneData;
@@ -35,6 +36,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withSchedule(function (Schedule $schedule): void {
         $schedule->command('billing:tick')->dailyAt('09:00');
         $schedule->command('data:prune')->daily();
+        $schedule->command('passport:purge')->daily();
         $schedule->command('social:refresh-tokens')->daily();
         $schedule->command('analytics:collect')->everySixHours();
         $schedule->command('automations:run-due')->everyMinute()->withoutOverlapping(10);
@@ -46,7 +48,9 @@ return Application::configure(basePath: dirname(__DIR__))
         // Atrás da Cloudflare: IP e protocolo reais vêm dos cabeçalhos dela, e só dela.
         $middleware->trustProxies(at: require __DIR__.'/../config/cloudflare.php');
         $middleware->statefulApi();
-        $middleware->redirectGuestsTo('/login');
+        // Quem chega para autorizar um agente volta para a autorização depois de entrar.
+        $middleware->redirectGuestsTo(fn (Request $request) => $request->is('oauth/*') ? '/oauth/entrar' : '/login');
+        $middleware->web(append: [AskConsentEveryTime::class]);
         $middleware->alias([
             'organization' => ResolveOrganization::class,
             'platform-admin' => RequirePlatformAdmin::class,

@@ -4,6 +4,7 @@ namespace App\Modules\Developers\Http\Controllers;
 
 use App\Modules\Billing\Services\PlanLimits;
 use App\Modules\Developers\Models\ApiKey;
+use App\Modules\Developers\Services\OAuthGrants;
 use App\Modules\Tenancy\Enums\Permission;
 use App\Modules\Tenancy\Support\TenantContext;
 use App\Support\Audit\Audit;
@@ -62,6 +63,7 @@ class ApiKeyController
     {
         $model = ApiKey::query()->findOrFail($key);
         $model->update(['revoked_at' => $model->revoked_at ?? now()]);
+        app(OAuthGrants::class)->revokeTokens($model);
         Audit::record('api_key.revoked', $request->user()->id, $model->organization_id, $model);
 
         return response()->noContent();

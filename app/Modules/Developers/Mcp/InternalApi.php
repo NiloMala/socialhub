@@ -24,6 +24,11 @@ class InternalApi
             ? Request::create('/api/v1/'.$path, $method, $data, server: $server)
             : Request::create('/api/v1/'.$path, $method, server: $server, content: json_encode((object) $data));
 
+        // Atributo interno: o cliente não consegue enviar isto de fora.
+        if ($outer->attributes->get('api_key')?->oauth_client_id) {
+            $request->attributes->set('mcp_key', $outer->attributes->get('api_key'));
+        }
+
         app()->instance('request', $request);
 
         try {

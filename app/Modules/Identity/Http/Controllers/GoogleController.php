@@ -83,6 +83,7 @@ class GoogleController
         Audit::record('user.logged_in', $user->id, subject: $user);
 
         // Sem organização, o painel leva à criação da primeira.
-        return redirect('/painel');
+        // Volta para a autorização de um agente, se foi de lá que a pessoa veio.
+        return redirect()->intended('/painel');
     }
 }

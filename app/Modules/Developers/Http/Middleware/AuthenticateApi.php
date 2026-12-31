@@ -5,6 +5,7 @@ namespace App\Modules\Developers\Http\Middleware;
 use App\Models\User;
 use App\Modules\Developers\Models\ApiKey;
 use App\Modules\Developers\Services\Idempotency;
+use App\Modules\Developers\Services\OAuthGrants;
 use App\Modules\Tenancy\Support\TenantContext;
 use App\Support\Http\ApiException;
 use Closure;
@@ -29,8 +30,18 @@ class AuthenticateApi extends Authenticate
     public function handle($request, Closure $next, ...$guards)
     {
         $token = (string) $request->bearerToken();
+        // Chamada interna de uma ferramenta MCP: a conexão OAuth já foi validada no /mcp.
+        $key = $request->attributes->get('mcp_key');
 
-        if (! str_starts_with($token, ApiKey::PREFIX)) {
+        if (! $key && str_starts_with($token, ApiKey::PREFIX)) {
+            $key = $this->tenant->withoutTenant(fn () => ApiKey::query()
+                ->where('token_hash', hash('sha256', $token))
+                ->whereNull('revoked_at')
+                ->where(fn ($q) => $q->whereNull('expires_at')->orWhere('expires_at', '>', now()))
+                ->first());
+        } elseif (! $key && $request->is('mcp')) {
+            $key = $this->fromOAuth();
+        } elseif (! $key) {
             if (in_array('key', $guards, true)) {
                 $this->unauthenticated($request, []);
             }
@@ -38,11 +49,6 @@ class AuthenticateApi extends Authenticate
             return parent::handle($request, $next, 'web');
         }
 
-        $key = $this->tenant->withoutTenant(fn () => ApiKey::query()
-            ->where('token_hash', hash('sha256', $token))
-            ->whereNull('revoked_at')
-            ->where(fn ($q) => $q->whereNull('expires_at')->orWhere('expires_at', '>', now()))
-            ->first());
         $user = $key ? User::find($key->created_by) : null;
 
         if (! $user) {
@@ -72,5 +78,19 @@ class AuthenticateApi extends Authenticate
             Auth::guard('apikey')->forgetUser();
             Auth::shouldUse($previous);
         }
+    }
+
+    /** Token OAuth válido só entra se a autorização daquele agente continuar de pé. */
+    private function fromOAuth(): ?ApiKey
+    {
+        // Token do Passport é um JWT; o resto nem chega a ser verificado.
+        if (substr_count((string) request()->bearerToken(), '.') !== 2) {
+            return null;
+        }
+
+        $user = Auth::guard('api')->user();
+        $client = $user?->token()?->oauth_client_id;
+
+        return $client ? app(OAuthGrants::class)->for($user->id, $client) : null;
     }
 }

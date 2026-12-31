@@ -1,7 +1,11 @@
 # Servidor MCP
 
 - Endereço: `POST /mcp` (Streamable HTTP, pacote oficial `laravel/mcp`).
-- Autenticação: `Authorization: Bearer shk_...` (chave criada no painel). Sem OAuth por enquanto.
+- Autenticação, de duas formas:
+  - chave criada no painel: `Authorization: Bearer shk_...` (Muse, n8n, Claude Code);
+  - **OAuth 2.1** com PKCE, para quem não aceita chave (ChatGPT, conectores do Claude): basta informar o endereço. O cliente se cadastra sozinho, a pessoa entra no SocialHub e escolhe organização e permissões.
+- A conexão OAuth vira um registro em `api_keys` (nome "… (login)"): mesmas permissões, bloqueio do YouTube, limite do plano e revogação no painel. O token OAuth só vale no `/mcp`, não na API REST.
+- Destinos de retorno aceitos no cadastro: `config/mcp.php`.
 - Cada ferramenta executa a rota correspondente da API REST, com os mesmos escopos, validações e auditoria.
 
 ## Ferramentas e escopos

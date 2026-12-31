@@ -30,3 +30,7 @@ Script em `deploy/backup-socialhub.sh`, instalado em `/opt/backups/` e executado
 `/opt/backups/socialhub`. Fica no mesmo servidor: falta um destino externo.
 
 Restaurar: `gzip -dc db_DATA.sql.gz | mariadb NOME_DO_BANCO` e `tar xzf arquivos_DATA.tar.gz -C PASTA_DA_APLICACAO`.
+
+## OAuth do MCP
+
+Na primeira instalação: `php artisan passport:keys` (gera `storage/oauth-*.key`, fora do Git, dono = usuário do site, permissão 600). Trocar essas chaves desconecta todos os agentes que usam login.

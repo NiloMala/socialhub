@@ -37,7 +37,7 @@
 <li><strong>Cloudflare:</strong> entrega e proteção do site.</li>
 <li><strong>Provedor de hospedagem:</strong> onde ficam o banco de dados e os arquivos.</li>
 <li><strong>Provedores de inteligência artificial</strong> (Anthropic ou Meta): somente quando você usa a geração de conteúdo, recebendo o seu pedido e os dados da marca necessários.</li>
-<li><strong>Integrações que você autorizar:</strong> agentes conectados por token (como o seu Muse), webhooks e aplicativos que usem a API recebem os dados permitidos pelo token.</li>
+<li><strong>Integrações que você autorizar:</strong> agentes que você conectar por chave ou autorizando o acesso com o seu login (como Muse, ChatGPT ou Claude), webhooks e aplicativos que usem a API recebem os dados permitidos pelo token.</li>
 <li><strong>Autoridades</strong>, quando a lei ou uma ordem válida exigir.</li>
 </ul>
 <p>Alguns desses fornecedores podem tratar dados fora do Brasil.</p>
