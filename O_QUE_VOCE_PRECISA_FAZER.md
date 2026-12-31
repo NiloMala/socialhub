@@ -18,6 +18,6 @@ Atualizado em 2026-12-30.
 ## Depois
 - [ ] Destino externo para o backup (S3, R2 ou outro).
 - [ ] Decidir se o repositório continua público.
-- [ ] Testar Bluesky e Telegram com contas reais.
-- [ ] LinkedIn: Página de empresa. IA no sistema: chave da API.
+- [x] Testar Bluesky e Telegram com contas reais (texto, 2026-12-30).
+- [ ] IA no sistema: chave da API.
 
