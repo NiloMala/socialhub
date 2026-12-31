@@ -44,3 +44,12 @@ depende de chave (`ANTHROPIC_API_KEY` ou Muse).
 - Limites de plano sem trava: criações simultâneas podem passar um pouco.
 - Uploads acima de 100 MB esbarram no proxy da Cloudflare.
 - Tela de assinatura cancelada mostra dois avisos repetidos e mais largos que o conteúdo.
+
+## Diferenciais publicados em 2026-12-31
+
+- Aprovação pelo cliente por link (`/aprovar/{token}`), enviada pelo WhatsApp da própria pessoa.
+- Nível de agente "agendar" (`posts.schedule`, mínimo 1 h) e relatório mensal em Analytics.
+- Pedido pronto para a IA adaptar por rede e aprovação em lote.
+- Aviso de link quebrado e tabela de preços no kit.
+
+Testes: 129 passaram. Falta o dono testar em produção, e a política de privacidade ainda não cita o nome e o recado de quem aprova por link.
