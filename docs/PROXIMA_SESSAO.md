@@ -52,5 +52,5 @@ SocialHub AI está no ar em https://socialhub.teatende.online, **com cobrança r
 ## MCP com login (2026-12-31)
 
 - Publicado OAuth 2.1 no `/mcp` (Laravel Passport) para ChatGPT e Claude; chaves `shk_` seguem iguais. Detalhes em `docs/MCP.md`.
-- Testado em PHPUnit e num servidor local de ponta a ponta. **Conexão real pelo ChatGPT validada pelo dono em 2026-12-31** (26 ferramentas, leitura de workspaces, marcas e contas). Ainda não testado: criar rascunho pelo ChatGPT; conectar pelo Claude.
+- Testado em PHPUnit e num servidor local de ponta a ponta. **Conexão real pelo ChatGPT validada pelo dono em 2026-12-31** (26 ferramentas, leitura de workspaces, marcas e contas). Rascunho criado pelo ChatGPT com o kit da marca (conferido no banco: `draft`, sem publicar). Ainda não testado: conectar pelo Claude.
 

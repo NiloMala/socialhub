@@ -31,7 +31,7 @@ Upload de mídia, geração de imagem e vídeo.
 
 ## Situação
 
-Testado em processo (`tests/Feature/Developers`). Leitura validada em 2026-12-31 com o ChatGPT (login OAuth); criação de rascunho por ele ainda não.
+Testado em processo (`tests/Feature/Developers`). Leitura validada em 2026-12-31 com o ChatGPT (login OAuth); e criação de rascunho também.
 
 ## YouTube
 
