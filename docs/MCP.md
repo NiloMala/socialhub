@@ -31,7 +31,7 @@ Upload de mídia, geração de imagem e vídeo.
 
 ## Situação
 
-Testado em processo (`tests/Feature/Developers`). Não testado com um cliente MCP real.
+Testado em processo (`tests/Feature/Developers`). Leitura validada em 2026-12-31 com o ChatGPT (login OAuth); criação de rascunho por ele ainda não.
 
 ## YouTube
 
