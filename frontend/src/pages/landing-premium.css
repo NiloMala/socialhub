@@ -127,7 +127,8 @@
   background: var(--p-surface);
   border: 1px solid var(--p-line);
 }
-.assistant-list svg { grid-row: span 2; color: #9964ed; }
+.assistant-list img { grid-row: span 2; object-fit: contain; }
+:root[data-theme="dark"] .assistant-list img { background: white; border-radius: 6px; padding: 3px; }
 .assistant-list small { color: #157241; }
 .assistant-list .is-testing { color: #995000; }
 :root[data-theme="dark"] .assistant-list small { color: #86efac; }

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
-import { ArrowRight, BarChart3, Bot, CalendarDays, Check, MessageSquare, ChevronDown, ClipboardCheck, Image as ImageIcon, Layers3, Menu, ShieldCheck, X } from 'lucide-react'
+import { ArrowRight, BarChart3, Bot, CalendarDays, Check, ChevronDown, ClipboardCheck, Image as ImageIcon, Layers3, Menu, ShieldCheck, X } from 'lucide-react'
 import { ProviderIcon } from '../components/brand-icons'
 import { CyclePicker, PlanCard, type BillingCycle } from '../components/plan-card'
 import { t } from '../i18n/pt-BR'
@@ -11,6 +11,12 @@ import demoVideo from '../assets/demo-celular.mp4'
 import demoPoster from '../assets/telas/painel.jpg'
 import './landing-premium.css'
 
+import chatGPT from '../assets/assistants/openai.svg'
+import claude from '../assets/assistants/claude-color.svg'
+import muse from '../assets/assistants/muse-color.svg'
+import gemini from '../assets/assistants/gemini-color.svg'
+
+const assistantLogos = { ChatGPT: chatGPT, Claude: claude, Muse: muse, Gemini: gemini }
 const copy = t.landingPremium
 const resources = [
   { icon: CalendarDays, title: t.landing.featureCalendar, text: t.landing.featureCalendarText },
@@ -80,7 +86,7 @@ export function LandingPage() {
           <ul className="assistant-list">
             {copy.assistants.map(({ name, testing }) => (
               <li key={name}>
-                <MessageSquare size={20} aria-hidden="true" />
+                <img src={assistantLogos[name]} alt="" width={26} height={26} />
                 <strong>{name}</strong>
                 <small className={testing ? 'is-testing' : undefined}>
                   {testing ? copy.testing : copy.ready}

@@ -128,7 +128,7 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 <div class="tabela"><table>
     <tr><th>Rede</th><th>O que você precisa saber</th></tr>
     <tr><td>YouTube</td><td>Só vídeo. A primeira linha do texto vira o título, e o vídeo é público. Enquanto o Google analisa o nosso app, pode aparecer um aviso de “app não verificado”.</td></tr>
-    <tr><td>TikTok</td><td>O vídeo chega como rascunho no aplicativo do TikTok. Abra a notificação, escreva a legenda e publique por lá. O texto do SocialHub não vai junto.</td></tr>
+    <tr><td>TikTok</td><td>O vídeo chega como rascunho no aplicativo do TikTok. O texto não vai junto: na publicação, clique em <b>Copiar legenda</b> e cole no aplicativo antes de publicar.</td></tr>
     <tr><td>LinkedIn</td><td>Perfil pessoal. A autorização vale 60 dias; depois, conecte de novo.</td></tr>
     <tr><td>Bluesky</td><td>Use o seu usuário e uma <b>senha de app</b>, criada nas configurações do Bluesky. Não use a senha principal.</td></tr>
     <tr><td>Telegram</td><td>No Telegram, fale com @BotFather, envie <code>/newbot</code> e copie o token. Depois adicione o bot como administrador do canal, com permissão para publicar.</td></tr>
@@ -159,7 +159,7 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
     <li>Escreva o <b>texto principal</b>.</li>
     <li>Marque as <b>contas de destino</b>. Se quiser um texto diferente para uma conta, use <b>Variação para esta conta</b>.</li>
     <li>Em <b>Mídia</b>, clique em <b>Escolher da biblioteca</b> para anexar imagem ou vídeo.</li>
-    <li>Clique em <b>Salvar rascunho</b>.</li>
+    <li>No fim do formulário, em <b>Ações da publicação</b>, agende, publique, envie para aprovação ou salve como rascunho.</li>
 </ol>
 <p>À direita aparece a <b>pré-visualização</b>, com a contagem de caracteres.</p>
 {{ $print('novo-post', 'Preenchendo uma publicação') }}
@@ -169,15 +169,15 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 
 <section id="agendar">
 <h2>Aprovar, publicar e agendar</h2>
-<p>Estas opções aparecem <b>depois de salvar o rascunho</b>, no quadro <b>Continuar</b>, à direita (no celular, abaixo do formulário).</p>
+<p>As opções ficam no quadro <b>Ações da publicação</b>, logo abaixo do formulário. Não é preciso salvar antes: cada botão salva e executa.</p>
 <ul>
+    <li><b>Agendar:</b> escolha a data e a hora e clique em <b>Agendar</b>. O sistema publica sozinho.</li>
+    <li><b>Publicar agora:</b> pede confirmação e envia imediatamente.</li>
     <li><b>Enviar para aprovação:</b> quem tem permissão abre o post e aprova ou rejeita com um comentário.</li>
-    <li><b>Publicar agora:</b> envia imediatamente.</li>
-    <li><b>Agendar:</b> escolha data e hora. O sistema publica sozinho.</li>
-    <li><b>Duplicar</b> e <b>Excluir</b>.</li>
+    <li><b>Salvar rascunho:</b> guarda para continuar depois.</li>
 </ul>
-{{ $print('publicar-agendar', 'Rascunho salvo, com as próximas ações') }}
-{{ $print('agendar', 'Escolha da data e da hora') }}
+<p>Quando um botão está apagado, o motivo aparece junto dele. <b>Duplicar</b> e <b>Excluir</b> aparecem depois que a publicação existe.</p>
+{{ $print('publicar-agendar', 'Data, hora e ações da publicação') }}
 <p>Se uma rede falhar, abra a publicação para ver o motivo na conta correspondente e tente de novo. O histórico fica no fim da página.</p>
 </section>
 
@@ -287,9 +287,9 @@ usando o kit da marca. Não publique nem agende. Depois valide e me mostre o res
 
 <section id="duvidas">
 <h2>Problemas comuns</h2>
-<details><summary>O botão “Salvar rascunho” está apagado</summary><p>Falta preencher alguma coisa: marque pelo menos uma conta de destino e escreva o texto. Depois de salvo, ele só acende quando há alteração.</p></details>
-<details><summary>Não encontro onde agendar</summary><p>Salve o rascunho primeiro. O botão <b>Agendar</b> aparece em seguida, no quadro <b>Continuar</b>.</p></details>
+<details><summary>Um botão de ação está apagado</summary><p>Leia o aviso junto dele. Normalmente falta escolher uma conta, escrever o texto ou anexar a mídia, ou escolher uma data no futuro.</p></details>
 <details><summary>O vídeo não apareceu no TikTok</summary><p>Ele chega como rascunho: abra o aplicativo do TikTok, veja as notificações e publique por lá.</p></details>
+<details><summary>A descrição não foi para o TikTok</summary><p>O TikTok recebe só o vídeo no rascunho. Use <b>Copiar legenda</b>, na publicação, e cole no aplicativo.</p></details>
 <details><summary>A conta aparece como expirada</summary><p>Conecte a mesma rede de novo em <b>Contas sociais</b>.</p></details>
 <details><summary>O sistema diz que o kit proíbe uma palavra</summary><p>Ajuste o texto, ou revise as palavras a evitar no kit da marca.</p></details>
 <details><summary>O assistente de IA diz que não tem permissão</summary><p>A conexão não tem aquele acesso. Conecte de novo marcando a opção, ou crie outra chave com o escopo necessário.</p></details>
