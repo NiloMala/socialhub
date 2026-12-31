@@ -20,10 +20,10 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
-/** Conexão das redes em que a pessoa autoriza lá e volta com um código (LinkedIn, Threads, YouTube e TikTok). */
+/** Conexão das redes em que a pessoa autoriza lá e volta com um código (LinkedIn, Threads, YouTube, TikTok e Pinterest). */
 class OAuthController
 {
-    public const NETWORKS = 'linkedin|threads|youtube|tiktok';
+    public const NETWORKS = 'linkedin|threads|youtube|tiktok|pinterest';
 
     public function __construct(private readonly TenantContext $tenant, private readonly ProviderRegistry $providers) {}
 

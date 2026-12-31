@@ -18,7 +18,7 @@ class RefreshTokens extends Command
 
     public function handle(TenantContext $tenant, AccountConnection $connection): int
     {
-        $accounts = SocialAccount::withoutGlobalScopes()->whereIn('provider', ['threads', 'tiktok'])
+        $accounts = SocialAccount::withoutGlobalScopes()->whereIn('provider', ['threads', 'tiktok', 'pinterest'])
             ->where('status', SocialAccount::CONNECTED)
             ->whereHas('credential', fn ($q) => $q->withoutGlobalScopes()->where('updated_at', '<', now()->subDays(30)))->get();
 

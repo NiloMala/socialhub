@@ -23,6 +23,8 @@ Route::middleware(['api-or-session', 'organization'])->group(function () {
             Route::post('social-accounts/meta/start', [MetaAuthController::class, 'start'])->middleware('throttle:social-connect');
             Route::post('social-accounts/{account}/reconnect', [SocialAccountController::class, 'reconnect'])->middleware('throttle:social-connect');
             Route::post('social-accounts/{account}/verify', [SocialAccountController::class, 'verify'])->middleware('throttle:social-connect');
+            Route::get('social-accounts/{account}/boards', [SocialAccountController::class, 'boards'])->middleware('throttle:social-connect');
+            Route::put('social-accounts/{account}/board', [SocialAccountController::class, 'assignBoard'])->middleware('throttle:social-connect');
             Route::patch('social-accounts/{account}', [SocialAccountController::class, 'update']);
             Route::delete('social-accounts/{account}', [SocialAccountController::class, 'destroy']);
         });

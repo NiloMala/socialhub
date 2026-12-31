@@ -45,6 +45,9 @@
 <h2>5. Dados de plataformas da Meta</h2>
 <p>Quando a conexão com Facebook, Instagram ou Threads estiver disponível e você a autorizar, usaremos os dados recebidos (identificação das páginas e perfis, tokens de acesso, publicações e métricas) apenas para as funções que você pedir dentro do SocialHub AI. Você pode remover o acesso a qualquer momento, aqui ou nas configurações da própria Meta.</p>
 
+<h3>Pinterest</h3>
+<p>Ao conectar o Pinterest, recebemos a identificação, o nome de usuário e a foto da conta, os nomes das suas pastas e os tokens de acesso. Usamos apenas para publicar, na pasta escolhida, os Pins que você pedir. Você pode retirar o acesso desconectando a conta aqui ou nas configurações do Pinterest.</p>
+
 <h3>TikTok</h3>
 <p>Ao conectar o TikTok, recebemos a identificação, o nome e a foto da conta e os tokens de acesso. Usamos apenas para enviar, como rascunho, os vídeos que você pedir; a publicação é concluída por você no aplicativo do TikTok. Você pode retirar o acesso desconectando a conta aqui ou nas configurações do TikTok.</p>
 

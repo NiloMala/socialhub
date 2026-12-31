@@ -4,6 +4,8 @@ namespace App\Modules\Social\Http\Controllers;
 
 use App\Modules\Social\Http\Resources\SocialAccountResource;
 use App\Modules\Social\Models\SocialAccount;
+use App\Modules\Social\Providers\PinterestProvider;
+use App\Modules\Social\Providers\ProviderException;
 use App\Modules\Social\Services\AccountConnection;
 use App\Modules\Social\Services\ProviderRegistry;
 use App\Modules\Tenancy\Support\TenantContext;
@@ -15,6 +17,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class SocialAccountController
 {
@@ -130,6 +133,39 @@ class SocialAccountController
         return new SocialAccountResource($model);
     }
 
+    /** Pastas do Pinterest, para escolher onde publicar. */
+    public function boards(string $account): JsonResponse
+    {
+        $model = $this->pinterest($account);
+        $provider = app(PinterestProvider::class);
+
+        try {
+            $boards = $provider->boards($this->connection->session($model));
+        } catch (ProviderException $e) {
+            if ($e->errorCode !== 'provider_auth_failed') {
+                throw $e;
+            }
+            $boards = $provider->boards($this->connection->session($this->connection->refresh($model)));
+        }
+
+        return new JsonResponse(['data' => $boards]);
+    }
+
+    public function assignBoard(Request $request, string $account): SocialAccountResource
+    {
+        $model = $this->pinterest($account);
+        $data = $request->validate(['board_id' => ['present', 'nullable', 'string', 'regex:/^\d{1,40}$/D']]);
+
+        if ($data['board_id'] !== null && ! in_array($data['board_id'], array_column($this->boards($account)->getData(true)['data'], 'id'), true)) {
+            throw ValidationException::withMessages(['board_id' => 'Esta pasta não pertence à conta.']);
+        }
+
+        $model->update($data);
+        $this->audit($request, 'account.updated', $model);
+
+        return new SocialAccountResource($model);
+    }
+
     public function verify(string $account): SocialAccountResource
     {
         return new SocialAccountResource($this->connection->refresh($this->query()->findOrFail($account)));
@@ -163,6 +199,11 @@ class SocialAccountController
         $this->audit($request, 'account.disconnected', $model);
 
         return response()->noContent();
+    }
+
+    private function pinterest(string $account): SocialAccount
+    {
+        return $this->query()->where('provider', 'pinterest')->findOrFail($account);
     }
 
     private function query()

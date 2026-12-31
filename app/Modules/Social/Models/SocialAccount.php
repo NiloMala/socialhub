@@ -19,7 +19,7 @@ class SocialAccount extends Model
 
     protected $fillable = [
         'workspace_id', 'brand_id', 'responsible_user_id', 'provider', 'external_id', 'username',
-        'display_name', 'avatar_url', 'auth_method', 'status', 'connected_at', 'last_verified_at',
+        'display_name', 'avatar_url', 'auth_method', 'status', 'connected_at', 'last_verified_at', 'board_id',
     ];
 
     protected function casts(): array

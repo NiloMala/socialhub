@@ -13,7 +13,7 @@ class YouTubeTest extends TestCase
     public function test_video_is_sent_to_the_upload_session_only_once(): void
     {
         Storage::fake('local');
-        Storage::disk('local')->put('v.mp4', 'bytes');
+        Storage::disk('local')->put('youtube.mp4', 'bytes');
         Http::preventStrayRequests();
         Http::fake([
             '*uploadType=resumable&part=snippet,status' => Http::response('', 200, ['Location' => 'https://www.googleapis.com/upload/youtube/v3/videos?upload_id=1']),
@@ -21,7 +21,7 @@ class YouTubeTest extends TestCase
         ]);
         $provider = app(YouTubeProvider::class);
         $session = $provider->session('UC1', '@loja', 'access', 'refresh');
-        $content = new PublishContent("Oferta <da> semana\nDetalhes", [], ['disk' => 'local', 'path' => 'v.mp4', 'mime' => 'video/mp4']);
+        $content = new PublishContent("Oferta <da> semana\nDetalhes", [], ['disk' => 'local', 'path' => 'youtube.mp4', 'mime' => 'video/mp4']);
 
         $first = $provider->publish($session, 'k', $content);
         $provider->publish($session, 'k', $content);

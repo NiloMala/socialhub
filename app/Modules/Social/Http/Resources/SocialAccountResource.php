@@ -23,6 +23,7 @@ class SocialAccountResource extends JsonResource
             'avatar_url' => $this->avatar_url,
             'profile_url' => app(ProviderRegistry::class)->get($this->provider)->profileUrl($this->username),
             'auth_method' => $this->auth_method,
+            'board_id' => $this->board_id,
             'status' => $this->status,
             'responsible_user_id' => $this->responsible_user_id,
             'connected_at' => $this->connected_at->toIso8601ZuluString(),

@@ -35,6 +35,14 @@ return [
         'version' => env('LINKEDIN_VERSION', '202611'),
     ],
 
+    // api_url: no acesso de teste, https://api-sandbox.pinterest.com/v5.
+    'pinterest' => [
+        'app_id' => env('PINTEREST_APP_ID'),
+        'app_secret' => env('PINTEREST_APP_SECRET'),
+        'api_url' => env('PINTEREST_API_URL', 'https://api.pinterest.com/v5'),
+        'redirect' => rtrim((string) env('APP_URL'), '/').'/auth/pinterest/callback',
+    ],
+
     'threads' => [
         'app_id' => env('THREADS_APP_ID'),
         'app_secret' => env('THREADS_APP_SECRET'),

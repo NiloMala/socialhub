@@ -125,6 +125,14 @@ class PostContent
                 if (mb_strlen($text) > 5000) {
                     $errors[] = 'A descrição passa de 5000 caracteres ('.mb_strlen($text).').';
                 }
+            } elseif ($network === 'pinterest') {
+                // Título e descrição do POST /v5/pins.
+                if ($videos > 0 || $media->count() !== 1) {
+                    $errors[] = 'O Pinterest recebe exatamente uma imagem.';
+                }
+                if (mb_strlen($text) > 800) {
+                    $errors[] = 'O texto passa de 800 caracteres ('.mb_strlen($text).').';
+                }
             } elseif ($network === 'linkedin') {
                 // A documentação não informa o limite; 3000 é o do compositor do LinkedIn.
                 if (mb_strlen($text) > 3000) {

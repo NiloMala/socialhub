@@ -115,12 +115,13 @@ class Publisher
         $images = $post->media->where('kind', 'image')->values()->map(fn ($asset) => $meta
             // Largura máxima do Instagram; os dois recebem JPEG.
             ? $this->images->prepare($asset, $post->format === 'story' ? 1920 : 1440, jpegOnly: true)
-            : $this->images->prepare($asset, jpegOnly: $network === 'linkedin'))->all();
+            : $this->images->prepare($asset, jpegOnly: in_array($network, ['linkedin', 'pinterest'], true)))->all();
         $text = $this->content->finalText($post, $target);
         $format = $post->format;
+        $board = $target->account->board_id;
         $provider = $this->providers->get($network);
-        $deliver = function (array $images, ?array $video) use ($provider, $target, $text, $format): PublishResult {
-            $content = new PublishContent($text, $images, $video, $format);
+        $deliver = function (array $images, ?array $video) use ($provider, $target, $text, $format, $board): PublishResult {
+            $content = new PublishContent($text, $images, $video, $format, $board);
 
             try {
                 return $provider->publish($this->connection->session($target->account), $target->record_key, $content);

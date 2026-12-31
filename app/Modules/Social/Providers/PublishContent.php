@@ -13,5 +13,6 @@ final class PublishContent
         public readonly array $images = [],
         public readonly ?array $video = null,
         public readonly string $format = 'feed',
+        public readonly ?string $board = null,
     ) {}
 }
