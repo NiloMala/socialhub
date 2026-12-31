@@ -21,7 +21,7 @@ SocialHub AI está no ar em https://socialhub.teatende.online, **com cobrança r
 3. **TikTok:** aprovado em 2026-12-30; servidor usa as chaves de produção.
 4. **Operador nas páginas legais:** `LEGAL_NAME` e `LEGAL_DOCUMENT` no `.env` do servidor (desde 2026-12-30).
 - **Pinterest:** publicado e validado no sandbox em 2026-12-31 (app 1665422, Trial). Falta pedir o Standard (vídeo); aí trocar PINTEREST_API_URL para produção. No sandbox as pastas são separadas das reais.
-- **Google/YouTube:** e-mail de requisitos recebido em 2026-12-31. Agentes e chaves não publicam nem agendam no YouTube (`human_approval_required`); não reabrir. Falta responder ao e-mail com uma conta de teste.
+- **Google/YouTube:** e-mail de requisitos recebido em 2026-12-31. Agentes e chaves não publicam nem agendam no YouTube (`human_approval_required`); não reabrir. Respondido em 2026-12-31 com uma conta de teste dedicada (organização "Google Review", sem prazo; senha fora do repositório). Não excluir a conta nem trocar a senha até o fim da análise; aguardar o retorno do Google.
 5. **Meta:** verificação da empresa enviada em 2026-12-30 (textos da análise em `docs/meta/app-review.md`). verificação da empresa e App Review (sem isso, cliente de fora não conecta
    Instagram, Facebook nem Threads).
 5. **Google:** responder os e-mails da verificação do YouTube (enviada em 2026-12-30).
