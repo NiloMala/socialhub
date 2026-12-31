@@ -29,6 +29,19 @@ class Post extends Model
         return ['utm' => 'array', 'scheduled_at' => 'datetime', 'published_at' => 'datetime'];
     }
 
+    protected static function booted(): void
+    {
+        static::creating(function (self $post): void {
+            $post->agent_name = self::currentAgent();
+        });
+    }
+
+    /** Agente (chave de API ou conexão por login) que está fazendo a requisição; null é uma pessoa. */
+    private static function currentAgent(): ?string
+    {
+        return request()->attributes->get('api_key')?->agentName();
+    }
+
     public function targets(): HasMany
     {
         return $this->hasMany(PostTarget::class)->orderBy('id');
@@ -47,6 +60,10 @@ class Post extends Model
 
     public function log(string $type, ?string $message = null, ?string $targetId = null, ?string $userId = null): void
     {
+        if ($agent = self::currentAgent()) {
+            $message = ($message ? $message.' · ' : '').'via '.$agent;
+        }
+
         $this->events()->create([
             'organization_id' => $this->organization_id, 'type' => $type, 'message' => $message,
             'post_target_id' => $targetId, 'user_id' => $userId,

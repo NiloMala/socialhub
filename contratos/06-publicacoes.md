@@ -33,6 +33,7 @@ export interface Post {
   scheduled_at: IsoDate | null
   published_at: IsoDate | null
   created_by: Ulid | null
+  agent_name: string | null   // IA ou integração que criou; null = pessoa
   created_at: IsoDate
   updated_at: IsoDate
   media: MediaAsset[]            // na ordem de publicação

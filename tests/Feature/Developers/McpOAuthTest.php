@@ -146,12 +146,26 @@ class McpOAuthTest extends TestCase
         $post = $this->tool($token, 'create_post', ['workspace_id' => $workspace, 'text' => 'Olá', 'targets' => [['account_id' => $account->id]]]);
         $post->assertJsonPath('result.isError', false);
         $id = json_decode($post->json('result.content.0.text'), true)['data']['id'];
+        $this->assertStringEndsNotWith('(login)', (string) json_decode($post->json('result.content.0.text'), true)['data']['agent_name']);
+        $this->assertNotEmpty(json_decode($post->json('result.content.0.text'), true)['data']['agent_name']);
         $this->tool($token, 'publish_post', ['workspace_id' => $workspace, 'post_id' => $id])->assertJsonPath('result.isError', true);
 
         $key = ApiKey::query()->withoutGlobalScopes()->sole();
         $this->assertSame($this->organization->id, $key->organization_id);
         $this->assertNotContains('posts.publish', $key->scopes);
         $this->assertNotContains('posts.approve', $key->scopes);
+    }
+
+    public function test_a_post_shows_which_agent_created_it(): void
+    {
+        $key = new ApiKey(['name' => 'ChatGPT (login)']);
+        $this->assertSame('ChatGPT', $key->agentName());
+
+        $gemini = new ApiKey(['name' => 'Google (login)']);
+        $gemini->oauth_client_id = 'qualquer';
+        $this->assertSame('Gemini', $gemini->agentName());
+
+        $this->assertSame('Muse', (new ApiKey(['name' => 'Muse']))->agentName());
     }
 
     public function test_the_token_does_not_open_the_rest_api(): void

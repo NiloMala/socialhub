@@ -27,6 +27,7 @@ class PostResource extends JsonResource
             'scheduled_at' => $date($this->scheduled_at),
             'published_at' => $date($this->published_at),
             'created_by' => $this->created_by,
+            'agent_name' => $this->agent_name,
             'created_at' => $date($this->created_at),
             'updated_at' => $date($this->updated_at),
             'media' => $this->resource->media->map(fn ($m) => (new MediaAssetResource($m))->resolve($request))->values()->all(),

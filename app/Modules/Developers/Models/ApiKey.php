@@ -36,4 +36,16 @@ class ApiKey extends Model
     {
         return in_array($permission->value, $this->scopes, true);
     }
+
+    /** Nome para mostrar como autor. O app do Gemini se cadastra como "Google". */
+    public function agentName(): string
+    {
+        $name = trim((string) preg_replace('/\s*\(login\)$/u', '', (string) $this->name));
+
+        if ($this->oauth_client_id && str_starts_with($name, 'Google')) {
+            return 'Gemini';
+        }
+
+        return mb_substr($name !== '' ? $name : 'Agente', 0, 80);
+    }
 }
