@@ -19,7 +19,7 @@ Atualizado em 2026-12-30. Para retomar o trabalho: [PROXIMA_SESSAO.md](PROXIMA_S
 |---|---|---|
 | Facebook, Instagram, Threads | Sim (vídeo e Stories da Meta não testados) | Depende do App Review da Meta |
 | YouTube | Sim | Funciona com aviso de app não verificado (limite de 100) |
-| TikTok | Sim, como rascunho (antes da aprovação; falta testar com as chaves de produção) | App aprovado, disponível |
+| TikTok | Sim, como rascunho, já com as chaves de produção (2026-12-30) | App aprovado, disponível |
 | Bluesky, Telegram | Sim, texto (2026-12-30) | Disponível |
 | LinkedIn | Sim, perfil pessoal (2026-12-30) | Disponível |
 
