@@ -7,11 +7,13 @@ Atualizado em 2026-12-31 (noite). Resumo para retomar o trabalho sem reler a con
 SocialHub AI está no ar em https://socialhub.teatende.online, **com cobrança real ligada** desde 2026-12-30.
 Tudo o que foi feito está commitado, enviado ao GitHub e publicado.
 
-## Atenção: há mudança commitada e não publicada
+## Publicado em 2027-01-01
 
-Chave por workspace e rascunho sem destino (`contratos/27-chave-por-workspace.md`). Quem publicar a `main` leva
-junto: fazer o backup do banco, `artisan migrate --force` (coluna em `api_keys`), enviar `public/spa` e testar a
-criação de chave. Só publicar com o "sim" do dono.
+- E-mail quando um post falha. Testado só com envio simulado.
+- Chave de agente presa a um workspace e rascunho sem destino (contrato 27). Falta o front: seletor, nome do
+  workspace na lista, botão de restringir e selo "sem destino". Chaves antigas seguem vendo tudo até serem
+  restringidas ou revogadas.
+- GPT e Gemini no Estúdio IA (contrato 26). **Sem teste com chave real**; Muse também não foi retestado.
 
 ## Quem faz o quê
 

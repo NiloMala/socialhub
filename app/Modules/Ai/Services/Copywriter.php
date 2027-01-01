@@ -125,7 +125,12 @@ class Copywriter
     /** @return array<string, TextGenerator> */
     public function providers(): array
     {
-        return ['claude' => $this->generator, 'muse' => app(MuseTextGenerator::class)];
+        return [
+            'claude' => $this->generator,
+            'muse' => new ChatTextGenerator(new MuseClient),
+            'gpt' => new ChatTextGenerator(new ChatClient('gpt')),
+            'gemini' => new ChatTextGenerator(new ChatClient('gemini')),
+        ];
     }
 
     /**
@@ -140,7 +145,7 @@ class Copywriter
         $keys = app(AiKeys::class);
         $order = $provider ? [$provider] : [
             ...array_filter(AiKeys::PROVIDERS, fn ($id) => $keys->isOwn($id)),
-            config('ai.default_provider'), 'claude', 'muse',
+            config('ai.default_provider'), ...AiKeys::PROVIDERS,
         ];
 
         foreach ($order as $id) {

@@ -60,7 +60,7 @@ class AiController
             'source_text' => ['required_if:kind,translation,rewrite', 'nullable', 'string', 'max:8000'],
             'language' => ['required_if:kind,translation', 'nullable', 'string', 'max:40'],
             'network' => ['nullable', 'string', 'max:30'],
-            'provider' => ['nullable', Rule::in(['claude', 'muse'])],
+            'provider' => ['nullable', Rule::in(AiKeys::PROVIDERS)],
             'variants' => ['nullable', 'integer', 'min:1', 'max:'.($request->input('kind') === 'ideas' ? 10 : 5)],
         ]);
 

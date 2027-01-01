@@ -37,7 +37,7 @@
 <li><strong>Google:</strong> no login com Google e no carregamento das fontes da interface.</li>
 <li><strong>Cloudflare:</strong> entrega e proteção do site.</li>
 <li><strong>Provedor de hospedagem:</strong> onde ficam o banco de dados e os arquivos.</li>
-<li><strong>Provedores de inteligência artificial</strong> (Anthropic ou Meta): somente quando você usa a geração de conteúdo, recebendo o seu pedido e os dados da marca necessários. Se a sua organização cadastrar a própria chave de IA, ela é guardada criptografada, não é mostrada de novo e pode ser removida a qualquer momento.</li>
+<li><strong>Provedores de inteligência artificial</strong> (Anthropic, Meta, OpenAI ou Google): somente quando você usa a geração de conteúdo, recebendo o seu pedido e os dados da marca necessários. Se a sua organização cadastrar a própria chave de IA, ela é guardada criptografada, não é mostrada de novo e pode ser removida a qualquer momento.</li>
 <li><strong>Integrações que você autorizar:</strong> agentes que você conectar por chave ou autorizando o acesso com o seu login (como Muse, ChatGPT ou Claude), webhooks e aplicativos que usem a API recebem os dados permitidos pelo token.</li>
 <li><strong>Autoridades</strong>, quando a lei ou uma ordem válida exigir.</li>
 </ul>

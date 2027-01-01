@@ -313,9 +313,9 @@ tente de novo sem eu confirmar.</pre>
 </ul>
 
 <h3 id="chave-ia">Estúdio IA com a sua chave</h3>
-<p>O <b>Estúdio IA</b> gera textos e imagens dentro do SocialHub usando a chave de IA da sua empresa. Em <b>Conteúdo → Estúdio IA</b>, cole a chave do Claude (textos) ou do Muse (textos e imagens).</p>
+<p>O <b>Estúdio IA</b> gera textos e imagens dentro do SocialHub usando a chave de IA da sua empresa. Em <b>Conteúdo → Estúdio IA</b>, escolha a IA na lista (Claude, GPT, Muse ou Gemini) e cole a chave dela. Todas geram textos; imagens, só o Muse.</p>
 <ul>
-    <li>O uso é cobrado <b>direto pelo fornecedor da chave</b>. A assinatura do aplicativo do Claude ou do ChatGPT não vale como chave.</li>
+    <li>O uso é cobrado <b>direto pelo fornecedor da chave</b>. A assinatura do aplicativo do Claude, do ChatGPT ou do Gemini não vale como chave.</li>
     <li>Só quem administra as integrações cadastra ou remove a chave. Depois de salva, ela não é mostrada de novo.</li>
     <li>Não quer pagar por uso? <a href="#ia">Conecte o seu assistente</a> e peça os textos na conversa.</li>
 </ul>

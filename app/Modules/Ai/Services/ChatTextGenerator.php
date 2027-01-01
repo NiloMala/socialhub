@@ -2,9 +2,10 @@
 
 namespace App\Modules\Ai\Services;
 
-class MuseTextGenerator implements TextGenerator
+/** Textos pelo formato chat/completions, comum a GPT, Gemini e Muse. */
+class ChatTextGenerator implements TextGenerator
 {
-    public function __construct(private readonly MuseClient $client) {}
+    public function __construct(private readonly ChatClient $client) {}
 
     public function configured(): bool
     {
@@ -13,9 +14,12 @@ class MuseTextGenerator implements TextGenerator
 
     public function generate(string $system, string $prompt): TextResult
     {
-        $reply = $this->client->post('chat/completions', [
-            'model' => config('ai.muse.model'),
-            'max_completion_tokens' => 16000,
+        $model = (string) config("ai.{$this->client->provider}.model");
+        // O Gemini não documenta este parâmetro no formato da OpenAI.
+        $limit = $this->client->provider === 'gemini' ? [] : ['max_completion_tokens' => 16000];
+
+        $reply = $this->client->post('chat/completions', $limit + [
+            'model' => $model,
             'messages' => [
                 ['role' => 'system', 'content' => $system],
                 ['role' => 'user', 'content' => $prompt],
@@ -29,7 +33,7 @@ class MuseTextGenerator implements TextGenerator
         $usage = [
             (int) ($reply['usage']['prompt_tokens'] ?? 0),
             (int) ($reply['usage']['completion_tokens'] ?? 0),
-            (string) ($reply['model'] ?? config('ai.muse.model')),
+            (string) ($reply['model'] ?? $model),
         ];
         $choice = $reply['choices'][0] ?? [];
 

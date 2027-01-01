@@ -34,9 +34,7 @@ class AiKeyController
     {
         $data = $request->validate(['api_key' => ['required', 'string', 'min:16', 'max:300', 'regex:/^[!-~]+$/']]);
 
-        if ($provider === 'claude') {
-            $this->checkClaude($data['api_key']);
-        }
+        $this->check($provider, $data['api_key']);
 
         $key = OrganizationAiKey::query()->where('provider', $provider)->first()
             ?? new OrganizationAiKey(['provider' => $provider]);
@@ -59,18 +57,34 @@ class AiKeyController
         return response()->noContent();
     }
 
-    /** Lista de modelos: confere a chave sem gastar nada do cliente. */
-    private function checkClaude(string $apiKey): void
+    /** Lista de modelos: confere a chave sem gastar nada do cliente. A do Muse só é conferida no primeiro uso. */
+    private function check(string $provider, string $apiKey): void
     {
+        $request = Http::timeout(15);
+        [$company, $url, $refused] = match ($provider) {
+            'claude' => ['A Anthropic', 'https://api.anthropic.com/v1/models', [401, 403]],
+            'gpt' => ['A OpenAI', config('ai.gpt.base_url').'/models', [401, 403]],
+            // O Google responde 400 para chave inválida.
+            'gemini' => ['O Google', config('ai.gemini.base_url').'/models', [400, 401, 403]],
+            default => [null, null, []],
+        };
+
+        if ($url === null) {
+            return;
+        }
+
+        $request = $provider === 'claude'
+            ? $request->withHeaders(['x-api-key' => $apiKey, 'anthropic-version' => '2023-06-01'])
+            : $request->withToken($apiKey);
+
         try {
-            $response = Http::withHeaders(['x-api-key' => $apiKey, 'anthropic-version' => '2023-06-01'])
-                ->timeout(15)->get('https://api.anthropic.com/v1/models', ['limit' => 1]);
+            $response = $request->get($url);
         } catch (ConnectionException) {
             throw new ApiException('ai_key_unchecked', 'Não foi possível conferir a chave agora. Tente de novo.', 503);
         }
 
-        if (in_array($response->status(), [401, 403], true)) {
-            throw new ApiException('invalid_ai_key', 'A Anthropic recusou esta chave. Confira se copiou inteira.', 422);
+        if (in_array($response->status(), $refused, true)) {
+            throw new ApiException('invalid_ai_key', "{$company} recusou esta chave. Confira se copiou inteira.", 422);
         }
 
         if (! $response->successful()) {

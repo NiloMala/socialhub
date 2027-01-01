@@ -8,13 +8,15 @@ Só sessão (chave de API não entra), com `X-Organization-Id` e permissão `dev
 
 | Método e rota | Corpo | Resposta |
 |---|---|---|
-| `GET /api/v1/ai/keys` | — | `data[{provider, connected, hint, updated_at}]` para `claude` e `muse` |
+| `GET /api/v1/ai/keys` | — | `data[{provider, connected, hint, updated_at}]` para `claude`, `muse`, `gpt` e `gemini` |
 | `PUT /api/v1/ai/keys/{provider}` | `api_key` | a mesma lista (10 tentativas por minuto) |
 | `DELETE /api/v1/ai/keys/{provider}` | — | 204 |
 
 A chave é guardada criptografada e nunca é devolvida; `hint` são os 4 últimos caracteres.
 
-Erros: `invalid_ai_key` (422, recusada pela Anthropic), `ai_key_unchecked` (503). A chave do Claude é conferida ao salvar; a do Muse só no primeiro uso.
+Erros: `invalid_ai_key` (422, recusada pelo fornecedor), `ai_key_unchecked` (503). As chaves do Claude, do GPT e do Gemini são conferidas ao salvar; a do Muse só no primeiro uso. GPT e Gemini geram só textos.
+
+`POST /api/v1/ai/generations` aceita os mesmos quatro valores em `provider`.
 
 `GET /api/v1/ai/status`: cada item de `providers` traz `own_key`. Com chave própria, a geração não consome a cota do plano nem registra custo da plataforma.
 
@@ -25,3 +27,4 @@ Feito: `components/ai-keys.tsx` no Estúdio IA.
 ## Histórico
 
 - 2027-01-01: criado.
+- 2026-12-31: provedores `gpt` e `gemini`; o front escolhe a IA numa lista.

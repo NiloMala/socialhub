@@ -97,7 +97,7 @@ export interface Dashboard {
 export interface Notification { id: Ulid; type: string; title: string; body: string | null; link: string | null; workspace_id: Ulid | null; read: boolean; created_at: IsoDate }
 
 export type AiKind = 'caption' | 'ideas' | 'script' | 'rewrite' | 'hashtags' | 'translation'
-export type AiProvider = 'claude' | 'muse'
+export type AiProvider = 'claude' | 'gpt' | 'muse' | 'gemini'
 export type ImageFormat = 'square' | 'portrait' | 'story' | 'landscape'
 export interface AiImage { id: Ulid; media: { id: Ulid; name: string; url: string } }
 export interface AiStatus { configured: boolean; providers: { id: AiProvider; configured: boolean; own_key: boolean }[]; images: { configured: boolean; formats: ImageFormat[] }; kinds: AiKind[]; usage: { period_start: IsoDate; limit: number; used: number; remaining: number; input_tokens: number; output_tokens: number } }

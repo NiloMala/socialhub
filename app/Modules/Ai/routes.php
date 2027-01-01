@@ -2,6 +2,7 @@
 
 use App\Modules\Ai\Http\Controllers\AiController;
 use App\Modules\Ai\Http\Controllers\AiKeyController;
+use App\Modules\Ai\Services\AiKeys;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('ai')->middleware(['api-or-session', 'organization'])->group(function () {
@@ -18,6 +19,6 @@ Route::prefix('ai')->middleware(['api-or-session', 'organization'])->group(funct
 
 Route::prefix('ai/keys')->middleware(['auth:web', 'organization', 'permission:developers.manage'])->group(function () {
     Route::get('/', [AiKeyController::class, 'index']);
-    Route::put('{provider}', [AiKeyController::class, 'update'])->whereIn('provider', ['claude', 'muse'])->middleware('throttle:10,1');
-    Route::delete('{provider}', [AiKeyController::class, 'destroy'])->whereIn('provider', ['claude', 'muse']);
+    Route::put('{provider}', [AiKeyController::class, 'update'])->whereIn('provider', AiKeys::PROVIDERS)->middleware('throttle:10,1');
+    Route::delete('{provider}', [AiKeyController::class, 'destroy'])->whereIn('provider', AiKeys::PROVIDERS);
 });

@@ -11,9 +11,12 @@ use App\Modules\Tenancy\Support\TenantContext;
  */
 class AiKeys
 {
-    public const PROVIDERS = ['claude', 'muse'];
+    public const PROVIDERS = ['claude', 'muse', 'gpt', 'gemini'];
 
-    private const PLATFORM = ['claude' => 'ai.api_key', 'muse' => 'ai.muse.api_key'];
+    private const PLATFORM = [
+        'claude' => 'ai.api_key', 'muse' => 'ai.muse.api_key',
+        'gpt' => 'ai.gpt.api_key', 'gemini' => 'ai.gemini.api_key',
+    ];
 
     public function __construct(private readonly TenantContext $tenant) {}
 
