@@ -45,7 +45,9 @@ Tudo o que foi feito está commitado, enviado ao GitHub e publicado.
 - Animar no mural só os personagens com recado em aberto.
 - Usar Claude Sonnet 5.6 (mais barato) no Estúdio IA, no lugar do Opus 5.6.
 - "Escritório" automático rodando no servidor, sobre a base do mural (custa IA por uso).
-- Backup fora do servidor (recomendado, já que a cobrança está ligada).
+- Backup fora do servidor: **feito** em 2027-01-01 (e-mail diário criptografado, `deploy/backup-socialhub-email.sh`).
+  Leva banco e configuração; os arquivos enviados passaram do limite do e-mail (10 MB no servidor) e seguem
+  só na VPS. A senha está com o dono.
 - Alertas por Telegram e e-mail.
 
 Também por fazer: lote de posts, pró-rata ao aumentar marcas, métricas do TikTok, ajuste visual dos avisos na
