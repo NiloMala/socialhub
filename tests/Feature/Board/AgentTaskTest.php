@@ -3,6 +3,7 @@
 namespace Tests\Feature\Board;
 
 use App\Modules\Board\Models\AgentTask;
+use App\Modules\Developers\Models\ApiKey;
 use App\Modules\Tenancy\Enums\Role;
 use App\Modules\Tenancy\Models\Workspace;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -54,6 +55,25 @@ class AgentTaskTest extends TestCase
         // A pessoa responde e o recado volta a ficar aberto.
         $this->person()->postJson("/api/v1/agent-tasks/{$id}/messages", ['message' => 'Faltou a última.'], $this->headers)
             ->assertCreated()->assertJsonPath('data.status', 'open');
+    }
+
+    public function test_only_agents_with_access_to_the_workspace_are_listed(): void
+    {
+        $this->key('Claude');
+        $this->key('Muse');
+        $other = $this->person()->postJson('/api/v1/workspaces', ['name' => 'Cliente B'], $this->headers)
+            ->assertCreated()->json('data.id');
+        ApiKey::withoutGlobalScopes()->where('name', 'Muse')->update(['workspace_id' => $other]);
+        ApiKey::withoutGlobalScopes()->where('name', 'Claude')->update(['workspace_id' => null]); // chave antiga
+
+        $this->person()->getJson('/api/v1/agent-tasks/agents', $this->headers)
+            ->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.name', 'Claude');
+        $this->person()->postJson('/api/v1/agent-tasks', ['title' => 'x', 'assignee' => 'Muse'], $this->headers)
+            ->assertStatus(422)->assertJsonPath('error.code', 'unknown_agent');
+
+        $there = ['X-Workspace-Id' => $other] + $this->headers;
+        $this->person()->getJson('/api/v1/agent-tasks/agents', $there)
+            ->assertOk()->assertJsonCount(2, 'data');
     }
 
     public function test_an_agent_can_pass_work_on_but_not_cancel_or_finish_for_others(): void

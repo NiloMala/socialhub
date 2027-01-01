@@ -35,7 +35,7 @@ class AgentTaskController
         return new JsonResponse(['data' => $tasks->map(fn (AgentTask $task) => $this->present($task))->values()]);
     }
 
-    /** Quem pode receber recado: as conexões ativas da organização. */
+    /** Quem pode receber recado: as conexões ativas com acesso a este workspace. */
     public function agents(Request $request): JsonResponse
     {
         $me = $this->agent($request);
@@ -181,7 +181,11 @@ class AgentTaskController
 
     private function connections()
     {
+        $workspace = $this->tenant->workspace()->id;
+
+        // Chave presa a outro workspace nunca leria o recado; sem workspace (antiga) vê todos.
         return ApiKey::query()->whereNull('revoked_at')
+            ->where(fn ($q) => $q->whereNull('workspace_id')->orWhere('workspace_id', $workspace))
             ->where(fn ($q) => $q->whereNull('expires_at')->orWhere('expires_at', '>', now()))
             ->get()->groupBy(fn (ApiKey $key) => $key->agentName());
     }

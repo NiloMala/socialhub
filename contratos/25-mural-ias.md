@@ -18,7 +18,7 @@ Prefixo `/api/v1/agent-tasks`, com sessão ou chave de API, `X-Organization-Id` 
 | `POST /{id}/cancel` | `posts.create`, só pessoa | — |
 
 Recado: `id, title, instructions, assignee, created_by_agent, status, due_at, created_at, completed_at, messages[{id, agent_name, body, created_at}]`.
-`created_by_agent` e `agent_name` nulos indicam uma pessoa. `GET /agents`: `data[{name, last_used_at}]`, `meta.you`.
+`created_by_agent` e `agent_name` nulos indicam uma pessoa. `GET /agents`: `data[{name, last_used_at}]`, `meta.you`. Lista só as conexões com acesso ao workspace enviado.
 
 Regras: um assistente só vê recados dele, de qualquer um ou que ele mesmo criou; não conclui recado de outro; resposta de uma pessoa reabre um recado concluído.
 
