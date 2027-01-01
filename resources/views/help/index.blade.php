@@ -2,8 +2,10 @@
     $mcp = rtrim((string) config('app.url'), '/').'/mcp';
     $print = function (string $nome, string $legenda) {
         [$w, $h] = @getimagesize(public_path("ajuda-img/{$nome}.jpg")) ?: [1024, 700];
+        // A versão no endereço evita que o navegador mostre a imagem antiga depois de uma troca.
+        $src = "/ajuda-img/{$nome}.jpg?v=".@filemtime(public_path("ajuda-img/{$nome}.jpg"));
 
-        return new \Illuminate\Support\HtmlString('<figure><a href="/ajuda-img/'.$nome.'.jpg" target="_blank" rel="noopener"><img src="/ajuda-img/'.$nome.'.jpg" width="'.$w.'" height="'.$h.'" loading="lazy" alt="'.e($legenda).'"></a><figcaption>'.e($legenda).' <span>(clique para ampliar)</span></figcaption></figure>');
+        return new \Illuminate\Support\HtmlString('<figure><a href="'.$src.'" target="_blank" rel="noopener"><img src="'.$src.'" width="'.$w.'" height="'.$h.'" loading="lazy" alt="'.e($legenda).'"></a><figcaption>'.e($legenda).' <span>(clique para ampliar)</span></figcaption></figure>');
     };
 @endphp
 <!doctype html>
@@ -47,6 +49,7 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
     <a href="#primeiros-passos">Primeiros passos</a>
     <a href="#conta">Criar a sua conta</a>
     <a href="#painel">Conhecer o painel</a>
+    <a href="#workspaces">Workspaces</a>
     <strong>Preparar</strong>
     <a href="#marcas">Marcas e kit da marca</a>
     <a href="#contas">Conectar redes sociais</a>
@@ -104,6 +107,16 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 <p>A <b>Visão geral</b> mostra as contas conectadas e as publicações realizadas, agendadas, aguardando aprovação, com falha e em rascunho. Use os filtros de período, marca e rede.</p>
 <p>O menu da esquerda é dividido em grupos. Clique em um grupo, como <b>Conteúdo</b> ou <b>Operação</b>, para abri-lo.</p>
 {{ $print('painel', 'Visão geral e menu lateral') }}
+</section>
+
+<section id="workspaces">
+<h2>Workspaces</h2>
+<p>Um <b>workspace</b> é um espaço separado dentro da sua organização, por exemplo um para cada cliente da agência. Marcas, contas, mídia, publicações, calendário e mural de um não aparecem no outro.</p>
+<ul>
+    <li>Você começa com o workspace <b>Principal</b>. Para criar outro, abra <b>Configurações → Workspaces</b>. A quantidade depende do plano.</li>
+    <li>Troque de workspace pelo seletor no topo da tela. Antes de criar ou conectar algo, confira em qual você está.</li>
+    <li>Cada assistente de IA só acessa os workspaces que você liberar. Veja <a href="#acesso-agente">como liberar</a>.</li>
+</ul>
 </section>
 
 <section id="marcas">
@@ -184,9 +197,11 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
     <li><b>Enviar para aprovação:</b> quem tem permissão abre o post e aprova ou rejeita com um comentário.</li>
     <li><b>Salvar rascunho:</b> guarda para continuar depois.</li>
 </ul>
+<p>Dá para salvar um <b>rascunho sem contas de destino</b>, por exemplo antes de conectar uma rede. Ele aparece com o selo <b>sem destino</b>. Para enviar à aprovação, agendar ou publicar, escolha pelo menos uma conta.</p>
 <p>Quando um botão está apagado, o motivo aparece junto dele. <b>Duplicar</b> e <b>Excluir</b> aparecem depois que a publicação existe.</p>
 {{ $print('publicar-agendar', 'Data, hora e ações da publicação') }}
 <p>Se uma rede falhar, abra a publicação para ver o motivo na conta correspondente e tente de novo. O histórico fica no fim da página.</p>
+<p>Quando uma publicação falha, quem pode publicar é avisado no sistema e, se tiver o e-mail confirmado, também <b>por e-mail</b>, com o motivo e o link.</p>
 <h3 id="aprovacao-cliente">Pedir aprovação ao cliente pelo WhatsApp</h3>
 <p>O seu cliente aprova pelo celular, sem criar conta.</p>
 <ol>
@@ -227,9 +242,19 @@ usando o kit da marca. Não publique nem agende. Depois valide e me mostre o res
 <pre>{{ $mcp }}</pre>
 <p>Para saber das pendências, pergunte: <b>“o que precisa de mim no SocialHub?”</b>. O assistente lista o que falhou, o que aguarda aprovação, os rascunhos, o que sai nas próximas 72 horas, os recados do mural e as contas expiradas.</p>
 <h3>A tela de autorização</h3>
-<p>No ChatGPT, no Claude e no Gemini, o SocialHub abre uma tela de autorização. Entre com a sua conta, escolha a organização e marque o que o assistente pode fazer. <b>Deixe “Publicar e agendar” desmarcado</b>, a menos que você queira que ele publique sem revisão.</p>
-<div class="estreita">{{ $print('autorizar', 'Tela em que você escolhe as permissões') }}</div>
-<p>Para cortar o acesso depois: <b>Desenvolvedores → API REST</b> e exclua a conexão com “(login)” no nome. Cada conexão conta no limite de chaves do plano.</p>
+<p>No ChatGPT, no Claude e no Gemini, o SocialHub abre uma tela de autorização. Entre com a sua conta, marque os <b>workspaces</b> que o assistente vai acessar (confira qual já vem marcado) e o que ele pode fazer neles. <b>Deixe “Publicar e agendar” desmarcado</b>, a menos que você queira que ele publique sem revisão.</p>
+<div class="estreita">{{ $print('autorizar', 'Tela em que você escolhe os workspaces e as permissões') }}</div>
+<p>Cada conexão vale para workspaces de uma só organização. Para cortar o acesso depois: <b>Desenvolvedores → API REST</b> e exclua a conexão com “(login)” no nome. Cada conexão conta no limite de chaves do plano.</p>
+<h3 id="acesso-agente">Quais workspaces cada assistente acessa</h3>
+<p>Em <b>Desenvolvedores → Integrações</b> (ou <b>API REST</b>), cada conexão mostra a linha <b>Acessa</b>. Para mudar, clique em <b>Editar acesso</b>, marque ou desmarque os workspaces e salve. A chave continua a mesma, não precisa colar de novo no agente.</p>
+{{ $print('editar-acesso', 'Liberando mais um workspace para um assistente') }}
+<ul>
+    <li>O nível (rascunho, agendar ou publicar) é um só e vale em <b>todos</b> os workspaces marcados.</li>
+    <li>Para cortar todo o acesso, desconecte ou exclua a chave.</li>
+    <li>Conexões marcadas como <b>chave antiga</b> ainda veem todos os workspaces. Edite o acesso para restringir.</li>
+    <li>Um assistente com vários workspaces precisa olhar um de cada vez. No pedido, diga em qual trabalhar.</li>
+</ul>
+
 <h3 id="niveis">O quanto o assistente pode fazer</h3>
 <ul>
 <li><b>Só rascunhos:</b> ele cria e envia para aprovação. Uma pessoa publica.</li>
@@ -280,7 +305,7 @@ usando o kit da marca. Não publique nem agende. Depois valide e me mostre o res
 <p>Use este caminho para o Muse, n8n, Claude Code e outras ferramentas que pedem um token.</p>
 <ol>
     <li>Abra <b>Desenvolvedores → API REST</b> e clique em <b>Criar chave</b>.</li>
-    <li>Dê um nome, como “Muse”, e marque só o necessário. Para preparar posts: as opções de “Ver” e a de criar publicações. <b>Não marque a de publicar</b> se quiser revisar antes.</li>
+    <li>Dê um nome, como “Muse”, marque os <b>workspaces</b> que ele vai acessar e só as permissões necessárias. Para preparar posts: as opções de “Ver” e a de criar publicações. <b>Não marque a de publicar</b> se quiser revisar antes.</li>
     <li>Copie a chave na hora e guarde. Ela começa com <code>shk_</code>.</li>
     <li>Entregue a chave pelo cofre ou campo seguro da ferramenta, <b>nunca no meio da conversa</b>.</li>
     <li>Informe o endereço <code>{{ $mcp }}</code>. Se a ferramenta pedir cabeçalho: <code>Authorization: Bearer SUA_CHAVE</code>.</li>
@@ -303,23 +328,28 @@ tente de novo sem eu confirmar.</pre>
 <p class="muted">Se o seu agente não faz tarefas periódicas, pergunte quando quiser: “o que precisa de mim no SocialHub?”.</p>
 </section>
 
-<section id="equipe">
-<h3 id="mural">Mural das IAs: recados para os assistentes</h3>
-<p>Em <b>Mural das IAs</b> você deixa um recado para um assistente conectado, como “revise as legendas de segunda”. Um assistente também pode deixar recado para outro. Cada um responde no próprio mural.</p>
+<section id="mural">
+<h2>Mural das IAs: recados para os assistentes</h2>
+<p>Em <b>Mural das IAs</b> você deixa um recado para um assistente conectado, como “revise as legendas de segunda”. Um assistente também pode deixar recado para outro. A resposta aparece no próprio recado. Cada workspace tem o seu mural, e só aparecem nele os assistentes com acesso àquele workspace.</p>
 <ul>
     <li>O assistente <b>não é avisado na hora</b>. Ele lê quando você pedir na conversa (“veja os meus recados no SocialHub”) ou numa tarefa agendada, se o aplicativo tiver essa função.</li>
     <li>Um recado não dá permissão nova: quem só cria rascunho continua sem publicar nem agendar.</li>
     <li>Só uma pessoa cancela um recado. Se você responder a um recado concluído, ele volta a ficar em aberto.</li>
 </ul>
 
-<h3 id="chave-ia">Estúdio IA com a sua chave</h3>
+</section>
+
+<section id="chave-ia">
+<h2>Estúdio IA com a sua chave</h2>
 <p>O <b>Estúdio IA</b> gera textos e imagens dentro do SocialHub usando a chave de IA da sua empresa. Em <b>Conteúdo → Estúdio IA</b>, escolha a IA na lista (Claude, GPT, Muse ou Gemini) e cole a chave dela. Todas geram textos; imagens, só o Muse.</p>
 <ul>
     <li>O uso é cobrado <b>direto pelo fornecedor da chave</b>. A assinatura do aplicativo do Claude, do ChatGPT ou do Gemini não vale como chave.</li>
     <li>Só quem administra as integrações cadastra ou remove a chave. Depois de salva, ela não é mostrada de novo.</li>
     <li>Não quer pagar por uso? <a href="#ia">Conecte o seu assistente</a> e peça os textos na conversa.</li>
 </ul>
+</section>
 
+<section id="equipe">
 <h2>Equipe e permissões</h2>
 <ol>
     <li>Abra <b>Configurações → Equipe</b> e clique em <b>Convidar pessoa</b>.</li>
