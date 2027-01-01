@@ -266,6 +266,10 @@ class PublishingTest extends TestCase
         $path = parse_url($tracking['url'], PHP_URL_PATH);
         $this->get($path, ['User-Agent' => 'WhatsApp/2.23'])->assertRedirect('https://wa.me/5511900000000?text=Oi%2C%20vi%20o%20plano%20de%20300');
         $this->get($path, ['User-Agent' => 'Mozilla/5.0'])->assertRedirect();
+        // Verificadores da Meta se passam por celular: redirecionam, mas não contam.
+        foreach (['2a03:2880:f806:2b::1', '173.252.95.10'] as $meta) {
+            $this->get($path, ['User-Agent' => 'Mozilla/5.0 (iPhone) [FBAN/FBIOS]', 'CF-Connecting-IP' => $meta])->assertRedirect();
+        }
 
         $this->getJson("/api/v1/posts/{$id}", $this->headers)->assertJsonPath('data.targets.0.tracking.clicks', 1);
         $this->getJson('/api/v1/analytics', $this->headers)->assertOk()

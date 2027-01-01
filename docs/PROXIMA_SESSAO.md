@@ -16,9 +16,10 @@ Tudo o que foi feito está commitado, enviado ao GitHub e publicado.
 - GPT e Gemini no Estúdio IA (contrato 26). **Sem teste com chave real**; Muse também não foi retestado.
 - Link para o WhatsApp (contrato 28): número no kit da marca, opção "Levar para o WhatsApp" na publicação,
   um link por destino e cliques na publicação e no Analytics. Instagram, TikTok e stories não recebem o link.
-  **Falta o teste real** com a NetShark: Página do Facebook dela conectada (Telegram é opcional), WhatsApp
-  no kit, publicar e conferir os cliques no dia seguinte. Fases seguintes, ainda não aprovadas: contar
-  conversas pelo Hub TeAtende e depois vendas.
+  Testado em 2027-01-01 na Página da NetShark: post público e link abrindo o WhatsApp certo. A Meta abre o
+  link se passando por celular; visitas da rede dela não contam (`RedirectController`). Em cada rede nova,
+  conferir o contador contra o log. Fases seguintes, ainda não aprovadas: contar conversas pelo Hub TeAtende
+  e depois vendas.
 - Filtro de datas do Analytics e do painel: o dia final agora entra inteiro (`app/Support/Http/Period.php`).
 
 ## Quem faz o quê
