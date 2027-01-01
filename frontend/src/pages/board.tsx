@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Check, Copy } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { AgentCharacter, DeskActivity, kindOf, TypingHands } from '../components/agent-character'
+import { AgentCharacter } from '../components/agent-character'
 import { DataState, MutationNotice } from '../components/data'
 import { Button, Card, Field, SelectField } from '../components/ui'
 import { board, type AgentTask } from '../lib/board'
@@ -25,27 +25,6 @@ function OfficeWindow() {
     <path stroke="var(--trim)" strokeWidth="6" d="M106 3v91M214 3v91M4 46h312" />
     <rect x="4" y="4" width="312" height="90" rx="7" stroke="var(--trim)" strokeWidth="7" fill="none" />
     <rect y="92" width="320" height="7" rx="3" fill="#b58c73" />
-  </svg>
-}
-
-function Workstation({ name }: { name: string }) {
-  const kind = kindOf(name)
-  return <svg className="desk-table" viewBox="0 0 160 68" aria-hidden="true">
-    <ellipse cx="80" cy="61" rx="76" ry="6" fill="#292547" opacity=".14" />
-    <path d="M17 35h8v26h-8zm118 0h8v26h-8z" fill="#805443" />
-    <rect x="5" y="28" width="150" height="13" rx="5" fill="#aa7053" />
-    <rect x="5" y="27" width="150" height="8" rx="4" fill="#edb887" />
-    <TypingHands kind={kind} />
-    <path d="M51 6h58q4 0 3 5l-4 18H52l-4-18q-1-5 3-5" fill="#394365" />
-    <rect x="47" y="28" width="66" height="4" rx="2" fill="#232c49" />
-    <circle cx="80" cy="18" r="4" fill="#c6b9ff" />
-    {kind === 'other' || kind === 'person' ? <g>
-    <path d="M25 21Q8 17 10 7q12 0 15 14M25 21q-3-12 9-17 4 10-9 17" fill="#43997d" />
-    <path d="M25 21Q15 7 22 0q9 6 3 21" fill="#79ca94" />
-    <path d="M15 18h20l-3 12H18z" fill="#ce6747" />
-    </g> : <DeskActivity kind={kind} />}
-    <path d="M138 18q12-2 7 6l-7 2" fill="none" stroke="#ffd478" strokeWidth="3" />
-    <rect x="125" y="15" width="15" height="15" rx="4" fill="#ffd478" />
   </svg>
 }
 
@@ -109,8 +88,10 @@ export function BoardPage() {
         <span className="office-lamp" />
       </div>
       {team.map((agent) => { const count = openFor(agent.name); return <div className="desk" key={agent.name}>
-        <div className={`desk-person ${count ? 'desk-busy' : ''}`}><AgentCharacter name={agent.name} />{count > 0 && <span className="desk-badge">{count}</span>}</div>
-        <Workstation name={agent.name} />
+        <div className="desk-person">
+          <AgentCharacter name={agent.name} />
+          {count > 0 && <span className="desk-badge">{count}</span>}
+        </div>
         <strong>{agent.name}</strong><small>{count ? `${count} ${count === 1 ? 'recado' : 'recados'} em aberto` : 'Mesa livre'}</small>
         <small className="desk-seen">{agent.last_used_at ? `Passou aqui em ${when(agent.last_used_at)}` : 'Ainda não passou aqui'}</small>
       </div> })}
