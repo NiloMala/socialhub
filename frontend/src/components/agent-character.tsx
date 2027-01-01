@@ -38,6 +38,51 @@ function Accessory({ kind, dark }: { kind: CharacterKind; dark: string }) {
   return <path d="M22 28c2-12 12-18 22-16 9 2 15 8 14 18-9-1-18-5-23-11-2 5-7 8-13 9z" fill={dark} />
 }
 
+export function TypingHands({ kind }: { kind: CharacterKind }) {
+  const [fill, dark] = colors[kind]
+  return <g fill={fill} stroke={dark} strokeWidth="1.5">
+    <ellipse className="typing-hand" cx="104" cy="8" rx="10" ry="7" />
+    <ellipse className="typing-hand" cx="58" cy="8" rx="10" ry="7" />
+  </g>
+}
+
+export function DeskActivity({ kind }: { kind: CharacterKind }) {
+  const [fill, dark] = colors[kind]
+  if (kind === 'chatgpt') return <>
+    <path d="M14 28l7-12h34l-6 12z" fill="white" stroke="#394365" strokeWidth="2" />
+    <path d="M24 20h20m-22 4h15" stroke={fill} strokeWidth="1.5" />
+    <g className="writing-hand">
+      <circle cx="32" cy="8" r="8" fill={fill} stroke={dark} />
+      <path d="M23-8L40 20" stroke="#25395c" strokeWidth="5" strokeLinecap="round" />
+      <path d="M31 5l6 10" stroke={fill} strokeWidth="5" />
+    </g>
+  </>
+  if (kind === 'claude') return <g strokeLinejoin="round">
+    <path d="M8 6l22 3 21-3-4 22H13z" fill="#fff3df" stroke={dark} strokeWidth="2" />
+    <path d="M30 9v18M14 12l12 2m-11 3 11 2m8-5 11-2m-11 7 10-2" stroke="#caa881" strokeWidth="1.6" />
+    <path className="book-page" d="M30 9Q40 3 50 4l-4 21q-9-1-16 3z" fill="#fffbef" stroke="#dfc5a6" />
+  </g>
+  if (kind === 'muse') return <g transform="rotate(-10 31 12)">
+    <rect x="14" y="-12" width="32" height="38" rx="4" fill="white" stroke={dark} strokeWidth="3" />
+    <rect x="23" y="-16" width="14" height="7" rx="2" fill={fill} />
+    {[0, 8, 16].map((y, index) => <g key={y} transform={`translate(20 ${y})`}>
+      <path d="M9 0h11" stroke="#bbc7dd" strokeWidth="2" />
+      <path className="list-check" style={{ animationDelay: `${index * .5 - 1}s` }}
+        d="M0 0l2 2 4-5" fill="none" stroke={dark} strokeWidth="2.5" />
+    </g>)}
+    <ellipse cx="14" cy="12" rx="6" ry="8" fill={fill} stroke={dark} />
+  </g>
+  if (kind === 'gemini') return <g>
+    <rect x="12" y="-3" width="35" height="31" rx="3" fill="white" stroke={dark} strokeWidth="2" />
+    <path d="M12 4v-6h35v6z" fill={dark} />
+    <path d="M20 0v-6M39 0v-6" stroke="#939bb9" strokeWidth="3" strokeLinecap="round" />
+    {[17, 27, 37].map((x, index) => <rect className="calendar-day" key={x}
+      style={{ animationDelay: `${index * .5 - 1}s` }} x={x} y="8" width="6" height="6" rx="1" fill={dark} />)}
+    <path d="M17 21h26" stroke={fill} strokeWidth="5" strokeDasharray="6 4" />
+  </g>
+  return null
+}
+
 export function AgentCharacter({ name, size = 80 }: { name: string | null; size?: number }) {
   const kind = kindOf(name)
   const [fill, dark] = colors[kind]
@@ -48,11 +93,13 @@ export function AgentCharacter({ name, size = 80 }: { name: string | null; size?
       <ellipse cx="23" cy="47" rx="4" ry="2.3" />
       <ellipse cx="57" cy="47" rx="4" ry="2.3" />
     </g>
-    <g className="character-eyes" fill="#17213a">
-      <circle cx="30" cy="37" r="4" />
-      <circle cx="50" cy="37" r="4" />
-      <circle cx="31.5" cy="35.5" r="1.4" fill="#fff" />
-      <circle cx="51.5" cy="35.5" r="1.4" fill="#fff" />
+    <g className="character-gaze">
+      <g className="character-eyes" fill="#17213a">
+        <circle cx="30" cy="37" r="4" />
+        <circle cx="50" cy="37" r="4" />
+        <circle cx="31.5" cy="35.5" r="1.4" fill="#fff" />
+        <circle cx="51.5" cy="35.5" r="1.4" fill="#fff" />
+      </g>
     </g>
     <path d="M33 49q7 6 14 0" fill="none" stroke="#17213a" strokeWidth="2.6" strokeLinecap="round" />
     <Accessory kind={kind} dark={dark} />

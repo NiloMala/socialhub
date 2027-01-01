@@ -54,9 +54,9 @@
 .desk strong { font-size: 15px; letter-spacing: -.02em; max-width: 100%; }
 .desk small { font-size: 12px; color: var(--text); }
 .desk .desk-seen { font-size: 11px; color: var(--muted); }
-.desk-person { position: relative; height: 74px; animation: character-bob 3.6s ease-in-out infinite; }
-.desk:nth-child(even) .desk-person { animation-delay: -1.8s; }
-.desk-busy { animation-duration: 1.6s; }
+.desk-person { position: relative; height: 74px; }
+.desk:nth-child(even) { --phase: -1.8s; }
+.desk-busy { --pace: 2.8s; }
 .desk-badge {
   position: absolute;
   top: 0;
@@ -70,7 +70,7 @@
   font-size: 11px;
   font-weight: 700;
 }
-.desk-table { position: relative; width: 100%; max-width: 160px; margin: -16px 0 6px; }
+.desk-table { position: relative; overflow: visible; width: 100%; max-width: 160px; margin: -16px 0 6px; }
 .board .office-empty {
   margin: 62px 0 0;
   padding: 14px 18px;
@@ -80,10 +80,63 @@
   text-align: center;
 }
 .office-empty a { color: var(--primary); font-weight: 650; text-decoration: underline; }
-.character-eyes{transform-origin:40px 37px;animation:character-blink 4.8s infinite}
-@keyframes character-bob{50%{transform:translateY(-5px)}}
-@keyframes character-blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
-@media (prefers-reduced-motion:reduce){.desk-person,.character-eyes{animation:none}}
+@media (prefers-reduced-motion: no-preference) {
+  .character-eyes {
+    transform-origin: 40px 37px;
+    animation: character-blink 4.8s var(--phase, 0s) infinite;
+  }
+  .desk-person .character {
+    transform-origin: 40px 65px;
+    animation: concentrate var(--pace, 5s) ease-in-out var(--phase, 0s) infinite;
+  }
+  .desk-person .character-gaze {
+    animation: read-notes var(--pace, 5s) var(--phase, 0s) infinite;
+  }
+  .typing-hand { animation: type-key 1.9s ease-in-out var(--phase, 0s) infinite; }
+  .typing-hand + .typing-hand { animation-delay: calc(var(--phase, 0s) - .16s); }
+  .writing-hand { animation: write-note 3.2s infinite; }
+  .book-page { transform-origin: 30px 18px; animation: turn-page 5s infinite; }
+  .list-check { stroke-dasharray: 10; animation: check-item 5s infinite; }
+  .calendar-day { animation: select-day 4s infinite; }
+}
+@keyframes character-blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(.1); }
+}
+@keyframes concentrate {
+  0%, 75%, 100% { transform: translateY(-2px); }
+  20%, 45% { transform: translate(-2px, 2px) rotate(-6deg); }
+  60% { transform: translateY(2px) rotate(2deg); }
+}
+@keyframes read-notes {
+  15%, 30% { transform: translate(-3px, 2px); }
+  42%, 65% { transform: translate(1px, 2px); }
+}
+@keyframes type-key {
+  10%, 28%, 46% { transform: translateY(-5px); }
+  0%, 19%, 37%, 55%, 100% { transform: translateY(0); }
+}
+@keyframes write-note {
+  0%, 60%, 100% { transform: translate(-12px, 0); }
+  10%, 30%, 50% { transform: translate(-6px, 3px); }
+  20%, 40% { transform: translate(1px, 0); }
+  70%, 90% { transform: translate(-6px, -3px); }
+  80% { transform: translate(1px, -1px); }
+}
+@keyframes turn-page {
+  0%, 35% { transform: scaleX(1); }
+  55%, 94% { transform: scaleX(-1) skewY(8deg); opacity: 1; }
+  97% { opacity: 0; transform: scaleX(-1); }
+  98% { opacity: 0; transform: scaleX(1); }
+}
+@keyframes check-item {
+  0%, 8%, 75%, 100% { stroke-dashoffset: 10; }
+  15%, 70% { stroke-dashoffset: 0; }
+}
+@keyframes select-day {
+  0%, 25%, 100% { opacity: .32; }
+  5%, 20% { opacity: 1; }
+}
 .task-form form,.routine{display:grid;gap:12px}
 .task-form,.routine,.task{padding:20px}
 .task-form h2,.routine h2{margin:0;font-size:16px}
