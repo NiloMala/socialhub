@@ -18,7 +18,7 @@ class ClaudeTextGenerator implements TextGenerator
 
     public function configured(): bool
     {
-        return filled(config('ai.api_key'));
+        return filled(app(AiKeys::class)->get('claude'));
     }
 
     public function generate(string $system, string $prompt): TextResult
@@ -28,7 +28,7 @@ class ClaudeTextGenerator implements TextGenerator
             : ['timeout' => (float) config('ai.timeout'), 'maxRetries' => 1];
 
         try {
-            $client = new Client(apiKey: (string) config('ai.api_key'), requestOptions: $options);
+            $client = new Client(apiKey: (string) app(AiKeys::class)->get('claude'), requestOptions: $options);
             $message = $client->beta->messages->create(
                 maxTokens: 16000,
                 model: (string) config('ai.model'),

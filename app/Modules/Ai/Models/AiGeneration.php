@@ -12,7 +12,7 @@ class AiGeneration extends Model
 
     protected $fillable = [
         'workspace_id', 'brand_id', 'user_id', 'kind', 'status', 'input', 'output',
-        'model', 'input_tokens', 'output_tokens', 'cost_usd_micros', 'error_code',
+        'model', 'input_tokens', 'output_tokens', 'cost_usd_micros', 'error_code', 'own_key',
     ];
 
     protected function casts(): array

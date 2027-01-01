@@ -100,7 +100,7 @@ export type AiKind = 'caption' | 'ideas' | 'script' | 'rewrite' | 'hashtags' | '
 export type AiProvider = 'claude' | 'muse'
 export type ImageFormat = 'square' | 'portrait' | 'story' | 'landscape'
 export interface AiImage { id: Ulid; media: { id: Ulid; name: string; url: string } }
-export interface AiStatus { configured: boolean; providers: { id: AiProvider; configured: boolean }[]; images: { configured: boolean; formats: ImageFormat[] }; kinds: AiKind[]; usage: { period_start: IsoDate; limit: number; used: number; remaining: number; input_tokens: number; output_tokens: number } }
+export interface AiStatus { configured: boolean; providers: { id: AiProvider; configured: boolean; own_key: boolean }[]; images: { configured: boolean; formats: ImageFormat[] }; kinds: AiKind[]; usage: { period_start: IsoDate; limit: number; used: number; remaining: number; input_tokens: number; output_tokens: number } }
 export interface AiGeneration { id: Ulid; brand_id: Ulid; kind: AiKind; input: Record<string, unknown>; variants: { text: string; hashtags: string[]; characters: number; over_limit: boolean; forbidden_words: string[] }[]; created_at: IsoDate }
 
 export interface ApiKey { id: Ulid; name: string; prefix: string; scopes: Permission[]; created_at: IsoDate; last_used_at: IsoDate | null; expires_at: IsoDate | null; revoked_at: IsoDate | null }

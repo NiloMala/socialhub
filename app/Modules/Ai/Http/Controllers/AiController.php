@@ -4,6 +4,7 @@ namespace App\Modules\Ai\Http\Controllers;
 
 use App\Modules\Ai\Http\Resources\AiGenerationResource;
 use App\Modules\Ai\Models\AiGeneration;
+use App\Modules\Ai\Services\AiKeys;
 use App\Modules\Ai\Services\Copywriter;
 use App\Modules\Ai\Services\ImageStudio;
 use App\Modules\Ai\Services\MuseClient;
@@ -25,7 +26,9 @@ class AiController
     public function status(MuseClient $muse): JsonResponse
     {
         $providers = collect($this->copywriter->providers())
-            ->map(fn ($generator, $id) => ['id' => $id, 'configured' => $generator->configured()])->values();
+            ->map(fn ($generator, $id) => [
+                'id' => $id, 'configured' => $generator->configured(), 'own_key' => app(AiKeys::class)->isOwn($id),
+            ])->values();
 
         return new JsonResponse(['data' => [
             'configured' => $providers->contains('configured', true),

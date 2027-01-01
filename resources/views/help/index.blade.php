@@ -64,6 +64,7 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
     <a href="#muse">Muse e outros agentes</a>
     <a href="#avisos">Receber avisos no WhatsApp</a>
     <a href="#mural">Mural das IAs</a>
+    <a href="#chave-ia">Estúdio IA com a sua chave</a>
     <strong>Conta</strong>
     <a href="#equipe">Equipe e permissões</a>
     <a href="#assinatura">Planos e assinatura</a>
@@ -309,6 +310,14 @@ tente de novo sem eu confirmar.</pre>
     <li>O assistente <b>não é avisado na hora</b>. Ele lê quando você pedir na conversa (“veja os meus recados no SocialHub”) ou numa tarefa agendada, se o aplicativo tiver essa função.</li>
     <li>Um recado não dá permissão nova: quem só cria rascunho continua sem publicar nem agendar.</li>
     <li>Só uma pessoa cancela um recado. Se você responder a um recado concluído, ele volta a ficar em aberto.</li>
+</ul>
+
+<h3 id="chave-ia">Estúdio IA com a sua chave</h3>
+<p>O <b>Estúdio IA</b> gera textos e imagens dentro do SocialHub usando a chave de IA da sua empresa. Em <b>Conteúdo → Estúdio IA</b>, cole a chave do Claude (textos) ou do Muse (textos e imagens).</p>
+<ul>
+    <li>O uso é cobrado <b>direto pelo fornecedor da chave</b>. A assinatura do aplicativo do Claude ou do ChatGPT não vale como chave.</li>
+    <li>Só quem administra as integrações cadastra ou remove a chave. Depois de salva, ela não é mostrada de novo.</li>
+    <li>Não quer pagar por uso? <a href="#ia">Conecte o seu assistente</a> e peça os textos na conversa.</li>
 </ul>
 
 <h2>Equipe e permissões</h2>

@@ -11,7 +11,7 @@ class MuseClient
 {
     public function configured(): bool
     {
-        return filled(config('ai.muse.api_key'));
+        return filled(app(AiKeys::class)->get('muse'));
     }
 
     /** @throws AiException */
@@ -19,7 +19,7 @@ class MuseClient
     {
         try {
             $response = Http::baseUrl((string) config('ai.muse.base_url'))
-                ->withToken((string) config('ai.muse.api_key'))
+                ->withToken((string) app(AiKeys::class)->get('muse'))
                 ->timeout((int) config('ai.timeout'))
                 ->acceptJson()
                 ->post($path, $body);

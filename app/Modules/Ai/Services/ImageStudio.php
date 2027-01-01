@@ -37,7 +37,8 @@ class ImageStudio
             throw new ApiException('ai_not_configured', 'A geração de imagens ainda não foi configurada.', 503);
         }
 
-        $generation = $this->copywriter->reserve($organization, $brand, $userId, $input + ['kind' => 'image']);
+        $own = app(AiKeys::class)->isOwn('muse');
+        $generation = $this->copywriter->reserve($organization, $brand, $userId, $input + ['kind' => 'image'], $own);
         $model = (string) config('ai.muse.image_model');
         $cost = 0;
         set_time_limit((int) config('ai.timeout') + 60);
@@ -52,7 +53,7 @@ class ImageStudio
                 'response_format' => 'b64_json',
                 'safety_identifier' => hash('sha256', $userId),
             ]);
-            $cost = (int) config('ai.muse.image_cost_usd_micros');
+            $cost = $own ? 0 : (int) config('ai.muse.image_cost_usd_micros');
 
             $bytes = base64_decode((string) ($reply['data'][0]['b64_json'] ?? ''), true);
 

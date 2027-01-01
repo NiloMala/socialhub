@@ -46,8 +46,9 @@ class Copywriter
 
     public function generate(Organization $organization, Brand $brand, string $userId, array $input): AiGeneration
     {
-        $generator = $this->generatorFor($input['provider'] ?? null);
-        $generation = $this->reserve($organization, $brand, $userId, $input);
+        [$provider, $generator] = $this->generatorFor($input['provider'] ?? null);
+        $own = app(AiKeys::class)->isOwn($provider);
+        $generation = $this->reserve($organization, $brand, $userId, $input, $own);
 
         set_time_limit((int) config('ai.timeout') * 2 + 30);
 
@@ -60,7 +61,7 @@ class Copywriter
                 'model' => $e->model,
                 'input_tokens' => $e->inputTokens,
                 'output_tokens' => $e->outputTokens,
-                'cost_usd_micros' => $this->cost($e->model, $e->inputTokens, $e->outputTokens),
+                'cost_usd_micros' => $own ? null : $this->cost($e->model, $e->inputTokens, $e->outputTokens),
             ]);
 
             throw new ApiException($e->errorCode, $e->getMessage(), $e->status);
@@ -90,21 +91,22 @@ class Copywriter
             'model' => $result->model,
             'input_tokens' => $result->inputTokens,
             'output_tokens' => $result->outputTokens,
-            'cost_usd_micros' => $this->cost($result->model, $result->inputTokens, $result->outputTokens),
+            'cost_usd_micros' => $own ? null : $this->cost($result->model, $result->inputTokens, $result->outputTokens),
         ]);
 
         return $generation;
     }
 
     /** A linha "pending" reserva a cota antes da chamada paga. */
-    public function reserve(Organization $organization, Brand $brand, string $userId, array $input): AiGeneration
+    public function reserve(Organization $organization, Brand $brand, string $userId, array $input, bool $ownKey = false): AiGeneration
     {
         app(PlanLimits::class)->assertActive($organization->id);
 
-        return DB::transaction(function () use ($organization, $brand, $userId, $input) {
+        return DB::transaction(function () use ($organization, $brand, $userId, $input, $ownKey) {
             Organization::query()->whereKey($organization->id)->lockForUpdate()->first();
 
-            if ($this->used(now()->startOfMonth()) >= $this->limit($organization)) {
+            // A cota existe para proteger o custo da plataforma; com a chave do cliente, quem paga é ele.
+            if (! $ownKey && $this->used(now()->startOfMonth()) >= $this->limit($organization)) {
                 throw new ApiException('ai_quota_exceeded', 'O limite mensal de gerações foi atingido.', 422);
             }
 
@@ -115,6 +117,7 @@ class Copywriter
                 'kind' => $input['kind'],
                 'status' => 'pending',
                 'input' => $input,
+                'own_key' => $ownKey,
             ]);
         });
     }
@@ -125,15 +128,24 @@ class Copywriter
         return ['claude' => $this->generator, 'muse' => app(MuseTextGenerator::class)];
     }
 
-    /** Sem escolha do usuário, usa o provedor padrão ou o primeiro configurado. */
-    private function generatorFor(?string $provider): TextGenerator
+    /**
+     * Sem escolha do usuário, usa o provedor padrão ou o primeiro configurado.
+     *
+     * @return array{0: string, 1: TextGenerator}
+     */
+    private function generatorFor(?string $provider): array
     {
         $providers = $this->providers();
-        $order = $provider ? [$provider] : [config('ai.default_provider'), 'claude', 'muse'];
+        // Quem ligou a própria chave quer usá-la, antes da chave da plataforma.
+        $keys = app(AiKeys::class);
+        $order = $provider ? [$provider] : [
+            ...array_filter(AiKeys::PROVIDERS, fn ($id) => $keys->isOwn($id)),
+            config('ai.default_provider'), 'claude', 'muse',
+        ];
 
         foreach ($order as $id) {
             if (isset($providers[$id]) && $providers[$id]->configured()) {
-                return $providers[$id];
+                return [$id, $providers[$id]];
             }
         }
 
@@ -150,6 +162,7 @@ class Copywriter
         // Recusas e respostas incompletas também são cobradas pelo provedor.
         return AiGeneration::query()
             ->where('created_at', '>=', $month)
+            ->where('own_key', false)
             ->where(fn ($q) => $q->where('status', 'succeeded')
                 ->orWhere(fn ($q) => $q->where('status', 'failed')->where('output_tokens', '>', 0))
                 ->orWhere(fn ($q) => $q->where('status', 'pending')->where('created_at', '>=', now()->subMinutes(10))))
