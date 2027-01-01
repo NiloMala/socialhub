@@ -38,5 +38,6 @@ O back (Laravel, raiz do repositório) e o front (`frontend/`) são feitos por a
 | 22 | [Prévia da publicação no calendário](22-previa-no-calendario.md) | Liberado | Pronto e publicado |
 | 23 | [Assistentes de IA na landing](23-agentes-na-landing.md) | Liberado | Pronto e publicado |
 | 24 | [Agendar na tela de criação](24-agendar-na-criacao.md) | Liberado | Pronto e publicado |
+| 25 | [Mural das IAs](25-mural-ias.md) | Liberado (melhorias opcionais) | Pronto no código, sem publicar |
 
 Ainda sem contrato: portal do creator, social inbox, tendências, imagem e vídeo por IA, social commerce.

@@ -40,7 +40,7 @@ export const t = {
     emailSuccessTitle: 'E-mail verificado', emailSuccess: 'Seu endereço de e-mail foi confirmado.', emailInvalidTitle: 'Link inválido ou expirado', emailInvalid: 'Entre na sua conta para pedir outro e-mail de verificação.',
     goDashboard: 'Ir para o painel', goLogin: 'Ir para o login',
   },
-  nav: { help: 'Central de ajuda',
+  nav: { help: 'Central de ajuda', board: 'Mural das IAs',
     overview: 'Visão geral', main: 'Principal', manage: 'Gestão', system: 'Sistema', content: 'Conteúdo', intelligence: 'Inteligência', operation: 'Operação', automation: 'Automação', developers: 'Desenvolvedores', settings: 'Configurações',
     posts: 'Publicações', calendar: 'Calendário', studio: 'Estúdio IA', media: 'Biblioteca de mídia', templates: 'Templates', trends: 'Tendências', analytics: 'Analytics', recommendations: 'Recomendações',
     accounts: 'Contas sociais', brands: 'Marcas', campaigns: 'Campanhas', creators: 'Creators', inbox: 'Social Inbox', agents: 'Agentes IA', automations: 'Automações', history: 'Histórico de execução',

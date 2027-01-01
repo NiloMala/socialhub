@@ -28,6 +28,10 @@ class DataExport
                 ->get(['action', 'organization_id', 'ip_address', 'user_agent', 'created_at']),
             'ai_requests' => DB::table('ai_generations')->where('user_id', $user->id)
                 ->orderByDesc('created_at')->limit(1000)->get(['kind', 'input', 'created_at']),
+            'agent_tasks' => DB::table('agent_tasks')->where('created_by', $user->id)->orderByDesc('created_at')->limit(1000)
+                ->get(['title', 'instructions', 'created_by_agent', 'created_at']),
+            'agent_task_replies' => DB::table('agent_task_messages')->where('user_id', $user->id)->orderByDesc('created_at')->limit(1000)
+                ->get(['agent_name', 'body', 'created_at']),
             'notifications' => DB::table('app_notifications')->where('user_id', $user->id)->limit(1000)->get(),
         ]);
     }

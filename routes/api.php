@@ -11,6 +11,7 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
     require app_path('Modules/Media/routes.php');
     require app_path('Modules/Posts/routes.php');
     require app_path('Modules/Insights/routes.php');
+    require app_path('Modules/Board/routes.php');
     require app_path('Modules/Ai/routes.php');
     require app_path('Modules/Developers/routes.php');
     require app_path('Modules/Billing/routes.php');

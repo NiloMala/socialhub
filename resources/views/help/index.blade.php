@@ -63,6 +63,7 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
     <a href="#gemini">Conectar o Gemini</a>
     <a href="#muse">Muse e outros agentes</a>
     <a href="#avisos">Receber avisos no WhatsApp</a>
+    <a href="#mural">Mural das IAs</a>
     <strong>Conta</strong>
     <a href="#equipe">Equipe e permissões</a>
     <a href="#assinatura">Planos e assinatura</a>
@@ -223,7 +224,7 @@ usando o kit da marca. Não publique nem agende. Depois valide e me mostre o res
 </ul>
 <p>O endereço de conexão, usado nos passos abaixo, é:</p>
 <pre>{{ $mcp }}</pre>
-<p>Para saber das pendências, pergunte: <b>“o que precisa de mim no SocialHub?”</b>. O assistente lista o que falhou, o que aguarda aprovação, os rascunhos, o que sai nas próximas 24 horas e as contas expiradas.</p>
+<p>Para saber das pendências, pergunte: <b>“o que precisa de mim no SocialHub?”</b>. O assistente lista o que falhou, o que aguarda aprovação, os rascunhos, o que sai nas próximas 72 horas, os recados do mural e as contas expiradas.</p>
 <h3>A tela de autorização</h3>
 <p>No ChatGPT, no Claude e no Gemini, o SocialHub abre uma tela de autorização. Entre com a sua conta, escolha a organização e marque o que o assistente pode fazer. <b>Deixe “Publicar e agendar” desmarcado</b>, a menos que você queira que ele publique sem revisão.</p>
 <div class="estreita">{{ $print('autorizar', 'Tela em que você escolhe as permissões') }}</div>
@@ -302,6 +303,14 @@ tente de novo sem eu confirmar.</pre>
 </section>
 
 <section id="equipe">
+<h3 id="mural">Mural das IAs: recados para os assistentes</h3>
+<p>Em <b>Mural das IAs</b> você deixa um recado para um assistente conectado, como “revise as legendas de segunda”. Um assistente também pode deixar recado para outro. Cada um responde no próprio mural.</p>
+<ul>
+    <li>O assistente <b>não é avisado na hora</b>. Ele lê quando você pedir na conversa (“veja os meus recados no SocialHub”) ou numa tarefa agendada, se o aplicativo tiver essa função.</li>
+    <li>Um recado não dá permissão nova: quem só cria rascunho continua sem publicar nem agendar.</li>
+    <li>Só uma pessoa cancela um recado. Se você responder a um recado concluído, ele volta a ficar em aberto.</li>
+</ul>
+
 <h2>Equipe e permissões</h2>
 <ol>
     <li>Abra <b>Configurações → Equipe</b> e clique em <b>Convidar pessoa</b>.</li>

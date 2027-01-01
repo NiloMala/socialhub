@@ -40,6 +40,7 @@ const AdminOrganizationsPage = lazy(() => import('./pages/admin').then(({ AdminO
 const AdminPlansPage = lazy(() => import('./pages/admin').then(({ AdminPlansPage }) => ({ default: AdminPlansPage })))
 const AdminAuditPage = lazy(() => import('./pages/admin').then(({ AdminAuditPage }) => ({ default: AdminAuditPage })))
 const AnalyticsPage = lazy(() => import('./pages/analytics').then(({ AnalyticsPage }) => ({ default: AnalyticsPage })))
+const BoardPage = lazy(() => import('./pages/board').then(({ BoardPage }) => ({ default: BoardPage })))
 const AutomationsPage = lazy(() => import('./pages/automations').then(({ AutomationsPage }) => ({ default: AutomationsPage })))
 const CampaignsPage = lazy(() => import('./pages/campaigns').then(({ CampaignsPage }) => ({ default: CampaignsPage })))
 const CampaignDetailPage = lazy(() => import('./pages/campaigns').then(({ CampaignDetailPage }) => ({ default: CampaignDetailPage })))
@@ -89,6 +90,7 @@ function AppGate() {
       <Route path="/templates" element={<TemplatesPage />} />
       <Route path="/calendario" element={<CalendarPage />} />
       <Route path="/analytics" element={<AnalyticsPage />} />
+      <Route path="/mural" element={<BoardPage />} />
       <Route path="/automacoes" element={<AutomationsPage />} />
       <Route path="/campanhas" element={<CampaignsPage />} />
       <Route path="/campanhas/:id" element={<CampaignDetailPage />} />

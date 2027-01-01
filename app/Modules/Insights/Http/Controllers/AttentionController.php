@@ -2,6 +2,7 @@
 
 namespace App\Modules\Insights\Http\Controllers;
 
+use App\Modules\Board\Models\AgentTask;
 use App\Modules\Posts\Models\Post;
 use App\Modules\Social\Models\SocialAccount;
 use App\Modules\Tenancy\Enums\Permission;
@@ -33,9 +34,10 @@ class AttentionController
             ),
             'awaiting_approval' => $this->section($posts()->where('status', 'pending_approval')->orderBy('updated_at')),
             'drafts' => $this->section($posts()->where('status', 'draft')->orderByDesc('updated_at')),
-            'next_24h' => $this->section(
-                $posts()->where('status', 'scheduled')->where('scheduled_at', '<=', now()->addDay())->orderBy('scheduled_at')
+            'next_72h' => $this->section(
+                $posts()->where('status', 'scheduled')->where('scheduled_at', '<=', now()->addHours(72))->orderBy('scheduled_at')
             ),
+            'open_tasks' => $this->tasks($request, $workspace),
             // null: esta chave ou função não pode ver as contas.
             'expired_accounts' => $this->canSeeAccounts($request, $tenant)
                 ? SocialAccount::where('workspace_id', $workspace)->where('status', 'expired')->get()
@@ -61,6 +63,24 @@ class AttentionController
                     'provider' => $t->account->provider, 'message' => $t->error_message,
                 ])->values()->all(),
                 'url' => $this->url("publicacoes/{$post->id}"),
+            ])->all(),
+        ];
+    }
+
+    /** Um assistente só recebe os recados dele; a pessoa vê todos. */
+    private function tasks(Request $request, string $workspace): array
+    {
+        $query = AgentTask::where('workspace_id', $workspace)->where('status', 'open')
+            ->visibleTo($request->attributes->get('api_key')?->agentName());
+
+        return [
+            'total' => (clone $query)->count(),
+            'items' => $query->orderBy('created_at')->limit(self::LIMIT)->get()->map(fn (AgentTask $task) => [
+                'task_id' => $task->id,
+                'title' => $task->title,
+                'assignee' => $task->assignee,
+                'due_at' => $task->due_at?->toIso8601ZuluString(),
+                'url' => $this->url('mural'),
             ])->all(),
         ];
     }
