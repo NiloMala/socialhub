@@ -24,7 +24,7 @@ const portraits = {
     arm: ['#77e0ff', '#1171dc'], deskY: 687, laptop: [410, 706],
     prop: 'M0 295H259L265 350H307L357 627L317 673H0Z',
     wood: null,
-    src: muse, eye: [410, 322], lid: '#48b1ee',
+    src: muse, eyeY: 322, eyes: [{ x: 410, lid: '#4ab6f2' }, { x: 576, lid: '#6ae0ea' }],
     head: 'M0 0H1024V473H711Q638 563 495 556H352L305 350L258 346V300H0Z',
     base: 'M0 300H252V349H305L330 478H1024V807H888L898 955Q892 973 860 960L851 929H822L805 807H223L202 929H172L163 964H130L126 955L141 807H0Z',
   },
@@ -32,7 +32,7 @@ const portraits = {
     arm: ['#ff9e6c', '#c65037'], deskY: 684, laptop: [438, 738],
     prop: 'M70 496H374L405 589L441 596L422 704L293 722L130 706Z',
     wood: 'M59 748L127 684H398V748Z',
-    src: claude, eye: [432, 350], lid: '#e8967a',
+    src: claude, eyeY: 350, eyes: [{ x: 432, lid: '#e99072' }, { x: 576, lid: '#ed9979' }],
     head: 'M0 0H1024V500H690Q512 629 339 500H188V488H0Z',
     base: 'M0 500H1024V806H898L909 955Q899 972 871 960L864 929H833L814 806H212L191 929H159L152 962H119L115 955L129 806H0Z',
   },
@@ -40,7 +40,7 @@ const portraits = {
     arm: ['#30d6b5', '#01686d'], deskY: 685, laptop: [425, 723],
     prop: 'M80 355H200L275 538L368 501V672L398 677V700L357 759L151 751L192 682H80Z',
     wood: 'M140 762V685H401L367 762Z',
-    src: chatgpt, eye: [441, 341], lid: '#13b798',
+    src: chatgpt, eyeY: 341, eyes: [{ x: 441, lid: '#0fb399' }, { x: 582, lid: '#25c799' }],
     head: 'M0 0H1024V490H690Q512 641 342 501L279 473L213 433V327H0Z',
     base: 'M0 682H276L298 643L269 547L339 505V489H1024V807H890L902 955Q896 971 862 960L857 929H827L805 807H216L196 929H163L155 962H122L119 955L131 807H0Z',
   },
@@ -48,10 +48,26 @@ const portraits = {
     arm: ['#e49af9', '#4838da'], deskY: 702, laptop: [399, 681],
     prop: 'M78 480H332L368 718V733L164 755L105 732Z',
     wood: 'M93 755L148 702H370V755Z',
-    src: gemini, eye: [432, 386], lid: '#554fe5',
+    src: gemini, eyeY: 386, eyes: [{ x: 432, lid: '#614aec' }, { x: 586, lid: '#a060ef' }],
     head: 'M0 0H1024V483H713L600 587H429L335 480H0Z',
     base: 'M0 482H1024V818H866L876 958Q869 978 840 965L833 934H807L784 818H231L209 934H182L173 966H144L141 960L152 818H0Z',
   },
+}
+
+// The original artwork is winking. Cover both eyes so they blink in sync.
+function CharacterEyes({ kind }: { kind: IllustratedKind }) {
+  const { eyes, eyeY } = portraits[kind]
+  const color = kind === 'claude' ? '#805752' : '#092958'
+  return eyes.map(({ x, lid }) => (
+    <g key={x} transform={`translate(${x} ${eyeY})`}>
+      <ellipse rx="37" ry="34" fill={lid} />
+      <g className="character-pupil">
+        <ellipse rx="22" ry="28" fill={color} />
+        <ellipse cx="8" cy="-12" rx="6" ry="8" fill="white" />
+      </g>
+      <path className="character-lid" d="M-20 5Q0 -18 20 5" stroke={color} strokeWidth="11" strokeLinecap="round" fill="none" />
+    </g>
+  ))
 }
 
 function TypingPose({ kind, id }: { kind: IllustratedKind; id: string }) {
@@ -110,10 +126,11 @@ export function AgentCharacter({ name, size }: { name: string | null; size?: num
   const id = useId()
   const kind = kindOf(name)
   if (kind === 'other' || kind === 'person') return <FallbackCharacter kind={kind} size={size} />
-  const { src, head, base, prop, eye, lid, laptop: [left, right], deskY } = portraits[kind]
+  const { src, head, base, prop, laptop: [left, right], deskY } = portraits[kind]
   const screenWidth = right - left - 10
   if (size) return <svg width={size} height={size} viewBox="174 12 680 600" aria-hidden="true">
     <image href={src} width="1024" height="1024" />
+    <CharacterEyes kind={kind} />
   </svg>
 
   return <svg className={`character character-${kind}`} viewBox="0 0 1024 1024" aria-hidden="true">
@@ -137,10 +154,7 @@ export function AgentCharacter({ name, size }: { name: string | null; size?: num
     <use href={`#${id}`} clipPath={`url(#${id}-screen)`} />
     <g className="character-head">
       <use href={`#${id}`} clipPath={`url(#${id}-head)`} />
-      <g className="character-lid" transform={`translate(${eye[0]} ${eye[1]})`}>
-        <ellipse rx="31" ry="34" fill={lid} />
-        <path d="M-20 5Q0 -18 20 5" stroke={kind === 'claude' ? '#805752' : '#102956'} strokeWidth="11" strokeLinecap="round" fill="none" />
-      </g>
+      <CharacterEyes kind={kind} />
     </g>
     <g className="prop-pose">
       <g clipPath={`url(#${id}-prop)`}>

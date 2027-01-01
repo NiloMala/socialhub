@@ -92,7 +92,10 @@
   .character-head { transform-origin: 512px 480px; animation-name: follow-work; }
   .typing-pose { animation-name: use-keyboard; }
   .prop-pose { transform-origin: 325px 680px; animation-name: put-away; }
-  .character-lid { animation: close-eye 4.3s var(--phase) infinite; }
+  .character-head .character-pupil, .character-head .character-lid {
+    animation: close-eye 4.3s var(--phase) infinite;
+  }
+  .character-head .character-pupil { animation-name: blink-pupil; }
   .character-eyes {
     transform-origin: 40px 37px;
     animation: character-blink 4.8s infinite;
@@ -121,9 +124,13 @@
   55%, 75%, 88% { transform: translate(7px, 23px) rotate(2deg); }
   65%, 81% { transform: translateY(8px); }
 }
+@keyframes blink-pupil {
+  0%, 95%, 100% { transform: scaleY(1); }
+  97%, 98% { transform: scaleY(0); }
+}
 @keyframes close-eye {
-  0%, 94%, 100% { opacity: 0; }
-  96%, 98% { opacity: 1; }
+  0%, 96%, 99%, 100% { opacity: 0; }
+  97%, 98% { opacity: 1; }
 }
 @keyframes character-blink {
   0%, 94%, 100% { transform: scaleY(1); }
