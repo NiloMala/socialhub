@@ -7,6 +7,12 @@ Atualizado em 2026-12-31 (noite). Resumo para retomar o trabalho sem reler a con
 SocialHub AI está no ar em https://socialhub.teatende.online, **com cobrança real ligada** desde 2026-12-30.
 Tudo o que foi feito está commitado, enviado ao GitHub e publicado.
 
+## Atenção: há mudança commitada e não publicada
+
+Chave por workspace e rascunho sem destino (`contratos/27-chave-por-workspace.md`). Quem publicar a `main` leva
+junto: fazer o backup do banco, `artisan migrate --force` (coluna em `api_keys`), enviar `public/spa` e testar a
+criação de chave. Só publicar com o "sim" do dono.
+
 ## Quem faz o quê
 
 - **Back, deploy e revisão:** Claude, na raiz do repositório. Também ajusta o front quando o dono pede.
