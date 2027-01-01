@@ -22,6 +22,13 @@ Tudo o que foi feito está commitado, enviado ao GitHub e publicado.
   e depois vendas.
 - Filtro de datas do Analytics e do painel: o dia final agora entra inteiro (`app/Support/Http/Period.php`).
 
+## Em andamento (não publicado)
+
+- Link de conexão do cliente (contrato 29): back e página `/conectar/{token}` prontos no código local (161 testes),
+  sem commit. Falta o GPT fazer a tela da agência, revisar e publicar (há migração: backup antes).
+  Redes em análise saem de `CONNECTION_LINK_PENDING` no `.env` quando a plataforma aprovar. Conexão real por
+  link ainda não testada em nenhuma rede.
+
 ## Quem faz o quê
 
 - **Back, deploy e revisão:** Claude, na raiz do repositório. Também ajusta o front quando o dono pede.

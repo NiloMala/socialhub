@@ -26,6 +26,12 @@ return [
         'notification_days' => (int) env('RETENTION_NOTIFICATION_DAYS', 90),
     ],
 
+    // Link de conexão do cliente: redes que a plataforma ainda analisa não ganham botão.
+    'connection_link' => [
+        'pending' => array_filter(explode(',', (string) env('CONNECTION_LINK_PENDING', 'instagram,facebook,threads'))),
+        'soon' => array_filter(explode(',', (string) env('CONNECTION_LINK_SOON', 'pinterest'))),
+    ],
+
     'default_timezone' => 'America/Sao_Paulo',
     'default_locale' => 'pt_BR',
     'locales' => ['pt_BR', 'en', 'es'],

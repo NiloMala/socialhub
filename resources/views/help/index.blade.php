@@ -53,6 +53,7 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
     <strong>Preparar</strong>
     <a href="#marcas">Marcas e kit da marca</a>
     <a href="#contas">Conectar redes sociais</a>
+    <a href="#link-cliente">Conectar as contas do cliente por link</a>
     <a href="#midia">Biblioteca de mídia</a>
     <strong>Publicar</strong>
     <a href="#publicar">Criar uma publicação</a>
@@ -155,6 +156,19 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 </table></div>
 <p>Depois de conectar, a conta aparece na lista. Clique nela para trocar a marca, ver o que ela aceita, reconectar ou desconectar.</p>
 {{ $print('contas', 'Contas conectadas') }}
+</section>
+
+<section id="link-cliente">
+<h2>Conectar as contas do seu cliente por link</h2>
+<p>O seu cliente conecta as próprias redes pelo celular, sem criar conta no SocialHub e sem passar senha para você.</p>
+<ol>
+    <li>Abra o workspace do cliente e vá em <strong>Contas sociais</strong>.</li>
+    <li>Toque em <strong>Gerar link de conexão do cliente</strong> e escolha a marca, as redes e a validade.</li>
+    <li>Copie o link ou toque em <strong>Abrir no WhatsApp</strong>. O link só aparece nessa hora: se perder, gere outro.</li>
+    <li>O cliente abre o link e autoriza cada rede no site dela. Você recebe um aviso a cada conta conectada.</li>
+</ol>
+<p>Quem tiver o link consegue conectar contas no seu workspace, e mais nada: não vê publicações, mídias, marcas nem a equipe. Mande só para o cliente e use <strong>Revogar</strong> quando terminar.</p>
+<p>Algumas redes ainda aparecem como <strong>Em aprovação</strong> ou <strong>Em breve</strong> e não podem ser conectadas por link. Hoje é o caso de Instagram, Facebook e Threads (em aprovação pela Meta) e do Pinterest (em breve).</p>
 </section>
 
 <section id="midia">

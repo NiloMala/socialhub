@@ -16,6 +16,7 @@ use App\Support\Http\ApiException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -49,12 +50,16 @@ class OAuthController
         return new JsonResponse(['data' => ['url' => $provider->authorizeUrl($state)]]);
     }
 
-    public function callback(Request $request, AccountConnection $connection, string $network): RedirectResponse
+    public function callback(Request $request, AccountConnection $connection, string $network): RedirectResponse|Response
     {
         $back = fn (string $query) => redirect(config('socialhub.frontend_url')."/contas?rede={$network}&{$query}");
         // O estado vale uma vez e só para quem iniciou.
         $state = Cache::pull($network.'-oauth:'.$request->query('state'));
         $user = $request->user();
+
+        if (isset($state['link_id'])) {
+            return app(PublicConnectionController::class)->oauthReturn($request, $state, $network);
+        }
 
         if (! $state || ! $user || $state['user_id'] !== $user->id || ! is_string($request->query('code'))) {
             return $back('meta=erro');

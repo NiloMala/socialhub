@@ -22,7 +22,7 @@ use Illuminate\Validation\ValidationException;
 class SocialAccountController
 {
     /** Nome do campo secreto, forma de acesso e validação de cada rede. */
-    private const SECRETS = [
+    public const SECRETS = [
         'bluesky' => ['app_password', 'app_password', ['required', 'string', 'regex:/^[a-z0-9]{4}(-[a-z0-9]{4}){3}$/D']],
         'telegram' => ['bot_token', 'bot_token', ['required', 'string', 'regex:/^\d{5,20}:[A-Za-z0-9_-]{30,100}$/D']],
     ];

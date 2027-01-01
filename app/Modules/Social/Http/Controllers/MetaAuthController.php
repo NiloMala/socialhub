@@ -12,6 +12,7 @@ use App\Support\Http\ApiException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -39,22 +40,31 @@ class MetaAuthController
             'brand_id' => $data['brand_id'] ?? null,
         ], now()->addMinutes(10));
 
-        return new JsonResponse(['data' => ['url' => 'https://www.facebook.com/'.MetaGraph::VERSION.'/dialog/oauth?'.http_build_query([
+        return new JsonResponse(['data' => ['url' => self::authorizeUrl($state)]]);
+    }
+
+    public static function authorizeUrl(string $state): string
+    {
+        return 'https://www.facebook.com/'.MetaGraph::VERSION.'/dialog/oauth?'.http_build_query([
             'client_id' => config('services.meta.app_id'),
             'redirect_uri' => config('services.meta.redirect'),
             'config_id' => config('services.meta.config_id'),
             'response_type' => 'code',
             'override_default_response_type' => 'true',
             'state' => $state,
-        ])]]);
+        ]);
     }
 
-    public function callback(Request $request, MetaConnector $connector): RedirectResponse
+    public function callback(Request $request, MetaConnector $connector): RedirectResponse|Response
     {
         $back = fn (string $query) => redirect(config('socialhub.frontend_url').'/contas?'.$query);
         // O estado vale uma vez e só para quem iniciou.
         $state = Cache::pull('meta-oauth:'.$request->query('state'));
         $user = $request->user();
+
+        if (isset($state['link_id'])) {
+            return app(PublicConnectionController::class)->oauthReturn($request, $state, 'meta');
+        }
 
         if (! $state || ! $user || $state['user_id'] !== $user->id || ! is_string($request->query('code'))) {
             return $back('meta=erro');

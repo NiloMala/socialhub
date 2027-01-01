@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\Social\Http\Controllers\ConnectionLinkController;
 use App\Modules\Social\Http\Controllers\MetaAuthController;
 use App\Modules\Social\Http\Controllers\OAuthController;
 use App\Modules\Social\Http\Controllers\SocialAccountController;
@@ -18,6 +19,9 @@ Route::middleware(['api-or-session', 'organization'])->group(function () {
         Route::put('social-accounts/{account}/brand', [SocialAccountController::class, 'assignBrand'])->middleware('permission:brands.manage');
 
         Route::middleware('permission:accounts.manage')->group(function () {
+            Route::get('connection-links', [ConnectionLinkController::class, 'index']);
+            Route::post('connection-links', [ConnectionLinkController::class, 'store'])->middleware('throttle:social-connect');
+            Route::delete('connection-links/{link}', [ConnectionLinkController::class, 'destroy']);
             Route::post('social-accounts', [SocialAccountController::class, 'store'])->middleware('throttle:social-connect');
             Route::post('social-accounts/{network}/start', [OAuthController::class, 'start'])->where('network', OAuthController::NETWORKS)->middleware('throttle:social-connect');
             Route::post('social-accounts/meta/start', [MetaAuthController::class, 'start'])->middleware('throttle:social-connect');

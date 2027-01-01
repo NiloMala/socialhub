@@ -8,6 +8,7 @@ use App\Modules\Social\Providers\InstagramProvider;
 use App\Modules\Social\Providers\MetaGraph;
 use App\Support\Audit\Audit;
 use App\Support\Http\ApiException;
+use Closure;
 
 /** Depois do login, conecta as Páginas autorizadas e os Instagram vinculados a elas. */
 class MetaConnector
@@ -19,11 +20,17 @@ class MetaConnector
         private readonly InstagramProvider $instagram,
     ) {}
 
-    /** Requer TenantContext. @return array{connected: int, limited: bool} */
-    public function connectAll(#[\SensitiveParameter] string $userToken, string $workspaceId, ?string $brandId, string $userId): array
+    /**
+     * Requer TenantContext.
+     *
+     * @param  list<string>  $only  redes que podem ser conectadas
+     * @param  ?Closure(SocialAccount, bool): void  $connected  substitui a auditoria padrão (link do cliente)
+     * @return array{connected: int, limited: bool, elsewhere: int}
+     */
+    public function connectAll(#[\SensitiveParameter] string $userToken, string $workspaceId, ?string $brandId, ?string $userId, array $only = ['facebook', 'instagram'], ?Closure $connected = null): array
     {
         $pages = $this->graph->get('me/accounts', $userToken, ['fields' => 'id,name,access_token', 'limit' => 100])['data'] ?? [];
-        $result = ['connected' => 0, 'limited' => false];
+        $result = ['connected' => 0, 'limited' => false, 'elsewhere' => 0];
 
         foreach ($pages as $page) {
             if (! is_string($page['id'] ?? null) || ! is_string($page['access_token'] ?? null)) {
@@ -42,13 +49,20 @@ class MetaConnector
             }
 
             foreach ($found as [$provider, $externalId, $username, $name, $avatar]) {
+                if (! in_array($provider->key(), $only, true)) {
+                    continue;
+                }
+
                 $account = SocialAccount::query()->where('provider', $provider->key())->where('external_id', $externalId)->first();
 
                 // Uma conta em outro workspace continua lá; não é movida em silêncio.
                 if ($account && $account->status !== SocialAccount::DISCONNECTED && $account->workspace_id !== $workspaceId) {
+                    $result['elsewhere']++;
+
                     continue;
                 }
 
+                $again = (bool) $account;
                 $account ??= new SocialAccount([
                     'provider' => $provider->key(), 'brand_id' => null, 'responsible_user_id' => $userId,
                 ]);
@@ -71,7 +85,11 @@ class MetaConnector
                     continue;
                 }
 
-                Audit::record('account.connected', $userId, $account->organization_id, $account, ['provider' => $account->provider]);
+                if ($connected) {
+                    $connected($account, $again);
+                } else {
+                    Audit::record('account.connected', $userId, $account->organization_id, $account, ['provider' => $account->provider]);
+                }
                 $result['connected']++;
             }
         }
