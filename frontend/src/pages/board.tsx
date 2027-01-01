@@ -15,6 +15,36 @@ const STATUS = { open: 'Em aberto', done: 'Concluído', cancelled: 'Cancelado' }
 
 function when(value: string) { return new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(value)) }
 
+function OfficeWindow() {
+  return <svg className="office-window" viewBox="0 0 320 100" aria-hidden="true">
+    <rect x="4" y="4" width="312" height="90" rx="7" fill="var(--sky)" />
+    <circle cx="236" cy="28" r="16" fill="var(--sun)" />
+    <path fill="#fff" opacity=".74" d="M25 35a9 9 0 0 1 10-9 15 15 0 0 1 29 0q12-2 13 9zm110 12q2-8 10-7a11 11 0 0 1 21 0q8-1 10 7z" />
+    <path fill="#7493c6" opacity=".35" d="M4 94V61h23V47h26v27h22V55h27v15h28V57h24v12h35V51h22v18h42V53h32V37h21v57z" />
+    <path fill="#6575ae" opacity=".5" d="M4 94V75h40V62h23v17h52V67h26v14h30V65h20v15h32V58h18v16h36V66h35v28z" />
+    <path stroke="var(--trim)" strokeWidth="6" d="M106 3v91M214 3v91M4 46h312" />
+    <rect x="4" y="4" width="312" height="90" rx="7" stroke="var(--trim)" strokeWidth="7" fill="none" />
+    <rect y="92" width="320" height="7" rx="3" fill="#b58c73" />
+  </svg>
+}
+
+function Workstation() {
+  return <svg className="desk-table" viewBox="0 0 160 68" aria-hidden="true">
+    <ellipse cx="80" cy="61" rx="76" ry="6" fill="#292547" opacity=".14" />
+    <path d="M17 35h8v26h-8zm118 0h8v26h-8z" fill="#805443" />
+    <rect x="5" y="28" width="150" height="13" rx="5" fill="#aa7053" />
+    <rect x="5" y="27" width="150" height="8" rx="4" fill="#edb887" />
+    <path d="M51 6h58q4 0 3 5l-4 18H52l-4-18q-1-5 3-5" fill="#394365" />
+    <rect x="47" y="28" width="66" height="4" rx="2" fill="#232c49" />
+    <circle cx="80" cy="18" r="4" fill="#c6b9ff" />
+    <path d="M25 21Q8 17 10 7q12 0 15 14M25 21q-3-12 9-17 4 10-9 17" fill="#43997d" />
+    <path d="M25 21Q15 7 22 0q9 6 3 21" fill="#79ca94" />
+    <path d="M15 18h20l-3 12H18z" fill="#ce6747" />
+    <path d="M138 18q12-2 7 6l-7 2" fill="none" stroke="#ffd478" strokeWidth="3" />
+    <rect x="125" y="15" width="15" height="15" rx="4" fill="#ffd478" />
+  </svg>
+}
+
 function Bubble({ author, text, at }: { author: string | null; text: string; at: string }) {
   return <div className={`bubble ${author ? '' : 'bubble-person'}`}><AgentCharacter name={author} size={40} /><div className="bubble-text"><strong>{author ?? 'Sua equipe'}</strong><p>{text}</p><small>{when(at)}</small></div></div>
 }
@@ -69,9 +99,14 @@ export function BoardPage() {
   return <div className="board">
     <div className="page-header"><div><h1>Mural das IAs</h1><p>Deixe um recado para um assistente. Ele lê quando você pedir ou na rotina dele, e responde aqui.</p></div></div>
     <Card className="office">
+      <div className="office-wall" aria-hidden="true">
+        <span className="office-lamp" />
+        <OfficeWindow />
+        <span className="office-lamp" />
+      </div>
       {team.map((agent) => { const count = openFor(agent.name); return <div className="desk" key={agent.name}>
         <div className={`desk-person ${count ? 'desk-busy' : ''}`}><AgentCharacter name={agent.name} />{count > 0 && <span className="desk-badge">{count}</span>}</div>
-        <div className="desk-table" aria-hidden="true" />
+        <Workstation />
         <strong>{agent.name}</strong><small>{count ? `${count} ${count === 1 ? 'recado' : 'recados'} em aberto` : 'Mesa livre'}</small>
         <small className="desk-seen">{agent.last_used_at ? `Passou aqui em ${when(agent.last_used_at)}` : 'Ainda não passou aqui'}</small>
       </div> })}

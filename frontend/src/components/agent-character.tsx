@@ -43,8 +43,17 @@ export function AgentCharacter({ name, size = 80 }: { name: string | null; size?
   const [fill, dark] = colors[kind]
   return <svg className={`character character-${kind}`} width={size} height={size} viewBox="0 0 80 80" aria-hidden="true">
     <path d={bodies[kind]} fill={fill} />
-    <g className="character-eyes" fill="#17213a"><circle cx="30" cy="37" r="4" /><circle cx="50" cy="37" r="4" /></g>
-    <g fill="#fff"><circle cx="31.5" cy="35.5" r="1.4" /><circle cx="51.5" cy="35.5" r="1.4" /></g>
+    <path d={bodies[kind]} fill="none" stroke={dark} strokeWidth="1.6" />
+    <g fill="#fff" opacity=".38">
+      <ellipse cx="23" cy="47" rx="4" ry="2.3" />
+      <ellipse cx="57" cy="47" rx="4" ry="2.3" />
+    </g>
+    <g className="character-eyes" fill="#17213a">
+      <circle cx="30" cy="37" r="4" />
+      <circle cx="50" cy="37" r="4" />
+      <circle cx="31.5" cy="35.5" r="1.4" fill="#fff" />
+      <circle cx="51.5" cy="35.5" r="1.4" fill="#fff" />
+    </g>
     <path d="M33 49q7 6 14 0" fill="none" stroke="#17213a" strokeWidth="2.6" strokeLinecap="round" />
     <Accessory kind={kind} dark={dark} />
   </svg>
