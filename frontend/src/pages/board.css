@@ -167,18 +167,18 @@
 :root[data-theme="dark"] .desk-info h2 img { mix-blend-mode: normal; filter: none; }
 :root[data-theme="dark"] .desk-chatgpt h2 img { filter: invert(1); }
 
-.desk { --shoulder: 68deg; --reach: 12px; --turn: 42deg; }
-.desk-claude { --shoulder: 52deg; --reach: -2px; }
+.desk { --shoulder: 68deg; --reach: -18px 12px; --turn: 83deg; --lift: 24px; --tilt: -25deg; }
+.desk-claude { --shoulder: 52deg; --reach: -12px -2px; --turn: 29deg; --lift: -7px; --tilt: -18deg; }
 .desk-muse { --shoulder: 55deg; }
-.desk-gemini { --shoulder: 79deg; --reach: 15px; --turn: -56deg; }
+.desk-gemini { --shoulder: 79deg; --reach: -7px 15px; --turn: 132deg; --lift: 28px; --tilt: -29deg; }
 .robot-blink, .robot-wrist { opacity: 0; }
 .robot-arm { transform-origin: 275px 255px; transform: rotate(var(--shoulder)); }
 .robot-right { transform-origin: 423px 252px; }
-.robot-reach { transform: translateY(var(--reach)); }
+.robot-reach { translate: var(--reach); }
 .robot-wrist, .robot-fingers { transform-origin: 295px 308px; }
 .robot-head { transform-origin: 355px 216px; }
-.desk-muse .robot-reach { transform: none; }
-.desk-muse .robot-wrist { opacity: 1; transform: rotate(-56deg) scaleX(.7); }
+.desk-muse .robot-reach { translate: none; }
+.desk-muse .robot-wrist { opacity: 1; transform: rotate(calc(-1 * var(--shoulder))); }
 .desk-muse .robot-right { opacity: 0; }
 .robot-sleeve { transform-origin: 423px 252px; }
 
@@ -189,11 +189,11 @@
   .robot-head { animation-name: desk-focus; }
   .robot-arm { animation-name: desk-shoulder; }
   .robot-reach { animation-name: desk-lower; }
-  .robot-wrist { animation-name: desk-wrist; }
+  .robot-wrist { animation-name: desk-align, desk-wrist; }
   .robot-fingers { animation-name: desk-keys; }
   .robot-hand { animation-name: desk-raise; }
   .robot-right { animation-name: desk-right; }
-  .desk-muse .robot-wrist { animation-name: desk-rest; }
+  .desk-muse .robot-wrist { animation-name: desk-align; }
   .desk-muse .robot-reach { animation-name: desk-fold; }
   .desk-muse .robot-hand { animation-name: desk-wave; }
   .desk-muse .robot-right { animation-name: desk-elbow; }
@@ -208,7 +208,7 @@
 }
 @keyframes character-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
 @keyframes tap-key { 12%, 38%, 65% { transform: translateY(-5px); } 0%, 25%, 50%, 77%, 100% { transform: none; } }
-/* The head leads each turn. The forearm folds towards the joint before the hand changes grip. */
+/* The head leads each turn. */
 @keyframes desk-focus {
   0%, 37%, 100% { transform: none; }
   14%, 31% { transform: translate(-4px, 4px) rotate(-4deg); }
@@ -220,20 +220,20 @@
   0%, 40%, 99%, 100% { transform: rotate(var(--shoulder)); }
   54%, 86% { transform: rotate(0); }
 }
+/* Counter-rotate at the elbow so the forearm keeps its length and follows the desk. */
+@keyframes desk-align {
+  0%, 40%, 99%, 100% { transform: rotate(calc(-1 * var(--shoulder))); }
+  54%, 86% { transform: rotate(0); }
+}
 @keyframes desk-lower {
-  0%, 40%, 99%, 100% { transform: translateY(var(--reach)); opacity: 1; }
-  45%, 94% { transform: translate(29px, 3px) rotate(var(--turn)) scale(.7); opacity: 1; }
-  47%, 92% { transform: translate(53px, 8px) rotate(calc(var(--turn) * 1.65)) scale(.32); opacity: 0; }
+  0%, 40%, 99%, 100% { translate: var(--reach); rotate: 0deg; opacity: 1; }
+  45.7%, 93.3% { translate: 44px var(--lift); rotate: var(--turn); opacity: 1; }
+  46.3%, 92.7% { translate: 58px var(--lift); rotate: calc(var(--turn) + 8deg); opacity: 0; }
 }
 @keyframes desk-wrist {
-  0%, 45%, 94%, 100% { opacity: 0; transform: rotate(-76deg) scaleX(.2); }
-  46%, 93% { opacity: 1; transform: rotate(-65deg) scaleX(.32); }
-  49%, 90% { opacity: 1; transform: rotate(-37deg) scaleX(.55); }
-  54%, 86% { opacity: 1; transform: none; }
-}
-@keyframes desk-rest {
-  0%, 40%, 99%, 100% { transform: rotate(-56deg) scaleX(.7); }
-  54%, 86% { transform: none; }
+  0%, 45.5%, 93.5%, 100% { opacity: 0; rotate: var(--tilt); }
+  46%, 93% { opacity: 1; rotate: var(--tilt); }
+  54%, 86% { opacity: 1; rotate: 0deg; }
 }
 @keyframes desk-fold {
   0%, 40%, 99%, 100% { transform: none; opacity: 1; }
