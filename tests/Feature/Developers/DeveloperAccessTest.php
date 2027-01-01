@@ -5,6 +5,7 @@ namespace Tests\Feature\Developers;
 use App\Modules\Developers\Services\HostResolver;
 use App\Modules\Social\Models\SocialAccount;
 use App\Modules\Tenancy\Enums\Role;
+use App\Modules\Tenancy\Models\Workspace;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
@@ -43,7 +44,7 @@ class DeveloperAccessTest extends TestCase
 
     private function createKey(array $scopes): string
     {
-        return $this->postJson('/api/v1/api-keys', ['name' => 'n8n', 'scopes' => $scopes], $this->headers)
+        return $this->postJson('/api/v1/api-keys', ['workspace_id' => $this->headers['X-Workspace-Id'] ?? Workspace::withoutGlobalScopes()->where('organization_id', $this->headers['X-Organization-Id'])->value('id'), 'name' => 'n8n', 'scopes' => $scopes], $this->headers)
             ->assertCreated()->json('data.token');
     }
 
@@ -136,10 +137,10 @@ class DeveloperAccessTest extends TestCase
     public function test_nobody_grants_more_than_their_role(): void
     {
         $this->actingAs($this->addMember($this->organization, Role::Editor));
-        $this->postJson('/api/v1/api-keys', ['name' => 'a', 'scopes' => ['posts.view']], $this->headers)->assertForbidden();
+        $this->postJson('/api/v1/api-keys', ['workspace_id' => $this->headers['X-Workspace-Id'] ?? Workspace::withoutGlobalScopes()->where('organization_id', $this->headers['X-Organization-Id'])->value('id'), 'name' => 'a', 'scopes' => ['posts.view']], $this->headers)->assertForbidden();
 
         $this->actingAs($this->addMember($this->organization, Role::Admin));
-        $this->postJson('/api/v1/api-keys', ['name' => 'a', 'scopes' => ['members.manage']], $this->headers)
+        $this->postJson('/api/v1/api-keys', ['workspace_id' => $this->headers['X-Workspace-Id'] ?? Workspace::withoutGlobalScopes()->where('organization_id', $this->headers['X-Organization-Id'])->value('id'), 'name' => 'a', 'scopes' => ['members.manage']], $this->headers)
             ->assertStatus(422);
     }
 

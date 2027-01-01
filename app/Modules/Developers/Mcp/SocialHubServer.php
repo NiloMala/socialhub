@@ -24,7 +24,7 @@ class SocialHubServer extends Server
             'brand_id' => $s->string(),
             'media_ids' => $s->array()->items($s->string()),
             'format' => $s->string()->enum(['feed', 'story'])->description('story: só Facebook e Instagram, com um arquivo.'),
-            'targets' => $s->array()->description('Contas de destino.')->items($s->object([
+            'targets' => $s->array()->description('Contas de destino. Opcional no rascunho; obrigatório para enviar para aprovação, agendar ou publicar.')->items($s->object([
                 'account_id' => $s->string()->required(),
                 'text' => $s->string()->description('Texto só para esta conta.'),
             ])),
@@ -58,7 +58,7 @@ class SocialHubServer extends Server
                 'status' => $s->string(), 'search' => $s->string(),
             ]),
             new ApiTool('get_post', 'Detalhes de uma publicação.', 'GET', 'posts/{post_id}'),
-            new ApiTool('create_post', 'Cria um rascunho. Não publica.', 'POST', 'posts', arguments: $post),
+            new ApiTool('create_post', 'Cria um rascunho, com ou sem contas de destino. Não publica.', 'POST', 'posts', arguments: $post),
             new ApiTool('update_post', 'Altera um post; ele volta a rascunho.', 'PATCH', 'posts/{post_id}', arguments: $post),
             new ApiTool('validate_post', 'Valida o post contra cada conta de destino.', 'GET', 'posts/{post_id}/validation'),
             new ApiTool('submit_for_approval', 'Envia o rascunho para aprovação.', 'POST', 'posts/{post_id}/submit'),

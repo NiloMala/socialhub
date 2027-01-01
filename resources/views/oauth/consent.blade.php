@@ -9,9 +9,13 @@
 <form method="post" action="/oauth/consentir">
     @csrf
     <input type="hidden" name="auth_token" value="{{ $authToken }}">
-    <label for="organization_id">Organização</label>
-    <select id="organization_id" name="organization_id">
-        @foreach ($organizations as $member)<option value="{{ $member->organization_id }}">{{ $member->organization->name }}</option>@endforeach
+    <label for="workspace_id">Workspace que o agente vai acessar</label>
+    <select id="workspace_id" name="workspace_id">
+        @foreach ($organizations as $member)
+        <optgroup label="{{ $member->organization->name }}">
+            @foreach ($workspaces->where('organization_id', $member->organization_id) as $workspace)<option value="{{ $workspace->id }}">{{ $workspace->name }}</option>@endforeach
+        </optgroup>
+        @endforeach
     </select>
     <label class="option"><input type="checkbox" checked disabled> Ler marcas, contas, mídia, publicações, campanhas e relatórios</label>
     <label class="option"><input type="checkbox" name="allow[]" value="draft" checked> Criar e editar rascunhos e enviar para aprovação</label>

@@ -28,7 +28,8 @@ class PostWriter
             'utm.*' => ['nullable', 'string', 'max:100'],
             'media_ids' => ['sometimes', 'array', 'list', 'max:10'],
             'media_ids.*' => ['string', 'distinct', Rule::exists('media_assets', 'id')->where('workspace_id', $workspace)],
-            'targets' => [...$sometimes, 'required', 'array', 'list', 'min:1', 'max:20'],
+            // Rascunho pode nascer sem destino; ele é exigido para aprovar, agendar e publicar.
+            'targets' => ['sometimes', 'array', 'list', 'max:20'],
             'targets.*.account_id' => ['required', 'string', 'distinct', Rule::exists('social_accounts', 'id')
                 ->where('workspace_id', $workspace)->whereNot('status', 'disconnected')],
             'targets.*.text' => ['nullable', 'string', 'max:5000'],

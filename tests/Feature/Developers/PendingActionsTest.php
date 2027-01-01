@@ -4,6 +4,7 @@ namespace Tests\Feature\Developers;
 
 use App\Modules\Posts\Models\Post;
 use App\Modules\Social\Models\SocialAccount;
+use App\Modules\Tenancy\Models\Workspace;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -53,7 +54,7 @@ class PendingActionsTest extends TestCase
 
     public function test_a_key_only_sees_what_its_scopes_allow(): void
     {
-        $key = fn (array $scopes) => $this->postJson('/api/v1/api-keys', ['name' => 'n8n', 'scopes' => $scopes], $this->headers)
+        $key = fn (array $scopes) => $this->postJson('/api/v1/api-keys', ['workspace_id' => $this->headers['X-Workspace-Id'] ?? Workspace::withoutGlobalScopes()->where('organization_id', $this->headers['X-Organization-Id'])->value('id'), 'name' => 'n8n', 'scopes' => $scopes], $this->headers)
             ->assertCreated()->json('data.token');
         $posts = $key(['posts.view']);
         $none = $key(['brands.view']);

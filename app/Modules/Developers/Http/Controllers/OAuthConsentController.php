@@ -8,6 +8,8 @@ use App\Modules\Developers\Services\OAuthGrants;
 use App\Modules\Identity\Http\Controllers\AuthController;
 use App\Modules\Tenancy\Enums\Permission;
 use App\Modules\Tenancy\Models\OrganizationMember;
+use App\Modules\Tenancy\Models\Workspace;
+use App\Modules\Tenancy\Support\TenantContext;
 use App\Support\Http\ApiException;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Exceptions\ThrottleRequestsException;
@@ -44,6 +46,7 @@ class OAuthConsentController
             'hosts' => collect($client->redirect_uris)->map(fn ($uri) => parse_url($uri, PHP_URL_HOST))->unique()->implode(', '),
             'user' => $user,
             'organizations' => self::organizations($user),
+            'workspaces' => self::workspaces($user),
             'authToken' => $parameters['authToken'],
             'state' => $parameters['request']->query('state'),
         ]);
@@ -75,13 +78,15 @@ class OAuthConsentController
         }
 
         $data = $request->validate([
-            'organization_id' => ['required', 'string'],
+            'workspace_id' => ['required', 'string'],
             'allow' => ['sometimes', 'array'],
             'allow.*' => ['string', 'in:draft,campaigns,schedule,publish'],
         ]);
         $user = $request->user();
-        $member = self::organizations($user)->firstWhere('organization_id', $data['organization_id']);
-        abort_unless($member, 403);
+        // A organização vem do workspace escolhido, e só vale o que a pessoa acessa.
+        $workspace = self::workspaces($user)->firstWhere('id', $data['workspace_id']);
+        abort_unless($workspace, 403);
+        $member = self::organizations($user)->firstWhere('organization_id', $workspace->organization_id);
 
         $allow = ['read', ...($data['allow'] ?? [])];
 
@@ -99,12 +104,22 @@ class OAuthConsentController
         $client = Passport::client()->newQuery()->findOrFail($clientId);
 
         try {
-            $grants->grant($user, $member->organization, $clientId, $client->name, $permissions);
+            $grants->grant($user, $member->organization, $workspace->id, $clientId, $client->name, $permissions);
         } catch (ApiException $e) {
             return back()->withErrors(['allow' => $e->getMessage()]);
         }
 
         return app()->call([app(ApproveAuthorizationController::class), 'approve']);
+    }
+
+    private static function workspaces(User $user)
+    {
+        $tenant = app(TenantContext::class);
+
+        return self::organizations($user)->flatMap(fn (OrganizationMember $member) => $tenant->runFor(
+            $member->organization,
+            fn () => Workspace::query()->orderBy('name')->get()->filter(fn (Workspace $w) => $member->canAccessWorkspace($w->id))->values(),
+        ));
     }
 
     /** Só organizações em que a pessoa pode criar chaves de acesso. */

@@ -31,9 +31,9 @@ class OAuthGrants
     }
 
     /** @param list<Permission> $permissions */
-    public function grant(User $user, Organization $organization, string $clientId, string $name, array $permissions): ApiKey
+    public function grant(User $user, Organization $organization, string $workspaceId, string $clientId, string $name, array $permissions): ApiKey
     {
-        return DB::transaction(function () use ($user, $organization, $clientId, $name, $permissions) {
+        return DB::transaction(function () use ($user, $organization, $workspaceId, $clientId, $name, $permissions) {
             // Autorizar de novo substitui a permissão anterior deste agente.
             $this->tenant->withoutTenant(fn () => ApiKey::query()
                 ->where('oauth_client_id', $clientId)->where('created_by', $user->id)->whereNull('revoked_at')
@@ -41,6 +41,7 @@ class OAuthGrants
 
             $key = $this->tenant->runFor($organization, fn () => ApiKey::create([
                 'created_by' => $user->id,
+                'workspace_id' => $workspaceId,
                 'name' => Str::limit($name, 70, '').' (login)',
                 'prefix' => 'oauth',
                 'token_hash' => hash('sha256', Str::random(64)), // nunca usado: o acesso é pelo token OAuth

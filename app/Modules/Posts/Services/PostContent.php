@@ -4,6 +4,7 @@ namespace App\Modules\Posts\Services;
 
 use App\Modules\Posts\Models\Post;
 use App\Modules\Posts\Models\PostTarget;
+use Illuminate\Support\Collection;
 
 /** Texto final e validação por destino. Usado na interface, na API e no publicador. */
 class PostContent
@@ -39,6 +40,22 @@ class PostContent
         $separator = str_contains($base, '?') ? '&' : '?';
 
         return $base.$separator.http_build_query($utm).($fragment !== null ? '#'.$fragment : '');
+    }
+
+    public const NO_TARGETS = 'Escolha ao menos uma conta de destino.';
+
+    /**
+     * Tudo que impede o post de seguir adiante, incluindo a falta de destino.
+     *
+     * @return Collection<int, string>
+     */
+    public function errors(Post $post): Collection
+    {
+        $results = $this->validate($post);
+
+        return $results === []
+            ? collect([self::NO_TARGETS])
+            : collect($results)->flatMap(fn (array $r) => $r['errors'])->unique()->values();
     }
 
     /** @return list<array{target_id: ?string, account_id: string, errors: list<string>, warnings: list<string>}> */

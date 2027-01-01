@@ -3,6 +3,8 @@
 namespace App\Modules\Tenancy\Http\Controllers;
 
 use App\Modules\Brands\Models\Brand;
+use App\Modules\Developers\Models\ApiKey;
+use App\Modules\Developers\Services\OAuthGrants;
 use App\Modules\Media\Models\MediaAsset;
 use App\Modules\Posts\Models\Post;
 use App\Modules\Social\Models\SocialAccount;
@@ -89,6 +91,12 @@ class WorkspaceController
             }
 
             Brand::onlyTrashed()->where('workspace_id', $model->id)->forceDelete();
+            // A chave daquele workspace morre junto: nunca pode virar chave de todos.
+            foreach (ApiKey::where('workspace_id', $model->id)->whereNull('revoked_at')->get() as $key) {
+                $key->update(['revoked_at' => now()]);
+                app(OAuthGrants::class)->revokeTokens($key);
+            }
+
             $model->delete();
             $this->audit($request, 'workspace.deleted', $model);
         });
@@ -100,10 +108,12 @@ class WorkspaceController
     {
         $member = $this->tenant->membership();
 
+        $restricted = request()->attributes->get('api_key')?->workspace_id;
+
         return Workspace::query()->withCount('brands')->when(
             ! $member->all_workspaces,
             fn ($query) => $query->whereKey($member->workspaces()->pluck('workspaces.id')),
-        );
+        )->when($restricted, fn ($query, $id) => $query->whereKey($id));
     }
 
     private function validated(Request $request, ?string $ignoreId = null): array

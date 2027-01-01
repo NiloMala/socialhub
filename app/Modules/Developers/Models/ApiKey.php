@@ -22,7 +22,7 @@ class ApiKey extends Model
     ];
 
     protected $fillable = [
-        'created_by', 'name', 'prefix', 'token_hash', 'scopes', 'last_used_at', 'expires_at', 'revoked_at',
+        'created_by', 'workspace_id', 'name', 'prefix', 'token_hash', 'scopes', 'last_used_at', 'expires_at', 'revoked_at',
     ];
 
     protected $hidden = ['token_hash'];

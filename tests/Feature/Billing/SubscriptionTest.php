@@ -4,6 +4,7 @@ namespace Tests\Feature\Billing;
 
 use App\Modules\Billing\Models\BillingPayment;
 use App\Modules\Billing\Models\Plan;
+use App\Modules\Tenancy\Models\Workspace;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
@@ -138,7 +139,7 @@ class SubscriptionTest extends TestCase
             ->assertJsonPath('data.subscription.status', 'active')->assertJsonPath('data.plan.slug', 'essencial');
 
         // Essencial: o agente não publica sozinho e não há webhooks.
-        $this->postJson('/api/v1/api-keys', ['name' => 'Agente', 'scopes' => ['posts.publish']], $this->headers)
+        $this->postJson('/api/v1/api-keys', ['workspace_id' => $this->headers['X-Workspace-Id'] ?? Workspace::withoutGlobalScopes()->where('organization_id', $this->headers['X-Organization-Id'])->value('id'), 'name' => 'Agente', 'scopes' => ['posts.publish']], $this->headers)
             ->assertStatus(422)->assertJsonPath('error.code', 'plan_feature_unavailable');
 
         $this->postJson('/api/v1/billing/cancel', [], $this->headers)->assertOk()

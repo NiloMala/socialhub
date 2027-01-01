@@ -175,7 +175,7 @@ class PublishingController
                     'targets' => array_map(fn ($id) => ['account_id' => $id], $data['account_ids']),
                 ], creating: true));
 
-                $problems = collect($this->content->validate($post))->flatMap(fn ($r) => $r['errors'])->unique();
+                $problems = $this->content->errors($post);
                 if ($problems->isNotEmpty()) {
                     $errors["line.{$line}"] = [$problems->implode(' ')];
                 }
@@ -238,7 +238,7 @@ class PublishingController
     {
         app(PlanLimits::class)->assertActive($post->organization_id);
 
-        $errors = collect($this->content->validate($post))->flatMap(fn ($r) => $r['errors'])->unique();
+        $errors = $this->content->errors($post);
 
         if ($errors->isNotEmpty()) {
             throw new ApiException('post_invalid', $errors->implode(' '), 422);

@@ -151,7 +151,7 @@ class ApprovalLinks
     {
         app(PlanLimits::class)->assertActive($post->organization_id);
 
-        if (($errors = collect($this->content->validate($post))->flatMap(fn ($r) => $r['errors'])->unique())->isNotEmpty()) {
+        if (($errors = $this->content->errors($post))->isNotEmpty()) {
             throw new ApiException('post_invalid', $errors->implode(' '), 422);
         }
     }

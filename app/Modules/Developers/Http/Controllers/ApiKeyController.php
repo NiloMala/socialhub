@@ -6,6 +6,7 @@ use App\Modules\Billing\Services\PlanLimits;
 use App\Modules\Developers\Models\ApiKey;
 use App\Modules\Developers\Services\OAuthGrants;
 use App\Modules\Tenancy\Enums\Permission;
+use App\Modules\Tenancy\Models\Workspace;
 use App\Modules\Tenancy\Support\TenantContext;
 use App\Support\Audit\Audit;
 use App\Support\Http\ApiException;
@@ -31,6 +32,7 @@ class ApiKeyController
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:80'],
+            'workspace_id' => ['required', 'string', Rule::in($this->workspaces()->pluck('id'))],
             // Ninguém cria uma chave com mais poder do que o próprio papel.
             'scopes' => ['required', 'array', 'list', 'min:1'],
             'scopes.*' => ['string', 'distinct', Rule::in($this->grantable())],
@@ -45,6 +47,7 @@ class ApiKeyController
         $token = ApiKey::PREFIX.Str::random(48);
         $key = ApiKey::create([
             'created_by' => $request->user()->id,
+            'workspace_id' => $data['workspace_id'],
             'name' => $data['name'],
             'prefix' => substr($token, 0, 10),
             'token_hash' => hash('sha256', $token),
@@ -59,6 +62,19 @@ class ApiKeyController
         return new JsonResponse(['data' => $this->present($key) + ['token' => $token]], 201);
     }
 
+    /** Prende a um workspace uma chave antiga (ou troca o workspace de uma já presa). */
+    public function update(Request $request, string $key): JsonResponse
+    {
+        $data = $request->validate([
+            'workspace_id' => ['required', 'string', Rule::in($this->workspaces()->pluck('id'))],
+        ]);
+        $model = ApiKey::query()->whereNull('revoked_at')->findOrFail($key);
+        $model->update(['workspace_id' => $data['workspace_id']]);
+        Audit::record('api_key.restricted', $request->user()->id, $model->organization_id, $model);
+
+        return new JsonResponse(['data' => $this->present($model)]);
+    }
+
     public function destroy(Request $request, string $key): Response
     {
         $model = ApiKey::query()->findOrFail($key);
@@ -67,6 +83,12 @@ class ApiKeyController
         Audit::record('api_key.revoked', $request->user()->id, $model->organization_id, $model);
 
         return response()->noContent();
+    }
+
+    /** Workspaces que quem está criando a chave pode acessar. */
+    private function workspaces()
+    {
+        return Workspace::query()->get()->filter(fn (Workspace $w) => $this->tenant->membership()->canAccessWorkspace($w->id));
     }
 
     /** @return list<string> */
@@ -85,6 +107,8 @@ class ApiKeyController
         return [
             'id' => $key->id,
             'name' => $key->name,
+            // null = chave antiga, que ainda vê todos os workspaces.
+            'workspace' => $key->workspace_id ? ['id' => $key->workspace_id, 'name' => Workspace::find($key->workspace_id)?->name] : null,
             'prefix' => $key->prefix,
             'scopes' => $key->scopes,
             'created_at' => $key->created_at->toIso8601ZuluString(),

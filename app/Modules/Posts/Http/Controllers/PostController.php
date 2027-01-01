@@ -151,8 +151,12 @@ class PostController
         $request->validate(['comment' => ['sometimes', 'nullable', 'string', 'max:500']]);
         $post = $this->find($id);
 
-        if ($requireValid && ($errors = collect($this->content->validate($post))->flatMap(fn ($r) => $r['errors'])->unique())->isNotEmpty()) {
+        if ($requireValid && ($errors = $this->content->errors($post))->isNotEmpty()) {
             throw new ApiException('post_invalid', $errors->implode(' '), 422);
+        }
+
+        if ($to === 'approved' && ! $post->targets()->exists()) {
+            throw new ApiException('post_invalid', PostContent::NO_TARGETS, 422);
         }
 
         if (! Post::whereKey($post->id)->whereIn('status', $from)->update(['status' => $to])) {

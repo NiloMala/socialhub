@@ -119,7 +119,7 @@ class Runner
             $result['post_ids'][] = $post->id;
 
             // Só vai para aprovação o que passa na validação da rede.
-            $valid = collect($this->content->validate($post))->every(fn ($r) => $r['errors'] === []);
+            $valid = $this->content->errors($post)->isEmpty();
 
             if ($automation->autonomy === 'approval' && $valid) {
                 $post->update(['status' => 'pending_approval']);

@@ -11,6 +11,7 @@ Route::get('openapi.json', OpenApiController::class);
 Route::middleware(['auth:web', 'organization', 'permission:developers.manage'])->group(function () {
     Route::get('api-keys', [ApiKeyController::class, 'index']);
     Route::post('api-keys', [ApiKeyController::class, 'store']);
+    Route::patch('api-keys/{key}', [ApiKeyController::class, 'update']);
     Route::delete('api-keys/{key}', [ApiKeyController::class, 'destroy']);
 
     Route::get('webhooks', [WebhookController::class, 'index']);

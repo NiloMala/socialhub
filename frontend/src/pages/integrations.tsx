@@ -70,7 +70,7 @@ export function IntegrationsPage() {
   const billing = useQuery({ queryKey: ['billing', scope.organizationId], queryFn: () => operations.billing(scope), enabled: Boolean(scope.organizationId && allowed && session.can('organization.view')) })
   const canPublishByPlan = billing.data?.data.plan?.features?.api_publish ?? (billing.data?.data.billing_enabled === false)
   const refresh = () => queryClient.invalidateQueries({ queryKey: ['api-keys', scope.organizationId] })
-  const create = useMutation({ mutationFn: () => operations.createApiKey(scope, { name, scopes: [...BASE_SCOPES, ...(canPublishByPlan && level !== 'draft' ? [level === 'publish' ? 'posts.publish' : 'posts.schedule'] : []), ...(brands ? ['brands.manage'] : [])] }), onSuccess: async ({ data }) => { setToken(data.token); setTextMode({ publish: level === 'publish' && canPublishByPlan, brands, schedule: level === 'schedule' && canPublishByPlan }); await refresh() } })
+  const create = useMutation({ mutationFn: () => operations.createApiKey(scope, { name, workspace_id: session.workspace?.id ?? '', scopes: [...BASE_SCOPES, ...(canPublishByPlan && level !== 'draft' ? [level === 'publish' ? 'posts.publish' : 'posts.schedule'] : []), ...(brands ? ['brands.manage'] : [])] }), onSuccess: async ({ data }) => { setToken(data.token); setTextMode({ publish: level === 'publish' && canPublishByPlan, brands, schedule: level === 'schedule' && canPublishByPlan }); await refresh() } })
   const remove = useMutation({ mutationFn: (id: string) => operations.revokeApiKey(scope, id), onSuccess: async () => { setRevoke(null); await refresh() } })
   if (!allowed) return <div className="state-card"><h1>{t.common.noPermission}</h1></div>
   const keys = (query.data?.data ?? []).filter((key) => !key.revoked_at)

@@ -3,6 +3,7 @@
 namespace Tests\Feature\Developers;
 
 use App\Modules\Posts\Models\Post;
+use App\Modules\Tenancy\Models\Workspace;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
@@ -37,7 +38,7 @@ class AgentLevelsTest extends TestCase
 
     private function key(array $scopes, string $name = 'Muse'): array
     {
-        $token = $this->postJson('/api/v1/api-keys', ['name' => $name, 'scopes' => $scopes], $this->headers)
+        $token = $this->postJson('/api/v1/api-keys', ['workspace_id' => $this->headers['X-Workspace-Id'] ?? Workspace::withoutGlobalScopes()->where('organization_id', $this->headers['X-Organization-Id'])->value('id'), 'name' => $name, 'scopes' => $scopes], $this->headers)
             ->assertCreated()->json('data.token');
         $workspace = $this->headers['X-Workspace-Id'];
 

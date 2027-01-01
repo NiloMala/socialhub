@@ -29,7 +29,7 @@ export function ApiKeysPage() {
   const [revoke, setRevoke] = useState<ApiKey | null>(null)
   const [notice, setNotice] = useState('')
   const query = useQuery({ queryKey: ['api-keys', scope.organizationId], queryFn: () => operations.apiKeys(scope), enabled: Boolean(scope.organizationId && session.can('developers.manage')) })
-  const create = useMutation({ mutationFn: () => operations.createApiKey(scope, { name, scopes, expires_in_days: expires ? Number(expires) : undefined }), onSuccess: async ({ data }) => { setToken(data.token); await queryClient.invalidateQueries({ queryKey: ['api-keys', scope.organizationId] }) } })
+  const create = useMutation({ mutationFn: () => operations.createApiKey(scope, { name, workspace_id: session.workspace?.id ?? '', scopes, expires_in_days: expires ? Number(expires) : undefined }), onSuccess: async ({ data }) => { setToken(data.token); await queryClient.invalidateQueries({ queryKey: ['api-keys', scope.organizationId] }) } })
   const remove = useMutation({ mutationFn: () => operations.revokeApiKey(scope, revoke!.id), onSuccess: async () => { setRevoke(null); await queryClient.invalidateQueries({ queryKey: ['api-keys', scope.organizationId] }) } })
   function close() { setOpen(false); setToken(''); setName(''); setScopes([]); setExpires(''); create.reset() }
   function submit(event: FormEvent) { event.preventDefault(); create.mutate() }
