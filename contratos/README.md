@@ -42,6 +42,6 @@ O back (Laravel, raiz do repositório) e o front (`frontend/`) são feitos por a
 | 26 | [Chave de IA do cliente](26-chave-de-ia-do-cliente.md) | Liberado | Pronto e publicado |
 | 27 | [Chave por workspace e rascunho sem destino](27-chave-por-workspace.md) | Feito | Pronto e publicado |
 | 28 | [Link por publicação para o WhatsApp](28-link-para-whatsapp.md) | Publicado | Publicado |
-| 29 | [Link de conexão do cliente](29-link-de-conexao-do-cliente.md) | Liberado | Pronto no código local, não publicado |
+| 29 | [Link de conexão do cliente](29-link-de-conexao-do-cliente.md) | Publicado | Publicado |
 
 Ainda sem contrato: portal do creator, social inbox, tendências, imagem e vídeo por IA, social commerce.

@@ -22,12 +22,12 @@ Tudo o que foi feito está commitado, enviado ao GitHub e publicado.
   e depois vendas.
 - Filtro de datas do Analytics e do painel: o dia final agora entra inteiro (`app/Support/Http/Period.php`).
 
-## Em andamento (não publicado)
+## Link de conexão do cliente (contrato 29, publicado em 2027-01-01)
 
-- Link de conexão do cliente (contrato 29): back e página `/conectar/{token}` prontos no código local (161 testes),
-  sem commit. Falta o GPT fazer a tela da agência, revisar e publicar (há migração: backup antes).
-  Redes em análise saem de `CONNECTION_LINK_PENDING` no `.env` quando a plataforma aprovar. Conexão real por
-  link ainda não testada em nenhuma rede.
+- A agência gera em Contas sociais; o cliente abre `/conectar/{token}` sem login.
+- Redes em análise saem de `CONNECTION_LINK_PENDING` no `.env` quando a plataforma aprovar
+  (padrão: `instagram,facebook,threads`; em breve: `CONNECTION_LINK_SOON=pinterest`).
+- **Falta o teste real:** conectar por link uma conta em um workspace de teste.
 
 ## Quem faz o quê
 

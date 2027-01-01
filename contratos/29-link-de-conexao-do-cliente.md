@@ -1,7 +1,7 @@
 # 29 — Link de conexão do cliente
 
-**Front: liberado. Back: implementado no código local**, ainda não publicado. Para testar em desenvolvimento,
-rode `php artisan migrate`. Altere só `frontend/` e `contratos/PENDENCIAS.md`. Sem commit, push ou deploy.
+**Publicado em 2027-01-01** (sistema, página do cliente e tela da agência). Falta conectar uma conta real por
+link. Em desenvolvimento local, rode `php artisan migrate`.
 
 ## O que é
 
