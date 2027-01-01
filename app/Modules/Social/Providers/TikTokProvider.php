@@ -43,6 +43,8 @@ class TikTokProvider implements ConnectsByOAuth
             'response_type' => 'code',
             'redirect_uri' => config('services.tiktok.redirect'),
             'state' => $state,
+            // Sem isto o TikTok devolve a conta já logada no navegador sem mostrar nada (Login Kit for Web).
+            'disable_auto_auth' => 1,
         ]);
     }
 

@@ -27,6 +27,7 @@ class TikTokProviderTest extends TestCase
         $provider = app(TikTokProvider::class);
 
         $this->assertStringContainsString('client_key=k', $provider->authorizeUrl('estado'));
+        $this->assertStringContainsString('disable_auto_auth=1', $provider->authorizeUrl('estado'));
         $session = $provider->exchangeCode('codigo');
         $this->assertSame(['open-1', 'Loja da Ana', 'r'], [$session->externalId, $session->username, $session->refreshToken]);
 
