@@ -181,6 +181,7 @@
 .bubbles{display:grid;gap:10px}
 .bubble{display:flex;align-items:flex-start;gap:8px;max-width:640px}
 .bubble svg{flex:none}
+.team-avatar { flex: none; border-radius: 50%; }
 .bubble-person{flex-direction:row-reverse;justify-self:end}
 .bubble-text{padding:8px 12px;border:1px solid var(--line);border-radius:4px 14px 14px 14px;background:var(--surface-soft);min-width:0}
 .bubble-person .bubble-text{border-radius:14px 4px 14px 14px}

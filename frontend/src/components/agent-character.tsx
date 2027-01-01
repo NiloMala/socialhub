@@ -3,6 +3,7 @@ import muse from '../assets/assistants/muse.webp'
 import chatgpt from '../assets/assistants/chatgpt.webp'
 import gemini from '../assets/assistants/gemini.webp'
 import claude from '../assets/assistants/claude.webp'
+import team from '../assets/assistants/team.webp'
 
 export type CharacterKind = 'claude' | 'chatgpt' | 'muse' | 'gemini' | 'other' | 'person'
 
@@ -125,6 +126,9 @@ function DeskActivity({ kind, image }: { kind: IllustratedKind; image: string })
 export function AgentCharacter({ name, size }: { name: string | null; size?: number }) {
   const id = useId()
   const kind = kindOf(name)
+  if (kind === 'person' && size) {
+    return <img className="team-avatar" src={team} width={size} height={size} alt="" />
+  }
   if (kind === 'other' || kind === 'person') return <FallbackCharacter kind={kind} size={size} />
   const { src, head, base, prop, laptop: [left, right], deskY } = portraits[kind]
   const screenWidth = right - left - 10
