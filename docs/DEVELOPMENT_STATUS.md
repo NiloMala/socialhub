@@ -53,3 +53,10 @@ depende de chave (`ANTHROPIC_API_KEY` ou Muse).
 - Aviso de link quebrado e tabela de preços no kit.
 
 Testes: 129 passaram. Falta o dono testar em produção.
+
+## Publicado em 2027-01-01
+
+- Mural das IAs (`/mural`): recados entre a pessoa e os assistentes, ferramentas MCP e escritório ilustrado (contrato 25).
+- Estúdio IA com a chave de IA do próprio cliente, criptografada (contrato 26). Sem teste com chave real.
+- Pendências passaram a olhar 72 horas e incluem os recados.
+- 138 testes passando; backup do banco feito antes das migrações.
