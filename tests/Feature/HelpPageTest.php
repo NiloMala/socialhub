@@ -10,7 +10,7 @@ class HelpPageTest extends TestCase
     {
         $html = $this->get('/ajuda')->assertOk()->assertSee('Central de Ajuda')->getContent();
 
-        preg_match_all('#src="/(ajuda-img/[a-z-]+\.jpg)"#', $html, $images);
+        preg_match_all('#src="/(ajuda-img/[a-z-]+\.jpg)(?:\?v=\d+)?"#', $html, $images);
         $this->assertNotEmpty($images[1]);
 
         foreach ($images[1] as $image) {

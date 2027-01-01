@@ -66,7 +66,7 @@ class PostController
         $data = $this->writer->validate($request->all(), creating: true);
         $post = $this->writer->save(new Post([
             'workspace_id' => $this->tenant->workspace()->id, 'created_by' => $request->user()->id,
-            'brand_id' => null, 'title' => null, 'link' => null, 'utm' => null, 'published_at' => null,
+            'brand_id' => null, 'title' => null, 'link' => null, 'utm' => null, 'whatsapp_message' => null, 'published_at' => null,
         ]), $data);
         $post->log('created', userId: $request->user()->id);
 
@@ -97,10 +97,11 @@ class PostController
     {
         $source = $this->find($post);
         $copy = $this->writer->save(new Post([
-            'workspace_id' => $source->workspace_id, 'created_by' => $request->user()->id, 'published_at' => null,
+            'workspace_id' => $source->workspace_id, 'created_by' => $request->user()->id, 'published_at' => null, 'whatsapp_message' => null,
         ]), [
             'brand_id' => $source->brand_id, 'title' => $source->title, 'text' => $source->text,
             'link' => $source->link, 'utm' => $source->utm, 'format' => $source->format,
+            'whatsapp' => $source->whatsapp_message ? ['message' => $source->whatsapp_message] : null,
             'media_ids' => $source->media->pluck('id')->all(),
             'targets' => $source->targets->map(fn ($t) => ['account_id' => $t->social_account_id, 'text' => $t->text])->all(),
         ]);

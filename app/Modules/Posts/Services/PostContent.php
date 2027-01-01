@@ -9,10 +9,11 @@ use Illuminate\Support\Collection;
 /** Texto final e validação por destino. Usado na interface, na API e no publicador. */
 class PostContent
 {
-    public function finalText(Post $post, PostTarget $target): string
+    public function finalText(Post $post, PostTarget $target, bool $tracked = true): string
     {
         $text = trim($target->text ?? $post->text);
-        $link = $this->finalLink($post);
+        $links = app(PostLinks::class);
+        $link = $tracked && $links->applies($post, $target) ? $links->url($target) : $this->finalLink($post);
 
         if ($link !== null && ! str_contains($text, $link)) {
             $text = trim($text."\n\n".$link);
@@ -67,12 +68,14 @@ class PostContent
             $errors = [];
             $warnings = [];
             $text = $this->finalText($post, $target);
+            // O que a pessoa escreveu, sem o link que o sistema acrescenta.
+            $authored = $this->finalText($post, $target, tracked: false);
             $media = $post->media;
 
             if (! $target->account || $target->account->status !== 'connected') {
                 $errors[] = 'A conta não está conectada. Reconecte antes de publicar.';
             }
-            if ($text === '' && $media->isEmpty()) {
+            if ($authored === '' && $media->isEmpty()) {
                 $errors[] = 'Escreva um texto ou adicione uma imagem.';
             }
             $network = $target->account?->provider;
@@ -136,7 +139,7 @@ class PostContent
                 if ($videos !== 1 || $media->count() !== 1) {
                     $errors[] = 'O YouTube exige exatamente um vídeo.';
                 }
-                if ($text === '') {
+                if ($authored === '') {
                     $errors[] = 'Escreva o texto: a primeira linha vira o título do vídeo.';
                 }
                 if (mb_strlen($text) > 5000) {
@@ -168,9 +171,15 @@ class PostContent
                 $errors[] = 'O texto passa de 3000 bytes.';
             }
             if ($post->format !== 'story') {
-                $kit = app(KitGuard::class)->check($post, $target->account, $text);
+                $kit = app(KitGuard::class)->check($post, $target->account, trim($authored."\n".$post->whatsapp_message));
                 array_push($errors, ...$kit['errors']);
                 array_push($warnings, ...$kit['warnings']);
+            }
+            $links = app(PostLinks::class);
+            if ($links->applies($post, $target) && ! $links->number($post)) {
+                $errors[] = 'Cadastre o WhatsApp da empresa no kit da marca escolhida na publicação.';
+            } elseif ($links->wanted($post) && ! $links->applies($post, $target)) {
+                $warnings[] = 'Nesta publicação o link do WhatsApp não é clicável e não será adicionado.';
             }
             if ($media->count() > 4) {
                 $errors[] = 'No máximo 4 imagens.';

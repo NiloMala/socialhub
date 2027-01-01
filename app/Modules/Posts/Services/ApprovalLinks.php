@@ -160,9 +160,16 @@ class ApprovalLinks
     {
         $post->load(['media', 'targets']);
 
-        return hash('sha256', json_encode([
+        $content = [
             $post->text, $post->link, $post->utm, $post->format, $post->media->pluck('id')->all(),
             $post->targets->map(fn ($t) => [$t->social_account_id, $t->text])->all(),
-        ]));
+        ];
+
+        // Só entra quando existe, para não invalidar os links de aprovação já enviados.
+        if ($post->whatsapp_message) {
+            $content[] = $post->whatsapp_message;
+        }
+
+        return hash('sha256', json_encode($content));
     }
 }

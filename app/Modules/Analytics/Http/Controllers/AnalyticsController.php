@@ -4,9 +4,9 @@ namespace App\Modules\Analytics\Http\Controllers;
 
 use App\Modules\Analytics\Services\Report;
 use App\Modules\Tenancy\Support\TenantContext;
+use App\Support\Http\Period;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -48,8 +48,7 @@ class AnalyticsController
             'from' => ['sometimes', 'date'], 'to' => ['sometimes', 'date'],
             'brand_id' => ['sometimes', 'string'], 'provider' => ['sometimes', 'string'],
         ]);
-        $to = isset($f['to']) ? Carbon::parse($f['to'])->utc() : now();
-        $from = isset($f['from']) ? Carbon::parse($f['from'])->utc() : $to->copy()->subDays(30);
+        [$from, $to] = Period::resolve($f['from'] ?? null, $f['to'] ?? null, $this->tenant->organization()->timezone);
 
         if ($from->greaterThan($to) || $from->diffInDays($to) > 366) {
             throw ValidationException::withMessages(['from' => ['Período inválido (máximo de um ano).']]);

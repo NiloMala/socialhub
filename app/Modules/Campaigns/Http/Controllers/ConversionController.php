@@ -40,7 +40,8 @@ class ConversionController
             return new JsonResponse(['data' => Present::model($existing), 'duplicate' => true]);
         }
 
-        $links = TrackingLink::where('workspace_id', $this->tenant->workspace()->id)
+        // Venda é atribuída a campanha; links de publicação só contam cliques.
+        $links = TrackingLink::where('workspace_id', $this->tenant->workspace()->id)->whereNotNull('campaign_id')
             ->when(
                 $data['code'] ?? null,
                 fn ($q, $code) => $q->where('code', $code),

@@ -7,6 +7,7 @@ use App\Modules\Tenancy\Support\TenantContext;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 /** Criação e edição de posts. A API pública e o MCP usam a mesma classe. */
 class PostWriter
@@ -26,6 +27,8 @@ class PostWriter
             'link' => ['sometimes', 'nullable', 'string', 'max:1000', 'url:http,https'],
             'utm' => ['sometimes', 'nullable', 'array:source,medium,campaign'],
             'utm.*' => ['nullable', 'string', 'max:100'],
+            'whatsapp' => ['sometimes', 'nullable', 'array:message'],
+            'whatsapp.message' => [Rule::requiredIf(is_array($input['whatsapp'] ?? null)), 'string', 'max:300'],
             'media_ids' => ['sometimes', 'array', 'list', 'max:10'],
             'media_ids.*' => ['string', 'distinct', Rule::exists('media_assets', 'id')->where('workspace_id', $workspace)],
             // Rascunho pode nascer sem destino; ele é exigido para aprovar, agendar e publicar.
@@ -43,6 +46,16 @@ class PostWriter
 
             if (array_key_exists('text', $data)) {
                 $attributes['text'] = (string) $data['text'];
+            }
+
+            if (array_key_exists('whatsapp', $data)) {
+                $attributes['whatsapp_message'] = trim((string) ($data['whatsapp']['message'] ?? '')) ?: null;
+            }
+
+            $value = fn (string $field) => array_key_exists($field, $attributes) ? $attributes[$field] : $post->{$field};
+
+            if (filled($value('link')) && filled($value('whatsapp_message'))) {
+                throw ValidationException::withMessages(['whatsapp' => ['Use o link ou o WhatsApp, não os dois.']]);
             }
 
             // Qualquer edição volta a rascunho: o que foi aprovado mudou.

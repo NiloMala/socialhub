@@ -101,8 +101,10 @@ class Publisher
     private function send(Post $post, PostTarget $target): PublishResult
     {
         app(PlanLimits::class)->assertActive($target->organization_id);
+        app(PostLinks::class)->ensure($post, $target);
 
         $errors = collect($this->content->validate($post))->firstWhere('target_id', $target->id)['errors'] ?? [];
+        $target->load('trackingLink');
 
         if ($errors !== []) {
             throw new ApiException('validation_failed', implode(' ', $errors), 422);

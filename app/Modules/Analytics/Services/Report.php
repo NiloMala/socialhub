@@ -27,7 +27,7 @@ class Report
             ->get();
 
         $snapshots = DB::table('account_snapshots')->whereIn('social_account_id', $accounts->pluck('id'))
-            ->whereBetween('day', [$from->toDateString(), $to->toDateString()])
+            ->whereBetween('day', [$from->copy()->setTimezone($timezone)->toDateString(), $to->copy()->setTimezone($timezone)->toDateString()])
             ->orderBy('day')->get()->groupBy('social_account_id');
 
         $accountRows = $accounts->map(function (SocialAccount $a) use ($snapshots) {
@@ -64,7 +64,29 @@ class Report
             'posts_measured' => $measured->count(),
             'top_posts' => $measured->sortByDesc('engagement')->take(10)->values(),
             'best_hours' => $hours,
+            'link_clicks' => $this->linkClicks($accounts->pluck('id'), $from, $to, $brandId),
             'unavailable' => ['reach', 'impressions', 'views', 'clicks'],
+        ];
+    }
+
+    /** Cliques nos links do SocialHub, contados aqui; "clicks" em unavailable são os das redes. */
+    private function linkClicks(Collection $accountIds, Carbon $from, Carbon $to, ?string $brandId): array
+    {
+        $targets = PostTarget::with(['post', 'account', 'trackingLink'])->whereHas('trackingLink')
+            ->whereIn('social_account_id', $accountIds)->where('status', 'published')
+            ->whereBetween('published_at', [$from, $to])
+            ->when($brandId, fn ($q, $v) => $q->whereHas('post', fn ($p) => $p->where('brand_id', $v)))
+            ->orderByDesc('published_at')->limit(2000)->get();
+
+        return [
+            'total' => (int) $targets->sum(fn (PostTarget $t) => $t->trackingLink->clicks),
+            'posts' => $targets->sortByDesc(fn (PostTarget $t) => $t->trackingLink->clicks)->take(100)->map(fn (PostTarget $t) => [
+                'post_id' => $t->post_id, 'target_id' => $t->id,
+                'provider' => $t->account->provider, 'username' => $t->account->username,
+                'text' => mb_substr($t->text ?? $t->post->text, 0, 140),
+                'published_at' => $t->published_at->toIso8601ZuluString(),
+                'clicks' => $t->trackingLink->clicks,
+            ])->values()->all(),
         ];
     }
 

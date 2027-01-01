@@ -231,3 +231,21 @@ a.sidebar-help{text-decoration:none}a.sidebar-help:hover{color:#fff}
 .agent-pill{display:inline-block;margin:0 0 0 8px;padding:1px 8px;border-radius:999px;background:#ede9fe;color:#6d28d9;font-size:11px;font-weight:650;vertical-align:middle;white-space:nowrap}
 .field-help{margin:0;font-size:12px;line-height:1.5;color:var(--muted)}.field-help a{color:#7c3aed;font-weight:650;text-decoration:underline}
 .batch-row{border-bottom:1px solid rgba(127,127,127,.2);padding-bottom:10px}.batch-text{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:90px;overflow:auto;font-size:13px}
+
+/* WhatsApp links, contract 28. */
+.whatsapp-option { display: grid; gap: 12px; min-width: 0; }
+.whatsapp-option .alert { overflow-wrap: anywhere; }
+.whatsapp-option a { color: var(--primary); text-decoration: underline; }
+.whatsapp-tracking { display: flex; flex: 1 0 100%; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.whatsapp-tracking input { width: 100%; min-width: 0; padding: 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-soft); color: var(--text); font-size: 12px; }
+.whatsapp-tracking .button { white-space: normal; }
+.whatsapp-clicks { margin-bottom: 17px; min-width: 0; }
+.whatsapp-total strong { font-size: 26px; }
+.whatsapp-click-row > strong { flex: none; font-size: 13px; }
+.whatsapp-click-row > div > strong { white-space: normal; overflow-wrap: anywhere; }
+.whatsapp-click-row span { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; overflow-wrap: anywhere; }
+.whatsapp-click-row time { color: var(--muted); font-size: 11px; }
+.whatsapp-preview-link { color: var(--primary); }
+@media (max-width: 480px) {
+  .whatsapp-click-row { align-items: flex-start; flex-direction: column; gap: 8px; }
+}

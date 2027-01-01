@@ -14,7 +14,7 @@ class RedirectController
         $link = $tenant->withoutTenant(function () use ($code) {
             $link = TrackingLink::where('code', $code)->firstOrFail();
             // HEAD e pré-visualizadores de links não contam como clique.
-            if (request()->isMethod('get') && ! preg_match('/bot|crawl|spider|preview|facebookexternalhit/i', (string) request()->userAgent())) {
+            if (request()->isMethod('get') && ! preg_match('/bot|crawl|spider|preview|facebookexternalhit|meta-external|^whatsapp\//i', (string) request()->userAgent())) {
                 $link->increment('clicks');
             }
 

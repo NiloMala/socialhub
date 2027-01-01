@@ -33,6 +33,8 @@ class BrandKitController
             ->where('workspace_id', $this->tenant->workspace()->id)->where('kind', 'image');
 
         $data = $request->validate([
+            // "sometimes": uma tela antiga, que não envia o campo, não apaga o número.
+            'whatsapp_number' => ['sometimes', 'nullable', 'string', 'regex:/^\d{10,15}$/'],
             'logo_media_id' => ['sometimes', 'nullable', 'string', $image],
             'reference_media_ids' => ['sometimes', 'array', 'list', 'max:20'],
             'reference_media_ids.*' => ['string', 'distinct', $image],
@@ -70,7 +72,7 @@ class BrandKitController
         $data['fonts'] = $shape($data['fonts'] ?? [], ['name', 'usage']);
         $data['approved_examples'] = $shape($data['approved_examples'] ?? [], ['title', 'content']);
 
-        $kit = $model->kit()->firstOrNew([], ['logo_media_id' => null, 'reference_media_ids' => []]);
+        $kit = $model->kit()->firstOrNew([], ['logo_media_id' => null, 'reference_media_ids' => [], 'whatsapp_number' => null]);
         $kit->fill($data + array_fill_keys(BrandKit::LISTS, []))->save();
         $kit->touch(); // salvar sem mudanças também conta como salvo
         Audit::record('brand_kit.updated', $request->user()->id, $model->organization_id, $model);
@@ -85,7 +87,7 @@ class BrandKitController
 
     private function respond(Brand $brand, ?BrandKit $kit): JsonResponse
     {
-        $data = ['brand_id' => $brand->id];
+        $data = ['brand_id' => $brand->id, 'whatsapp_number' => $kit?->whatsapp_number];
 
         foreach (BrandKit::TEXTS as $field) {
             $data[$field] = $kit?->{$field};

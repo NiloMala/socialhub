@@ -40,6 +40,7 @@ export interface ApiErrorBody { error: { code: string; message: string; fields?:
 export interface Workspace { id: Ulid; name: string; slug: string; brands_count: number; created_at: IsoDate }
 export interface Brand { id: Ulid; workspace_id: Ulid; name: string; description: string | null; website: string | null; created_at: IsoDate; updated_at: IsoDate }
 export interface BrandKit {
+  whatsapp_number?: string | null
   brand_id: Ulid
   institutional_description: string | null
   target_audience: string | null
@@ -76,9 +77,9 @@ export interface MediaFolder { id: Ulid; name: string; assets_count: number }
 export interface MediaUsage { used_bytes: number; quota_bytes: number; count: number }
 
 export type PostStatus = 'draft' | 'pending_approval' | 'approved' | 'scheduled' | 'queued' | 'processing' | 'published' | 'partially_published' | 'failed' | 'cancelled'
-export interface PostTarget { id: Ulid; account_id: Ulid; account: { provider: ProviderKey; username: string; display_name?: string | null; avatar_url: string | null }; text: string | null; status: PostStatus; external_url: string | null; error_code: string | null; error_message: string | null; attempts: number; published_at: IsoDate | null }
-export interface Post { format: 'feed' | 'story'; id: Ulid; brand_id: Ulid | null; title: string | null; text: string; link: string | null; utm: { source?: string; medium?: string; campaign?: string } | null; status: PostStatus; scheduled_at: IsoDate | null; published_at: IsoDate | null; created_by: Ulid | null; agent_name: string | null; created_at: IsoDate; updated_at: IsoDate; media: MediaAsset[]; targets: PostTarget[] }
-export interface PostInput { format: 'feed' | 'story'; brand_id: Ulid | null; title: string | null; text: string; link: string | null; utm: { source?: string; medium?: string; campaign?: string } | null; media_ids: Ulid[]; targets: { account_id: Ulid; text: string | null }[] }
+export interface PostTarget { tracking?: { url: string; clicks: number } | null; id: Ulid; account_id: Ulid; account: { provider: ProviderKey; username: string; display_name?: string | null; avatar_url: string | null }; text: string | null; status: PostStatus; external_url: string | null; error_code: string | null; error_message: string | null; attempts: number; published_at: IsoDate | null }
+export interface Post { whatsapp?: { message: string } | null; format: 'feed' | 'story'; id: Ulid; brand_id: Ulid | null; title: string | null; text: string; link: string | null; utm: { source?: string; medium?: string; campaign?: string } | null; status: PostStatus; scheduled_at: IsoDate | null; published_at: IsoDate | null; created_by: Ulid | null; agent_name: string | null; created_at: IsoDate; updated_at: IsoDate; media: MediaAsset[]; targets: PostTarget[] }
+export interface PostInput { whatsapp?: { message: string } | null; format: 'feed' | 'story'; brand_id: Ulid | null; title: string | null; text: string; link: string | null; utm: { source?: string; medium?: string; campaign?: string } | null; media_ids: Ulid[]; targets: { account_id: Ulid; text: string | null }[] }
 export interface TargetValidation { target_id: Ulid; account_id: Ulid; errors: string[]; warnings: string[] }
 export interface PostEvent { id: Ulid; type: string; message: string | null; target_id: Ulid | null; user_id: Ulid | null; created_at: IsoDate }
 export interface ContentTemplate { id: Ulid; name: string; text: string }

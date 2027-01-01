@@ -21,6 +21,7 @@ class SocialHubServer extends Server
             'text' => $s->string()->description('Texto principal.'),
             'title' => $s->string(),
             'link' => $s->string(),
+            'whatsapp' => $s->object(['message' => $s->string()->required()])->description('Link rastreado para o WhatsApp da marca (precisa de brand_id). Não use junto com link.'),
             'brand_id' => $s->string(),
             'media_ids' => $s->array()->items($s->string()),
             'format' => $s->string()->enum(['feed', 'story'])->description('story: só Facebook e Instagram, com um arquivo.'),

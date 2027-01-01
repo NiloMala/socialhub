@@ -17,7 +17,7 @@ class BrandKit extends Model
         'recommended_words', 'forbidden_words', 'approved_examples',
     ];
 
-    protected $fillable = ['brand_id', 'logo_media_id', 'reference_media_ids', ...self::TEXTS, ...self::LISTS];
+    protected $fillable = ['brand_id', 'logo_media_id', 'reference_media_ids', 'whatsapp_number', ...self::TEXTS, ...self::LISTS];
 
     protected function casts(): array
     {

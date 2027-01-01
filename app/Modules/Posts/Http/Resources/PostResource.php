@@ -5,6 +5,7 @@ namespace App\Modules\Posts\Http\Resources;
 use App\Modules\Media\Http\Resources\MediaAssetResource;
 use App\Modules\Posts\Models\Post;
 use App\Modules\Posts\Models\PostTarget;
+use App\Modules\Posts\Services\PostLinks;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -14,6 +15,8 @@ class PostResource extends JsonResource
     public function toArray(Request $request): array
     {
         $date = fn ($value) => $value?->toIso8601ZuluString();
+        $this->resource->targets->loadMissing('trackingLink');
+        $links = app(PostLinks::class);
 
         return [
             'id' => $this->id,
@@ -23,6 +26,7 @@ class PostResource extends JsonResource
             'text' => $this->text,
             'link' => $this->link,
             'utm' => $this->utm ?: null,
+            'whatsapp' => $this->whatsapp_message ? ['message' => $this->whatsapp_message] : null,
             'status' => $this->status,
             'scheduled_at' => $date($this->scheduled_at),
             'published_at' => $date($this->published_at),
@@ -43,6 +47,9 @@ class PostResource extends JsonResource
                 'text' => $t->text,
                 'status' => $t->status,
                 'external_url' => $t->external_url,
+                // Só depois de enviado: antes disso o link não está em lugar nenhum.
+                'tracking' => $t->status === 'published' && $t->trackingLink
+                    ? ['url' => $links->url($t), 'clicks' => $t->trackingLink->clicks] : null,
                 'error_code' => $t->error_code,
                 'error_message' => $t->error_message,
                 'attempts' => $t->attempts,

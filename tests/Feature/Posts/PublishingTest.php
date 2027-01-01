@@ -4,6 +4,7 @@ namespace Tests\Feature\Posts;
 
 use App\Modules\Posts\Models\PostTarget;
 use App\Modules\Posts\Services\RecordKey;
+use App\Modules\Social\Models\SocialAccount;
 use App\Modules\Tenancy\Enums\Role;
 use App\Modules\Tenancy\Models\Organization;
 use App\Modules\Tenancy\Support\TenantContext;
@@ -232,5 +233,78 @@ class PublishingTest extends TestCase
         $this->assertMatchesRegularExpression('/^[234567abcdefghij][234567abcdefghijklmnopqrstuvwxyz]{12}$/', $a);
         $this->assertGreaterThan($a, RecordKey::generate());
         $this->assertSame(0, PostTarget::query()->getQuery()->count());
+    }
+
+    private function brandWithWhatsapp(?string $number = '5511900000000'): string
+    {
+        $brand = $this->postJson('/api/v1/brands', ['name' => 'Loja'], $this->headers)->assertCreated()->json('data.id');
+        $this->putJson("/api/v1/brands/{$brand}/kit", $this->kit(['whatsapp_number' => $number]), $this->headers)->assertOk();
+
+        return $brand;
+    }
+
+    private function kit(array $extra = []): array
+    {
+        return $extra + [
+            'institutional_description' => null, 'target_audience' => null, 'tone_of_voice' => null,
+            'differentials' => [], 'products' => [], 'colors' => [], 'fonts' => [],
+            'recommended_words' => [], 'forbidden_words' => [], 'approved_examples' => [],
+        ];
+    }
+
+    public function test_a_post_gets_its_own_whatsapp_link_and_counts_clicks(): void
+    {
+        $brand = $this->brandWithWhatsapp();
+        $id = $this->createPost(['brand_id' => $brand, 'whatsapp' => ['message' => 'Oi, vi o plano de 300']]);
+
+        $this->getJson("/api/v1/posts/{$id}", $this->headers)->assertJsonPath('data.targets.0.tracking', null);
+        $this->action($id, 'publish')->assertOk()->assertJsonPath('data.status', 'published');
+
+        $tracking = $this->getJson("/api/v1/posts/{$id}", $this->headers)->json('data.targets.0.tracking');
+        Http::assertSent(fn ($r) => str_contains($r->url(), 'createRecord') && str_ends_with($r['record']['text'], $tracking['url']));
+
+        $path = parse_url($tracking['url'], PHP_URL_PATH);
+        $this->get($path, ['User-Agent' => 'WhatsApp/2.23'])->assertRedirect('https://wa.me/5511900000000?text=Oi%2C%20vi%20o%20plano%20de%20300');
+        $this->get($path, ['User-Agent' => 'Mozilla/5.0'])->assertRedirect();
+
+        $this->getJson("/api/v1/posts/{$id}", $this->headers)->assertJsonPath('data.targets.0.tracking.clicks', 1);
+        $this->getJson('/api/v1/analytics', $this->headers)->assertOk()
+            ->assertJsonPath('data.link_clicks.total', 1)
+            ->assertJsonPath('data.link_clicks.posts.0.post_id', $id);
+        // A tela manda só datas: o dia final vale inteiro.
+        $today = now('America/Sao_Paulo')->toDateString();
+        $this->getJson("/api/v1/analytics?from={$today}&to={$today}", $this->headers)->assertJsonPath('data.link_clicks.total', 1);
+        $this->getJson("/api/v1/dashboard?from={$today}&to={$today}", $this->headers)->assertJsonPath('data.posts.published', 1);
+
+        $other = $this->postJson('/api/v1/workspaces', ['name' => 'Outro'], $this->headers)->json('data.id');
+        $this->getJson('/api/v1/analytics', ['X-Workspace-Id' => $other] + $this->headers)->assertJsonPath('data.link_clicks.total', 0);
+    }
+
+    public function test_the_whatsapp_link_needs_a_number_and_replaces_the_normal_link(): void
+    {
+        $brand = $this->brandWithWhatsapp(null);
+        $id = $this->createPost(['brand_id' => $brand, 'whatsapp' => ['message' => 'Oi']]);
+
+        $this->action($id, 'publish')->assertUnprocessable()->assertJsonPath('error.code', 'post_invalid');
+        $this->patchJson("/api/v1/posts/{$id}", ['link' => 'https://exemplo.com'], $this->headers)->assertUnprocessable();
+        $this->patchJson("/api/v1/posts/{$id}", ['whatsapp' => []], $this->headers)->assertUnprocessable();
+        $this->patchJson("/api/v1/posts/{$id}", ['whatsapp' => null, 'link' => 'https://exemplo.com'], $this->headers)
+            ->assertOk()->assertJsonPath('data.whatsapp', null);
+
+        // Número inválido é recusado; uma tela antiga, sem o campo, não apaga o número salvo.
+        $this->putJson("/api/v1/brands/{$brand}/kit", $this->kit(['whatsapp_number' => '(11) 90000-0000']), $this->headers)->assertUnprocessable();
+        $this->putJson("/api/v1/brands/{$brand}/kit", $this->kit(['whatsapp_number' => '5511900000000']), $this->headers)->assertOk();
+        $this->putJson("/api/v1/brands/{$brand}/kit", $this->kit(), $this->headers)
+            ->assertOk()->assertJsonPath('data.whatsapp_number', '5511900000000');
+    }
+
+    public function test_networks_without_clickable_links_only_warn(): void
+    {
+        $brand = $this->brandWithWhatsapp();
+        $id = $this->createPost(['brand_id' => $brand, 'whatsapp' => ['message' => 'Oi']]);
+        SocialAccount::withoutGlobalScopes()->whereKey($this->account)->update(['provider' => 'instagram']);
+
+        $result = $this->getJson("/api/v1/posts/{$id}/validation", $this->headers)->json('data.0');
+        $this->assertNotEmpty(preg_grep('/não é clicável/u', $result['warnings']));
     }
 }

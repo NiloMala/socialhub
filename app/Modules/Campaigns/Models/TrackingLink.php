@@ -10,7 +10,7 @@ class TrackingLink extends Model
 {
     use BelongsToOrganization, HasUlids;
 
-    protected $fillable = ['workspace_id', 'campaign_id', 'creator_id', 'code', 'target_url', 'coupon', 'clicks'];
+    protected $fillable = ['workspace_id', 'campaign_id', 'creator_id', 'code', 'target_url', 'coupon', 'clicks', 'post_target_id'];
 
     protected function casts(): array
     {

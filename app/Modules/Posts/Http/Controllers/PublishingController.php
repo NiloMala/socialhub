@@ -169,7 +169,7 @@ class PublishingController
 
                 $post = $writer->save(new Post([
                     'workspace_id' => $this->tenant->workspace()->id, 'created_by' => $request->user()->id,
-                    'brand_id' => null, 'title' => null, 'link' => null, 'utm' => null, 'published_at' => null,
+                    'brand_id' => null, 'title' => null, 'link' => null, 'utm' => null, 'whatsapp_message' => null, 'published_at' => null,
                 ]), $writer->validate([
                     'text' => $row['text'],
                     'targets' => array_map(fn ($id) => ['account_id' => $id], $data['account_ids']),

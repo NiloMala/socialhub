@@ -21,7 +21,7 @@ class Post extends Model
     public const PENDING = ['draft', 'pending_approval', 'approved', 'scheduled', 'queued', 'processing'];
 
     protected $fillable = [
-        'workspace_id', 'brand_id', 'created_by', 'format', 'title', 'text', 'link', 'utm', 'status', 'scheduled_at', 'published_at',
+        'workspace_id', 'brand_id', 'created_by', 'format', 'title', 'text', 'link', 'utm', 'whatsapp_message', 'status', 'scheduled_at', 'published_at',
     ];
 
     protected function casts(): array

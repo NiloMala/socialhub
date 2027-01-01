@@ -109,7 +109,7 @@ class Runner
         foreach ($generation->output['variants'] as $variant) {
             $post = $this->writer->save(new Post([
                 'workspace_id' => $automation->workspace_id, 'created_by' => $automation->created_by,
-                'title' => mb_substr($automation->name, 0, 190), 'link' => null, 'utm' => null, 'published_at' => null,
+                'title' => mb_substr($automation->name, 0, 190), 'link' => null, 'utm' => null, 'whatsapp_message' => null, 'published_at' => null,
             ]), [
                 'brand_id' => $brand->id,
                 'text' => trim($variant['text']."\n\n".implode(' ', $variant['hashtags'])),
