@@ -63,8 +63,8 @@ class AgentTaskTest extends TestCase
         $this->key('Muse');
         $other = $this->person()->postJson('/api/v1/workspaces', ['name' => 'Cliente B'], $this->headers)
             ->assertCreated()->json('data.id');
-        ApiKey::withoutGlobalScopes()->where('name', 'Muse')->update(['workspace_id' => $other]);
-        ApiKey::withoutGlobalScopes()->where('name', 'Claude')->update(['workspace_id' => null]); // chave antiga
+        ApiKey::withoutGlobalScopes()->where('name', 'Muse')->firstOrFail()->setWorkspaces([$other]);
+        ApiKey::withoutGlobalScopes()->where('name', 'Claude')->update(['all_workspaces' => true]); // chave antiga
 
         $this->person()->getJson('/api/v1/agent-tasks/agents', $this->headers)
             ->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.name', 'Claude');

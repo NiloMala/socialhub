@@ -183,9 +183,11 @@ class AgentTaskController
     {
         $workspace = $this->tenant->workspace()->id;
 
-        // Chave presa a outro workspace nunca leria o recado; sem workspace (antiga) vê todos.
+        // Chave sem acesso a este workspace nunca leria o recado; a antiga vê todos.
         return ApiKey::query()->whereNull('revoked_at')
-            ->where(fn ($q) => $q->whereNull('workspace_id')->orWhere('workspace_id', $workspace))
+            ->where(fn ($q) => $q->where('all_workspaces', true)->orWhereExists(
+                fn ($sub) => $sub->selectRaw('1')->from('api_key_workspace')
+                    ->whereColumn('api_key_id', 'api_keys.id')->where('workspace_id', $workspace)))
             ->where(fn ($q) => $q->whereNull('expires_at')->orWhere('expires_at', '>', now()))
             ->get()->groupBy(fn (ApiKey $key) => $key->agentName());
     }

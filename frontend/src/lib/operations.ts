@@ -1,6 +1,6 @@
 import { request } from './api'
 import type { Scope } from './modules'
-import type { AdminOrganization, AdminOverview, AiGeneration, AiImage, AiKind, AiStatus, ImageFormat, ApiData, ApiKeyCreated, ApiKeyList, ApiList, AuditLog, Billing, BillingQuote, ContentTemplate, Dashboard, Notification, Plan, Post, PostEvent, PostInput, TargetValidation, Webhook, WebhookCreated, WebhookDelivery, WebhookList } from './types'
+import type { AdminOrganization, AdminOverview, AiGeneration, AiImage, AiKind, AiStatus, ImageFormat, ApiData, ApiKey, ApiKeyCreated, ApiKeyList, ApiList, AuditLog, Billing, BillingQuote, ContentTemplate, Dashboard, Notification, Plan, Post, PostEvent, PostInput, TargetValidation, Webhook, WebhookCreated, WebhookDelivery, WebhookList } from './types'
 
 function params(input: Record<string, string | number | null | undefined>) { const search = new URLSearchParams(); Object.entries(input).forEach(([key, value]) => { if (value !== null && value !== undefined && value !== '') search.set(key, String(value)) }); const result = search.toString(); return result ? `?${result}` : '' }
 function scoped(scope: Scope) { return { organizationId: scope.organizationId, workspaceId: scope.workspaceId } }
@@ -47,7 +47,8 @@ export const operations = {
   billingSync: (scope: Scope) => request<ApiData<Billing>>('/billing/sync', { ...org(scope), method: 'POST' }),
   billingCancel: (scope: Scope) => request<ApiData<Billing>>('/billing/cancel', { ...org(scope), method: 'POST' }),
   apiKeys: (scope: Scope) => request<ApiKeyList>('/api-keys', org(scope)),
-  createApiKey: (scope: Scope, body: { name: string; workspace_id: string; scopes: string[]; expires_in_days?: number }) => request<ApiData<ApiKeyCreated>>('/api-keys', { ...org(scope), method: 'POST', body }),
+  createApiKey: (scope: Scope, body: { name: string; workspace_ids: string[]; scopes: string[]; expires_in_days?: number }) => request<ApiData<ApiKeyCreated>>('/api-keys', { ...org(scope), method: 'POST', body }),
+  updateApiKey: (scope: Scope, id: string, workspace_ids: string[]) => request<ApiData<ApiKey>>(`/api-keys/${id}`, { ...org(scope), method: 'PATCH', body: { workspace_ids } }),
   revokeApiKey: (scope: Scope, id: string) => request<void>(`/api-keys/${id}`, { ...org(scope), method: 'DELETE' }),
   webhooks: (scope: Scope) => request<WebhookList>('/webhooks', org(scope)),
   createWebhook: (scope: Scope, body: { url: string; events: string[] }) => request<ApiData<WebhookCreated>>('/webhooks', { ...org(scope), method: 'POST', body }),

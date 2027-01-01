@@ -23,10 +23,10 @@ class ResolveWorkspace
             throw new ApiException('workspace_required', 'Selecione um workspace.', 400);
         }
 
-        // Chave presa a um workspace não enxerga os outros, existam eles ou não.
+        // A chave não enxerga workspaces fora da lista dela, existam eles ou não.
         $key = $request->attributes->get('api_key');
 
-        if ($key?->workspace_id && $key->workspace_id !== $id) {
+        if ($key && ! $key->allowsWorkspace($id)) {
             Audit::record('api_key.workspace_denied', $key->created_by, $key->organization_id, $key);
 
             throw new ApiException('workspace_forbidden', 'Esta chave não tem acesso a este workspace.', 403);

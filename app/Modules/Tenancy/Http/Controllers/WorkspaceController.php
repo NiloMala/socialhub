@@ -91,10 +91,17 @@ class WorkspaceController
             }
 
             Brand::onlyTrashed()->where('workspace_id', $model->id)->forceDelete();
-            // A chave daquele workspace morre junto: nunca pode virar chave de todos.
-            foreach (ApiKey::where('workspace_id', $model->id)->whereNull('revoked_at')->get() as $key) {
-                $key->update(['revoked_at' => now()]);
-                app(OAuthGrants::class)->revokeTokens($key);
+            // O workspace sai das listas; a chave que ficar sem nenhum morre, nunca vira chave de todos.
+            $granted = DB::table('api_key_workspace')->where('workspace_id', $model->id)->pluck('api_key_id');
+
+            foreach (ApiKey::query()->whereKey($granted)->get() as $key) {
+                $remaining = array_values(array_diff($key->workspaceIds(), [$model->id]));
+                $key->setWorkspaces($remaining);
+
+                if ($remaining === [] && ! $key->revoked_at) {
+                    $key->update(['revoked_at' => now()]);
+                    app(OAuthGrants::class)->revokeTokens($key);
+                }
             }
 
             $model->delete();
@@ -108,12 +115,12 @@ class WorkspaceController
     {
         $member = $this->tenant->membership();
 
-        $restricted = request()->attributes->get('api_key')?->workspace_id;
+        $key = request()->attributes->get('api_key');
 
         return Workspace::query()->withCount('brands')->when(
             ! $member->all_workspaces,
             fn ($query) => $query->whereKey($member->workspaces()->pluck('workspaces.id')),
-        )->when($restricted, fn ($query, $id) => $query->whereKey($id));
+        )->when($key && ! $key->all_workspaces, fn ($query) => $query->whereKey($key->workspaceIds()));
     }
 
     private function validated(Request $request, ?string $ignoreId = null): array

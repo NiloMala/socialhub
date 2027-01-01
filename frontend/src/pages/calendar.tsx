@@ -66,6 +66,7 @@ function CalendarPreview({ post, timezone, refresh, close, reschedule }: {
       </div>
       {post.text && <p>{post.text}</p>}
       {post.link && <a href={post.link} target="_blank" rel="noopener noreferrer">{post.link}</a>}
+      {!post.targets.length && <p className="muted-copy">Sem destino: escolha as contas antes de agendar ou publicar.</p>}
       {post.targets.map((target) => (
         <article key={target.id}>
           <div className="calendar-preview-meta">

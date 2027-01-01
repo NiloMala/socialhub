@@ -9,14 +9,14 @@
 <form method="post" action="/oauth/consentir">
     @csrf
     <input type="hidden" name="auth_token" value="{{ $authToken }}">
-    <label for="workspace_id">Workspace que o agente vai acessar</label>
-    <select id="workspace_id" name="workspace_id">
-        @foreach ($organizations as $member)
-        <optgroup label="{{ $member->organization->name }}">
-            @foreach ($workspaces->where('organization_id', $member->organization_id) as $workspace)<option value="{{ $workspace->id }}">{{ $workspace->name }}</option>@endforeach
-        </optgroup>
+    <p><strong>Workspaces que o agente vai acessar</strong></p>
+    @foreach ($organizations as $member)
+        @if ($organizations->count() > 1)<p>{{ $member->organization->name }}</p>@endif
+        @foreach ($workspaces->where('organization_id', $member->organization_id) as $workspace)
+            <label class="option"><input type="checkbox" name="workspace_ids[]" value="{{ $workspace->id }}" @checked($workspace->id === $workspaces->first()->id)> {{ $workspace->name }}</label>
         @endforeach
-    </select>
+    @endforeach
+    <p><strong>O que ele pode fazer neles</strong></p>
     <label class="option"><input type="checkbox" checked disabled> Ler marcas, contas, mídia, publicações, campanhas e relatórios</label>
     <label class="option"><input type="checkbox" name="allow[]" value="draft" checked> Criar e editar rascunhos e enviar para aprovação</label>
     <label class="option"><input type="checkbox" name="allow[]" value="campaigns"> Criar e gerenciar campanhas</label>

@@ -71,16 +71,51 @@ class WorkspaceKeyTest extends TestCase
     public function test_legacy_keys_keep_working_until_restricted_and_die_with_the_workspace(): void
     {
         $key = $this->create(['workspace_id' => $this->a]);
-        ApiKey::query()->withoutGlobalScopes()->whereKey($key['id'])->update(['workspace_id' => null]);
+        ApiKey::query()->withoutGlobalScopes()->whereKey($key['id'])->update(['all_workspaces' => true]);
 
         $this->asKey($key['token'])->getJson('/api/v1/workspaces')->assertJsonCount(2, 'data');
 
         $this->flushHeaders();
         $this->actingAs($this->owner, 'web')
             ->patchJson("/api/v1/api-keys/{$key['id']}", ['workspace_id' => $this->b], $this->headers)
-            ->assertOk()->assertJsonPath('data.workspace.name', 'Cliente B');
+            ->assertOk()->assertJsonPath('data.workspaces.0.name', 'Cliente B');
         $this->deleteJson("/api/v1/workspaces/{$this->b}", [], $this->headers)->assertNoContent();
 
         $this->asKey($key['token'])->getJson('/api/v1/workspaces')->assertUnauthorized();
+    }
+
+    public function test_a_key_can_hold_several_workspaces_and_lose_them_again(): void
+    {
+        $created = $this->create(['workspace_ids' => [$this->a]]);
+        $url = "/api/v1/api-keys/{$created['id']}";
+
+        $this->patchJson($url, ['workspace_ids' => [$this->a, $this->b]], $this->headers)
+            ->assertOk()->assertJsonCount(2, 'data.workspaces')->assertJsonPath('data.all_workspaces', false);
+        $this->patchJson($url, ['workspace_ids' => []], $this->headers)->assertUnprocessable();
+        $this->assertDatabaseHas('audit_logs', ['action' => 'api_key.workspaces_changed']);
+
+        $this->asKey($created['token'])->getJson('/api/v1/workspaces')->assertJsonCount(2, 'data');
+        $this->getJson('/api/v1/posts', ['X-Workspace-Id' => $this->b])->assertOk();
+
+        $this->app['auth']->forgetGuards();
+        $this->flushHeaders();
+        $this->actingAs($this->owner)->patchJson($url, ['workspace_ids' => [$this->b]], $this->headers)->assertOk();
+
+        $this->asKey($created['token'])->getJson('/api/v1/posts', ['X-Workspace-Id' => $this->a])->assertForbidden();
+    }
+
+    public function test_deleting_a_workspace_never_widens_a_key(): void
+    {
+        $both = $this->create(['workspace_ids' => [$this->a, $this->b]]);
+        $only = $this->create(['workspace_ids' => [$this->b]]);
+
+        $this->deleteJson("/api/v1/workspaces/{$this->b}", [], $this->headers)->assertNoContent();
+
+        $keys = collect($this->getJson('/api/v1/api-keys', $this->headers)->json('data'))->keyBy('id');
+        $this->assertNull($keys[$both['id']]['revoked_at']);
+        $this->assertSame([$this->a], array_column($keys[$both['id']]['workspaces'], 'id'));
+        $this->assertNotNull($keys[$only['id']]['revoked_at']);
+        $this->assertFalse($keys[$only['id']]['all_workspaces']);
+        $this->asKey($only['token'])->getJson('/api/v1/workspaces')->assertUnauthorized();
     }
 }

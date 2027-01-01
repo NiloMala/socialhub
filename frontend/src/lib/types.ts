@@ -103,7 +103,7 @@ export interface AiImage { id: Ulid; media: { id: Ulid; name: string; url: strin
 export interface AiStatus { configured: boolean; providers: { id: AiProvider; configured: boolean; own_key: boolean }[]; images: { configured: boolean; formats: ImageFormat[] }; kinds: AiKind[]; usage: { period_start: IsoDate; limit: number; used: number; remaining: number; input_tokens: number; output_tokens: number } }
 export interface AiGeneration { id: Ulid; brand_id: Ulid; kind: AiKind; input: Record<string, unknown>; variants: { text: string; hashtags: string[]; characters: number; over_limit: boolean; forbidden_words: string[] }[]; created_at: IsoDate }
 
-export interface ApiKey { id: Ulid; name: string; prefix: string; scopes: Permission[]; created_at: IsoDate; last_used_at: IsoDate | null; expires_at: IsoDate | null; revoked_at: IsoDate | null }
+export interface ApiKey { id: Ulid; name: string; prefix: string; all_workspaces: boolean; workspaces: { id: Ulid; name: string }[]; scopes: Permission[]; created_at: IsoDate; last_used_at: IsoDate | null; expires_at: IsoDate | null; revoked_at: IsoDate | null }
 export interface ApiKeyList { data: ApiKey[]; scopes: Permission[] }
 export interface ApiKeyCreated extends ApiKey { token: string }
 export interface Webhook { id: Ulid; url: string; events: string[]; active: boolean; created_at: IsoDate }

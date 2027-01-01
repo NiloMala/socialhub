@@ -78,15 +78,21 @@ class OAuthConsentController
         }
 
         $data = $request->validate([
-            'workspace_id' => ['required', 'string'],
+            'workspace_ids' => ['required', 'array', 'min:1'],
+            'workspace_ids.*' => ['string', 'distinct'],
             'allow' => ['sometimes', 'array'],
             'allow.*' => ['string', 'in:draft,campaigns,schedule,publish'],
         ]);
         $user = $request->user();
-        // A organização vem do workspace escolhido, e só vale o que a pessoa acessa.
-        $workspace = self::workspaces($user)->firstWhere('id', $data['workspace_id']);
-        abort_unless($workspace, 403);
-        $member = self::organizations($user)->firstWhere('organization_id', $workspace->organization_id);
+        // A organização vem dos workspaces escolhidos, e só vale o que a pessoa acessa.
+        $chosen = self::workspaces($user)->whereIn('id', $data['workspace_ids'])->values();
+        abort_unless($chosen->count() === count($data['workspace_ids']), 403);
+
+        if ($chosen->pluck('organization_id')->unique()->count() > 1) {
+            return back()->withErrors(['allow' => 'Marque workspaces de uma só organização por conexão.']);
+        }
+
+        $member = self::organizations($user)->firstWhere('organization_id', $chosen[0]->organization_id);
 
         $allow = ['read', ...($data['allow'] ?? [])];
 
@@ -104,7 +110,7 @@ class OAuthConsentController
         $client = Passport::client()->newQuery()->findOrFail($clientId);
 
         try {
-            $grants->grant($user, $member->organization, $workspace->id, $clientId, $client->name, $permissions);
+            $grants->grant($user, $member->organization, $chosen->pluck('id')->all(), $clientId, $client->name, $permissions);
         } catch (ApiException $e) {
             return back()->withErrors(['allow' => $e->getMessage()]);
         }

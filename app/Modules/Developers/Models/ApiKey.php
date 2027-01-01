@@ -6,6 +6,7 @@ use App\Modules\Tenancy\Enums\Permission;
 use App\Modules\Tenancy\Support\BelongsToOrganization;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 
 class ApiKey extends Model
 {
@@ -22,14 +23,40 @@ class ApiKey extends Model
     ];
 
     protected $fillable = [
-        'created_by', 'workspace_id', 'name', 'prefix', 'token_hash', 'scopes', 'last_used_at', 'expires_at', 'revoked_at',
+        'created_by', 'name', 'prefix', 'token_hash', 'scopes', 'last_used_at', 'expires_at', 'revoked_at',
     ];
 
     protected $hidden = ['token_hash'];
 
+    /** @return list<string> Vazio e sem "todos" quer dizer nenhum acesso. */
+    public function workspaceIds(): array
+    {
+        return DB::table('api_key_workspace')->where('api_key_id', $this->id)->pluck('workspace_id')->all();
+    }
+
+    public function allowsWorkspace(string $workspaceId): bool
+    {
+        return $this->all_workspaces
+            || DB::table('api_key_workspace')->where('api_key_id', $this->id)->where('workspace_id', $workspaceId)->exists();
+    }
+
+    /** @param list<string> $ids */
+    public function setWorkspaces(array $ids): void
+    {
+        DB::transaction(function () use ($ids) {
+            // A coluna antiga acompanha o primeiro da lista, para a migração poder ser desfeita.
+            $this->forceFill(['all_workspaces' => false, 'workspace_id' => $ids[0] ?? null])->save();
+            DB::table('api_key_workspace')->where('api_key_id', $this->id)->delete();
+            DB::table('api_key_workspace')->insert(array_map(
+                fn (string $id) => ['api_key_id' => $this->id, 'workspace_id' => $id],
+                array_values(array_unique($ids)),
+            ));
+        });
+    }
+
     protected function casts(): array
     {
-        return ['scopes' => 'array', 'last_used_at' => 'datetime', 'expires_at' => 'datetime', 'revoked_at' => 'datetime'];
+        return ['all_workspaces' => 'boolean', 'scopes' => 'array', 'last_used_at' => 'datetime', 'expires_at' => 'datetime', 'revoked_at' => 'datetime'];
     }
 
     public function allows(Permission $permission): bool

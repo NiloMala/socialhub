@@ -10,9 +10,9 @@ Tudo o que foi feito está commitado, enviado ao GitHub e publicado.
 ## Publicado em 2027-01-01
 
 - E-mail quando um post falha. Testado só com envio simulado.
-- Chave de agente presa a um workspace e rascunho sem destino (contrato 27). Falta o front: seletor, nome do
-  workspace na lista, botão de restringir e selo "sem destino". Chaves antigas seguem vendo tudo até serem
-  restringidas ou revogadas.
+- Acesso por agente (contrato 27): cada chave ou conexão por login tem uma lista de workspaces, editável na
+  tela; rascunho sem destino. Chaves antigas seguem vendo tudo até serem editadas ou revogadas. A coluna
+  `api_keys.workspace_id` ficou só para desfazer a migração; pode ser removida numa versão futura.
 - GPT e Gemini no Estúdio IA (contrato 26). **Sem teste com chave real**; Muse também não foi retestado.
 
 ## Quem faz o quê

@@ -58,7 +58,7 @@ class McpOAuthTest extends TestCase
         $this->actingAs($user ?? $this->owner, 'web');
         $this->get($this->authorizeUrl($client))->assertOk()->assertSee('quer acessar sua conta')->assertSee('chatgpt.com');
         $location = $this->post('/oauth/consentir', [
-            'auth_token' => session('authToken'), 'workspace_id' => $this->workspaceOf($organization ?? $this->organization), 'allow' => $allow,
+            'auth_token' => session('authToken'), 'workspace_ids' => [$this->workspaceOf($organization ?? $this->organization)], 'allow' => $allow,
         ])->assertRedirect()->headers->get('Location');
         parse_str(parse_url($location, PHP_URL_QUERY), $query);
         $this->assertSame('xyz', $query['state']);
@@ -219,7 +219,7 @@ class McpOAuthTest extends TestCase
             $this->outside();
             $this->actingAs($user, 'web');
             $this->get($this->authorizeUrl($client))->assertOk();
-            $this->post('/oauth/consentir', ['auth_token' => session('authToken'), 'workspace_id' => $this->workspaceOf($organization)])->assertForbidden();
+            $this->post('/oauth/consentir', ['auth_token' => session('authToken'), 'workspace_ids' => [$this->workspaceOf($organization)]])->assertForbidden();
         }
 
         $this->assertSame(0, ApiKey::query()->withoutGlobalScopes()->count());
@@ -230,7 +230,7 @@ class McpOAuthTest extends TestCase
         $this->actingAs($this->owner, 'web');
         $this->get($this->authorizeUrl($this->register()->json('client_id')))->assertOk();
 
-        $this->post('/oauth/consentir', ['auth_token' => 'errado', 'workspace_id' => $this->workspaceOf($this->organization)])->assertStatus(419);
+        $this->post('/oauth/consentir', ['auth_token' => 'errado', 'workspace_ids' => [$this->workspaceOf($this->organization)]])->assertStatus(419);
         $this->assertSame(0, ApiKey::query()->withoutGlobalScopes()->count());
     }
 }

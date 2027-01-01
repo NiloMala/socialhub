@@ -32,7 +32,7 @@ class ApiKeyController
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:80'],
-            'workspace_id' => ['required', 'string', Rule::in($this->workspaces()->pluck('id'))],
+            ...$this->workspaceRules(),
             // Ninguém cria uma chave com mais poder do que o próprio papel.
             'scopes' => ['required', 'array', 'list', 'min:1'],
             'scopes.*' => ['string', 'distinct', Rule::in($this->grantable())],
@@ -47,7 +47,6 @@ class ApiKeyController
         $token = ApiKey::PREFIX.Str::random(48);
         $key = ApiKey::create([
             'created_by' => $request->user()->id,
-            'workspace_id' => $data['workspace_id'],
             'name' => $data['name'],
             'prefix' => substr($token, 0, 10),
             'token_hash' => hash('sha256', $token),
@@ -56,21 +55,26 @@ class ApiKeyController
             'last_used_at' => null,
             'revoked_at' => null,
         ]);
-        Audit::record('api_key.created', $request->user()->id, $key->organization_id, $key);
+        $key->setWorkspaces($this->requested($data));
+        Audit::record('api_key.created', $request->user()->id, $key->organization_id, $key, ['workspaces' => $key->workspaceIds()]);
 
         // Única vez em que o token completo aparece.
         return new JsonResponse(['data' => $this->present($key) + ['token' => $token]], 201);
     }
 
-    /** Prende a um workspace uma chave antiga (ou troca o workspace de uma já presa). */
+    /** Troca os workspaces liberados. Só mexe nos que a própria pessoa acessa. */
     public function update(Request $request, string $key): JsonResponse
     {
-        $data = $request->validate([
-            'workspace_id' => ['required', 'string', Rule::in($this->workspaces()->pluck('id'))],
-        ]);
+        $data = $request->validate($this->workspaceRules());
         $model = ApiKey::query()->whereNull('revoked_at')->findOrFail($key);
-        $model->update(['workspace_id' => $data['workspace_id']]);
-        Audit::record('api_key.restricted', $request->user()->id, $model->organization_id, $model);
+
+        $mine = $this->workspaces()->pluck('id')->all();
+        $current = $model->all_workspaces ? Workspace::query()->pluck('id')->all() : $model->workspaceIds();
+        $model->setWorkspaces([...$this->requested($data), ...array_diff($current, $mine)]);
+
+        Audit::record('api_key.workspaces_changed', $request->user()->id, $model->organization_id, $model, [
+            'before' => $current, 'after' => $model->workspaceIds(),
+        ]);
 
         return new JsonResponse(['data' => $this->present($model)]);
     }
@@ -83,6 +87,24 @@ class ApiKeyController
         Audit::record('api_key.revoked', $request->user()->id, $model->organization_id, $model);
 
         return response()->noContent();
+    }
+
+    /** `workspace_id` (um só) continua aceito; a lista nunca pode ficar vazia. */
+    private function workspaceRules(): array
+    {
+        $mine = Rule::in($this->workspaces()->pluck('id'));
+
+        return [
+            'workspace_ids' => ['required_without:workspace_id', 'array', 'list', 'min:1'],
+            'workspace_ids.*' => ['string', 'distinct', $mine],
+            'workspace_id' => ['sometimes', 'string', $mine],
+        ];
+    }
+
+    /** @return list<string> */
+    private function requested(array $data): array
+    {
+        return $data['workspace_ids'] ?? [$data['workspace_id']];
     }
 
     /** Workspaces que quem está criando a chave pode acessar. */
@@ -107,8 +129,10 @@ class ApiKeyController
         return [
             'id' => $key->id,
             'name' => $key->name,
-            // null = chave antiga, que ainda vê todos os workspaces.
-            'workspace' => $key->workspace_id ? ['id' => $key->workspace_id, 'name' => Workspace::find($key->workspace_id)?->name] : null,
+            // true = chave antiga, que ainda vê todos os workspaces.
+            'all_workspaces' => $key->all_workspaces,
+            'workspaces' => Workspace::query()->whereKey($key->workspaceIds())->orderBy('name')->get(['id', 'name'])
+                ->map(fn (Workspace $w) => ['id' => $w->id, 'name' => $w->name])->all(),
             'prefix' => $key->prefix,
             'scopes' => $key->scopes,
             'created_at' => $key->created_at->toIso8601ZuluString(),
