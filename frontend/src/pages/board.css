@@ -129,6 +129,8 @@
   max-width: 100%;
 }
 .desk-info h2 img { width: 1.2em; height: 1.2em; mix-blend-mode: multiply; }
+.desk-muse h2 img { width: 1.46em; }
+.muse-laptop-logo { filter: brightness(1.65) drop-shadow(0 0 6px #0082fb); }
 .desk-chatgpt h2 img { background: transparent !important; filter: invert(36%) sepia(58%) saturate(968%) hue-rotate(115deg); }
 .desk-info h2 img, .desk-info h2 svg { flex: none; }
 .desk-role, .desk-status { font-size: clamp(12px, .98cqw, 16px); line-height: 1.35; }
@@ -165,16 +167,40 @@
 :root[data-theme="dark"] .desk-info h2 img { mix-blend-mode: normal; filter: none; }
 :root[data-theme="dark"] .desk-chatgpt h2 img { filter: invert(1); }
 
-.robot-typing, .robot-blink { opacity: 0; }
+.desk { --shoulder: 68deg; --reach: 12px; --turn: 42deg; }
+.desk-claude { --shoulder: 52deg; --reach: -2px; }
+.desk-muse { --shoulder: 55deg; }
+.desk-gemini { --shoulder: 79deg; --reach: 15px; --turn: -56deg; }
+.robot-blink, .robot-wrist { opacity: 0; }
+.robot-arm { transform-origin: 275px 255px; transform: rotate(var(--shoulder)); }
+.robot-right { transform-origin: 423px 252px; }
+.robot-reach { transform: translateY(var(--reach)); }
+.robot-wrist, .robot-fingers { transform-origin: 295px 308px; }
+.robot-head { transform-origin: 355px 216px; }
+.desk-muse .robot-reach { transform: none; }
+.desk-muse .robot-wrist { opacity: 1; transform: rotate(-56deg) scaleX(.7); }
+.desk-muse .robot-right { opacity: 0; }
+.robot-sleeve { transform-origin: 423px 252px; }
+
 @media (prefers-reduced-motion: no-preference) {
-  .robot-typing, .robot-gesture { animation: desk-pose var(--cycle) steps(1, end) var(--phase) infinite; }
-  .robot-gesture { animation-delay: calc(var(--phase) - var(--cycle) / 2); }
-  .robot-head { transform-origin: 354px 214px; animation: desk-nod 4.8s ease-in-out var(--phase) infinite; }
+  .robot-head, .robot-arm, .robot-wrist, .robot-reach, .robot-fingers, .robot-right, .robot-hand, .robot-sleeve, .robot-spark {
+    animation: var(--cycle) ease-in-out var(--phase) infinite;
+  }
+  .robot-head { animation-name: desk-focus; }
+  .robot-arm { animation-name: desk-shoulder; }
+  .robot-reach { animation-name: desk-lower; }
+  .robot-wrist { animation-name: desk-wrist; }
+  .robot-fingers { animation-name: desk-keys; }
+  .robot-hand { animation-name: desk-raise; }
+  .robot-right { animation-name: desk-right; }
+  .desk-muse .robot-wrist { animation-name: desk-rest; }
+  .desk-muse .robot-reach { animation-name: desk-fold; }
+  .desk-muse .robot-hand { animation-name: desk-wave; }
+  .desk-muse .robot-right { animation-name: desk-elbow; }
+  .robot-sleeve { animation-name: desk-sleeve; }
+  .robot-spark { animation-name: desk-spark; transform-origin: 170px 145px; }
+  .robot-star { animation: desk-star 2.7s ease-in-out var(--phase) infinite; }
   .robot-blink { animation: desk-blink 4.1s var(--phase) infinite; }
-  .robot-typing .robot-hand { animation: desk-keys 1.35s ease-in-out var(--phase) infinite; }
-  .robot-gesture .robot-hand { animation: desk-raise 3.4s ease-in-out var(--phase) infinite; }
-  .desk-muse .robot-gesture .robot-hand { animation-name: desk-wave; }
-  .desk-gemini .robot-gesture .robot-hand { animation-name: desk-star; }
   .desk-hologram { animation: desk-glow 4s ease-in-out var(--phase) infinite; }
   .character-eyes { transform-origin: 40px 37px; animation: character-blink 4.8s infinite; }
   .typing-hand { animation: tap-key 1.6s ease-in-out infinite; }
@@ -182,16 +208,64 @@
 }
 @keyframes character-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
 @keyframes tap-key { 12%, 38%, 65% { transform: translateY(-5px); } 0%, 25%, 50%, 77%, 100% { transform: none; } }
-@keyframes desk-pose { 0% { opacity: 0; } 50% { opacity: 1; } }
-@keyframes desk-nod {
-  25%, 60% { transform: translateY(5px) rotate(-3deg); }
-  45%, 80% { transform: translateY(3px) rotate(2deg); }
+/* The head leads each turn. The forearm folds towards the joint before the hand changes grip. */
+@keyframes desk-focus {
+  0%, 37%, 100% { transform: none; }
+  14%, 31% { transform: translate(-4px, 4px) rotate(-4deg); }
+  22% { transform: translateY(2px) rotate(2deg); }
+  49%, 68%, 86% { transform: translate(16px, 10px) rotate(7deg); }
+  59%, 78% { transform: translate(13px, 6px) rotate(4deg); }
+}
+@keyframes desk-shoulder {
+  0%, 40%, 99%, 100% { transform: rotate(var(--shoulder)); }
+  54%, 86% { transform: rotate(0); }
+}
+@keyframes desk-lower {
+  0%, 40%, 99%, 100% { transform: translateY(var(--reach)); opacity: 1; }
+  45%, 94% { transform: translate(29px, 3px) rotate(var(--turn)) scale(.7); opacity: 1; }
+  47%, 92% { transform: translate(53px, 8px) rotate(calc(var(--turn) * 1.65)) scale(.32); opacity: 0; }
+}
+@keyframes desk-wrist {
+  0%, 45%, 94%, 100% { opacity: 0; transform: rotate(-76deg) scaleX(.2); }
+  46%, 93% { opacity: 1; transform: rotate(-65deg) scaleX(.32); }
+  49%, 90% { opacity: 1; transform: rotate(-37deg) scaleX(.55); }
+  54%, 86% { opacity: 1; transform: none; }
+}
+@keyframes desk-rest {
+  0%, 40%, 99%, 100% { transform: rotate(-56deg) scaleX(.7); }
+  54%, 86% { transform: none; }
+}
+@keyframes desk-fold {
+  0%, 40%, 99%, 100% { transform: none; opacity: 1; }
+  46%, 93% { transform: translate(-3px, 12px) rotate(76deg); opacity: 1; }
+  49%, 90% { transform: translate(-6px, 22px) rotate(112deg); opacity: 0; }
+}
+@keyframes desk-elbow {
+  0%, 47%, 92%, 100% { transform: rotate(-16deg); opacity: 0; }
+  49%, 90% { opacity: 1; }
+  54%, 86% { transform: none; opacity: 1; }
+}
+@keyframes desk-sleeve {
+  0%, 40%, 99%, 100% { transform: none; opacity: 1; }
+  47%, 92% { opacity: 1; }
+  49%, 90% { transform: rotate(20deg); opacity: 0; }
+}
+@keyframes desk-keys {
+  0%, 54%, 58%, 62%, 66%, 73%, 77%, 81%, 85%, 100% { transform: none; }
+  56%, 60%, 64%, 71%, 75%, 79%, 83% { transform: rotate(-4deg); }
+}
+@keyframes desk-right {
+  0%, 55%, 59%, 63%, 67%, 74%, 78%, 82%, 86%, 100% { transform: none; }
+  57%, 61%, 65%, 72%, 76%, 80%, 84% { transform: translateY(-6px); }
+}
+@keyframes desk-raise { 14%, 31% { transform: rotate(-5deg) translateY(-4px); } 22%, 39% { transform: none; } }
+@keyframes desk-wave { 10%, 22% { transform: rotate(16deg); } 16%, 28% { transform: rotate(-6deg); } 37% { transform: none; } }
+@keyframes desk-star { 50% { transform: translateY(-15px); } }
+@keyframes desk-spark {
+  0%, 37%, 100% { transform: scale(1); }
+  42%, 97% { transform: scale(0); }
 }
 @keyframes desk-blink { 0%, 95%, 100% { opacity: 0; } 96%, 99% { opacity: 1; } }
-@keyframes desk-keys { 12%, 38%, 65% { transform: rotate(-4deg); } 0%, 25%, 50%, 77%, 100% { transform: none; } }
-@keyframes desk-raise { 50% { transform: rotate(-5deg) translateY(-6px); } }
-@keyframes desk-wave { 15%, 45% { transform: rotate(15deg); } 30%, 60% { transform: rotate(-6deg); } }
-@keyframes desk-star { 50% { transform: translateY(-17px) scale(.88) rotate(14deg); } }
 @keyframes desk-glow { 50% { opacity: .72; translate: 0 -4px; } }
 
 @container (max-width: 1050px) {

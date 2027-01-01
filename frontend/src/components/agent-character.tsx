@@ -2,6 +2,7 @@ import { useId } from 'react'
 import robots from '../assets/assistants/robots.webp'
 import typing from '../assets/assistants/typing.webp'
 import team from '../assets/assistants/team.webp'
+import meta from '../assets/assistants/muse-color.svg'
 
 export type CharacterKind = 'claude' | 'chatgpt' | 'muse' | 'gemini' | 'other' | 'person'
 
@@ -17,58 +18,134 @@ export function kindOf(name: string | null): CharacterKind {
 type FallbackKind = 'other' | 'person'
 type IllustratedKind = Exclude<CharacterKind, FallbackKind>
 
-// Both sheets use the same four 768 × 512 cells. Coordinates are local to a cell.
+// Coordinates are local to each 768 × 512 cell. The desk, laptop and torso never switch frames.
 const robotsByKind = {
   muse: {
-    x: 0, y: 0, eyes: [[321, 142], [404, 138]], typingEyes: [[362, 164], [433, 161]],
-    gesture: 'M468 125H577V217H529L500 259L462 242L485 194L467 169Z',
-    pivot: '494px 232px',
+    x: 0, y: 0, eyes: [[321, 142], [404, 138]],
+    helmet: 'M190 0H490V153L468 177L439 207Q348 230 264 201L190 177Z',
+    hand: 'M493 130H569V215L531 220Q509 292 475 275Q457 267 468 239L487 200L471 177L475 166L490 162Z',
+    pivot: '478px 254px',
   },
   claude: {
-    x: 768, y: 0, eyes: [[317, 143], [399, 143]], typingEyes: [[343, 162], [420, 161]],
-    gesture: 'M144 175H237L277 216H301L330 299L260 323L167 301Z',
-    pivot: '234px 305px',
+    x: 768, y: 0, eyes: [[317, 143], [399, 143]],
+    helmet: 'M198 0H510V165L411 214Q355 224 294 209L200 182Z',
+    hand: 'M144 186H232L284 214L302 218L325 301L273 309Q268 349 220 333L202 303Z',
+    pivot: '244px 309px',
   },
   chatgpt: {
-    x: 0, y: 512, eyes: [[320, 132], [406, 132]], typingEyes: [[356, 149], [430, 147]],
-    gesture: 'M179 172H248L262 232L265 286L194 286Z',
-    pivot: '231px 267px',
+    x: 0, y: 512, eyes: [[320, 132], [406, 132]],
+    helmet: 'M200 0H515V165L393 211L310 207L249 169H200Z',
+    hand: 'M186 172H246L255 225Q280 267 246 296Q210 315 191 253Z',
+    pivot: '237px 276px',
   },
   gemini: {
-    x: 768, y: 512, eyes: [[316, 131], [402, 131]], typingEyes: [[347, 149], [425, 147]],
-    gesture: 'M115 86H221V196H115Z',
-    pivot: '172px 145px',
+    x: 768, y: 512, eyes: [[316, 131], [402, 131]],
+    helmet: 'M224 0H510V173L410 210H302L224 167Z',
+    hand: 'M118 196L209 202L251 232Q279 264 247 291Q212 307 177 250L118 219Z',
+    pivot: '235px 268px',
   },
 }
 
-function RobotPose({ kind, working }: { kind: IllustratedKind; working: boolean }) {
+// The two poses have slightly different chest positions in the artwork.
+function MuseBadge({ avatar = false }: { avatar?: boolean }) {
+  return <g transform={avatar ? 'translate(375 273)' : 'translate(373 270)'}>
+    <circle r="28" fill="#eefaff" stroke="#55cfff" strokeWidth="2" />
+    <image href={meta} x="-24" y="-16" width="48" height="32" />
+  </g>
+}
+
+function Robot({ kind }: { kind: IllustratedKind }) {
   const id = useId()
-  const robot = robotsByKind[kind]
-  const eyes = working ? robot.typingEyes : robot.eyes
-  const gesture = working ? 'M290 268L395 301L454 288L495 301L477 336L414 346L315 341Z' : robot.gesture
-  const head = 'M188 0H510V120L466 175L448 210L368 217L283 210L229 180H188Z'
-  return <g className={working ? 'robot-typing' : 'robot-gesture'}>
+  const { x, y, eyes, hand, pivot, helmet } = robotsByKind[kind]
+  return <g>
     <defs>
-      <image id={id} href={working ? typing : robots} x={-robot.x} y={-robot.y} width="1536" height="1024" />
-      <clipPath id={`${id}-face`}><path d={head} /></clipPath>
-      <clipPath id={`${id}-hand`}><path d={gesture} /></clipPath>
-      <clipPath id={`${id}-body`}>
-        <path clipRule="evenodd" d={`M0 0H768V512H0Z ${head} ${gesture}`} />
+      <image id={id} href={robots} x={-x} y={-y} width="1536" height="1024" />
+      <image id={`${id}-keys`} href={typing} x={-x} y={-y} width="1536" height="1024" />
+      <clipPath id={`${id}-head`}><path d={helmet} /></clipPath>
+      <clipPath id={`${id}-hand`}><path d={hand} /></clipPath>
+      <clipPath id={`${id}-shoulder`}>
+        <path d="M236 235Q264 208 299 229L313 282Q322 324 286 324Q258 321 245 280Z" />
       </clipPath>
+      <clipPath id={`${id}-forearm`}>
+        <path d="M292 289Q298 277 325 284L386 300Q419 291 445 319L457 343L415 347L301 343Q275 328 292 289Z" />
+      </clipPath>
+      <clipPath id={`${id}-torso`}>
+        <path d="M290 232Q352 208 421 230L424 292L412 299L350 302L321 286L309 273Z" />
+      </clipPath>
+      <linearGradient id={`${id}-blend`} x2="0" y2="1">
+        <stop offset=".88" stopColor="white" />
+        <stop offset="1" stopColor="white" stopOpacity="0" />
+      </linearGradient>
+      <mask id={`${id}-edge`}>
+        <rect x="280" y="220" width="150" height="80" fill={`url(#${id}-blend)`} />
+      </mask>
+      {kind === 'muse' && <radialGradient id={`${id}-lid`}>
+        <stop offset=".68" stopColor="#3b3350" />
+        <stop offset="1" stopColor="#3b3350" stopOpacity="0" />
+      </radialGradient>}
+      <clipPath id={`${id}-right`}>
+        <path d="M408 221Q468 227 490 290L483 333L447 337L419 298Z" />
+      </clipPath>
+      {kind === 'muse' && <clipPath id={`${id}-sleeve`}>
+        <path d="M419 222L473 242L492 271L472 296L427 287Z" />
+      </clipPath>}
+      <clipPath id={`${id}-desk`}>
+        <path d="M15 231H179V338H750V377H15Z" />
+      </clipPath>
+      <clipPath id={`${id}-laptop`}>
+        <path d="M443 334H483L521 220H700V349H444Z" />
+      </clipPath>
+      <radialGradient id={`${id}-shell`} cx=".51" cy=".23" r=".86">
+        <stop stopColor="#fffaff" /><stop offset=".48" stopColor="#e2dbf6" /><stop offset=".84" stopColor="#9387bd" /><stop offset="1" stopColor="#41395d" />
+      </radialGradient>
     </defs>
-    <use href={`#${id}`} clipPath={`url(#${id}-body)`} />
+    <use href={`#${id}-keys`} clipPath={`url(#${id}-desk)`} />
+    {/* Uncovered desktop and lower shell behind the moving arm. */}
+    <svg x="262" y="338" width="186" height="12" viewBox="188 338 30 12" preserveAspectRatio="none">
+      <use href={`#${id}-keys`} />
+    </svg>
+    <path d="M309 338Q275 305 287 241Q298 218 349 218Q462 212 411 338Z" fill={`url(#${id}-shell)`} />
+    <rect x="326" y="190" width="65" height="43" rx="12" fill="#19182a" />
+    <use href={`#${id}-keys`} clipPath={`url(#${id}-torso)`} mask={`url(#${id}-edge)`} />
+    {kind === 'muse' && <MuseBadge />}
+    <g className="robot-right">
+      <use href={`#${id}-keys`} clipPath={`url(#${id}-right)`} />
+    </g>
+    {kind === 'muse' && <g className="robot-sleeve">
+      <use href={`#${id}`} clipPath={`url(#${id}-sleeve)`} />
+    </g>}
     <g className="robot-head">
-      <use href={`#${id}`} clipPath={`url(#${id}-face)`} />
+      <use href={`#${id}`} clipPath={`url(#${id}-head)`} />
       <g className="robot-blink">
-        {eyes.map(([x, y]) => <g key={x} transform={`translate(${x} ${y})`}>
+        {eyes.map(([cx, cy]) => <g key={cx} transform={`translate(${cx} ${cy})`}>
           <ellipse rx="21" ry="25" fill="#090e24" />
           <path d="M-12 1Q0 9 12 1" stroke="var(--led)" strokeWidth="5" strokeLinecap="round" fill="none" />
         </g>)}
       </g>
     </g>
-    <g className="robot-hand" style={{ transformOrigin: working ? '305px 312px' : robot.pivot }}>
-      <use href={`#${id}`} clipPath={`url(#${id}-hand)`} />
+    <g className="robot-arm">
+      <use href={`#${id}-keys`} clipPath={`url(#${id}-shoulder)`} />
+      <g className="robot-wrist">
+        <g className="robot-fingers">
+          <use href={`#${id}-keys`} clipPath={`url(#${id}-forearm)`} />
+        </g>
+      </g>
     </g>
+    <g className="robot-reach" style={{ transformOrigin: pivot }}>
+      <g className="robot-hand" style={{ transformOrigin: pivot }}>
+        <use href={`#${id}`} clipPath={`url(#${id}-hand)`} />
+        {kind === 'gemini' && <g className="robot-spark">
+          <svg className="robot-star" x="119" y="85" width="103" height="109" viewBox="119 85 103 109">
+            <use href={`#${id}`} />
+          </svg>
+        </g>}
+      </g>
+    </g>
+    <use href={`#${id}-keys`} clipPath={`url(#${id}-laptop)`} />
+    {kind === 'muse' && <g transform="translate(598 281) skewX(-16)">
+      <ellipse rx="54" ry="47" fill={`url(#${id}-lid)`} />
+      <image className="muse-laptop-logo" href={meta} x="-36" y="-24" width="72" height="48" />
+    </g>}
   </g>
 }
 
@@ -79,10 +156,10 @@ export function AgentCharacter({ name, size }: { name: string | null; size?: num
   const { x, y } = robotsByKind[kind]
   if (size) return <svg width={size} height={size} viewBox="205 0 300 300" aria-hidden="true">
     <image href={robots} x={-x} y={-y} width="1536" height="1024" />
+    {kind === 'muse' && <MuseBadge avatar />}
   </svg>
   return <svg className="office-robot" viewBox="0 0 768 377" aria-hidden="true">
-    <RobotPose kind={kind} working={false} />
-    <RobotPose kind={kind} working />
+    <Robot kind={kind} />
   </svg>
 }
 
