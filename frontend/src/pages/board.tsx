@@ -1,11 +1,12 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type CSSProperties, type FormEvent } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Check, Copy } from 'lucide-react'
+import { AlignLeft, ChartColumnIncreasing, Check, Clock3, Copy, ImagePlay, MessageSquareMore, MonitorPlay } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { AgentCharacter } from '../components/agent-character'
+import { AgentIcon } from '../components/agent-icon'
+import { AgentCharacter, DeskLegs, kindOf } from '../components/agent-character'
 import { DataState, MutationNotice } from '../components/data'
 import { Button, Card, Field, SelectField } from '../components/ui'
-import { board, type AgentTask } from '../lib/board'
+import { board, type AgentTask, type ConnectedAgent } from '../lib/board'
 import type { Scope } from '../lib/modules'
 import { useSession } from '../lib/session'
 import './board.css'
@@ -15,17 +16,62 @@ const STATUS = { open: 'Em aberto', done: 'Concluído', cancelled: 'Cancelado' }
 
 function when(value: string) { return new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(value)) }
 
-function OfficeWindow() {
-  return <svg className="office-window" viewBox="0 0 320 100" aria-hidden="true">
-    <rect x="4" y="4" width="312" height="90" rx="7" fill="var(--sky)" />
-    <circle cx="236" cy="28" r="16" fill="var(--sun)" />
-    <path fill="#fff" opacity=".74" d="M25 35a9 9 0 0 1 10-9 15 15 0 0 1 29 0q12-2 13 9zm110 12q2-8 10-7a11 11 0 0 1 21 0q8-1 10 7z" />
-    <path fill="#7493c6" opacity=".35" d="M4 94V61h23V47h26v27h22V55h27v15h28V57h24v12h35V51h22v18h42V53h32V37h21v57z" />
-    <path fill="#6575ae" opacity=".5" d="M4 94V75h40V62h23v17h52V67h26v14h30V65h20v15h32V58h18v16h36V66h35v28z" />
-    <path stroke="var(--trim)" strokeWidth="6" d="M106 3v91M214 3v91M4 46h312" />
-    <rect x="4" y="4" width="312" height="90" rx="7" stroke="var(--trim)" strokeWidth="7" fill="none" />
-    <rect y="92" width="320" height="7" rx="3" fill="#b58c73" />
-  </svg>
+const profiles = {
+  muse: { role: 'Criativo de Conteúdo', icon: ImagePlay },
+  claude: { role: 'Analista e Estratégico', icon: AlignLeft },
+  chatgpt: { role: 'Assistente Geral', icon: ChartColumnIncreasing },
+  gemini: { role: 'Multimodal e Inovador', icon: MonitorPlay },
+  other: { role: 'Assistente de IA', icon: MessageSquareMore },
+  person: { role: 'Sua equipe', icon: MessageSquareMore },
+}
+
+function Office({ team, openFor, loading }: {
+  team: ConnectedAgent[]
+  openFor: (name: string) => number
+  loading: boolean
+}) {
+  return <section className="board-office" aria-labelledby="board-title">
+    <header className="page-header">
+      <MessageSquareMore className="board-symbol" aria-hidden="true" />
+      <div>
+        <h1 id="board-title">Mural das IAs</h1>
+        <p>Deixe um recado para um assistente. Ele lê quando você pedir ou na rotina dele, e responde aqui.</p>
+      </div>
+    </header>
+    <div className="office" style={{
+      '--rows': Math.max(1, Math.ceil(team.length / 4)),
+      '--mobile-rows': Math.max(1, Math.ceil(team.length / 2)),
+    } as CSSProperties}>
+      {team.map((agent) => {
+        const count = openFor(agent.name)
+        const kind = kindOf(agent.name)
+        const { role, icon: Hologram } = profiles[kind]
+        return <div className={`desk desk-${kind}`} key={agent.name}>
+          <div className="desk-person">
+            <div className="desk-hologram" aria-hidden="true"><Hologram strokeWidth={1.4} /></div>
+            <AgentCharacter name={agent.name} />
+          </div>
+          <div className="desk-front">
+            <DeskLegs kind={kind} />
+            <div className="desk-info">
+              <h2><AgentIcon name={agent.name} prefix="" /><span>{agent.name}</span></h2>
+              <span className="desk-role">{role}</span>
+              <span className={`desk-status${count ? ' desk-pending' : ''}`}>
+                {count ? `${count} ${count === 1 ? 'recado' : 'recados'} em aberto` : 'Mesa livre'}
+              </span>
+              <small className="desk-seen">
+                <Clock3 aria-hidden="true" />
+                {agent.last_used_at ? `Passou aqui em ${when(agent.last_used_at)}` : 'Ainda não passou aqui'}
+              </small>
+            </div>
+          </div>
+        </div>
+      })}
+      {!team.length && <p className="office-empty">{loading ? 'Carregando assistentes…' :
+        <>Nenhum assistente conectado ainda. <Link to="/integracoes">Conectar um assistente</Link></>}
+      </p>}
+    </div>
+  </section>
 }
 
 function Bubble({ author, text, at }: { author: string | null; text: string; at: string }) {
@@ -80,24 +126,7 @@ export function BoardPage() {
   async function copy() { await navigator.clipboard.writeText(ROUTINE); setCopied(true); setTimeout(() => setCopied(false), 2500) }
 
   return <div className="board">
-    <div className="page-header"><div><h1>Mural das IAs</h1><p>Deixe um recado para um assistente. Ele lê quando você pedir ou na rotina dele, e responde aqui.</p></div></div>
-    <Card className="office">
-      <div className="office-wall" aria-hidden="true">
-        <span className="office-lamp" />
-        <OfficeWindow />
-        <span className="office-lamp" />
-      </div>
-      {team.map((agent) => { const count = openFor(agent.name); return <div className="desk" key={agent.name}>
-        <div className="desk-person">
-          <AgentCharacter name={agent.name} />
-          {count > 0 && <span className="desk-badge">{count}</span>}
-        </div>
-        <strong>{agent.name}</strong><small>{count ? `${count} ${count === 1 ? 'recado' : 'recados'} em aberto` : 'Mesa livre'}</small>
-        <small className="desk-seen">{agent.last_used_at ? `Passou aqui em ${when(agent.last_used_at)}` : 'Ainda não passou aqui'}</small>
-      </div> })}
-      {!agents.isLoading && team.length === 0 && <p className="office-empty">Nenhum assistente conectado ainda. <Link to="/integracoes">Conectar um assistente</Link></p>}
-    </Card>
-
+    <Office team={team} openFor={openFor} loading={agents.isLoading} />
     {canWrite && <Card className="task-form"><form onSubmit={(event) => { event.preventDefault(); create.mutate() }}>
       <h2>Novo recado</h2>
       <Field label="O que precisa ser feito" name="title" required maxLength={120} placeholder="Revisar as legendas de segunda" value={form.title} onChange={(event) => setForm({ ...form, title: event.target.value })} />
