@@ -1,7 +1,7 @@
 # 28 — Link por publicação para o WhatsApp
 
-**Front: liberado. Back: implementado no código local** (153 testes), ainda não publicado. Já dá para testar
-com o back local depois de `php artisan migrate`. Trate campo ausente como `null`, sem quebrar a tela.
+**Publicado em 2027-01-01** (sistema e telas). Falta o teste com publicação real. Em desenvolvimento local,
+rode `php artisan migrate`. Trate campo ausente como `null`, sem quebrar a tela.
 Sem commit, push ou deploy. Mexa só em `frontend/`.
 
 ## Objetivo
