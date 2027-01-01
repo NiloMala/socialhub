@@ -1,61 +1,96 @@
 # Comece por aqui
 
-Atualizado em 2026-12-30. Resumo para retomar o trabalho sem reler a conversa.
+Atualizado em 2026-12-31 (noite). Resumo para retomar o trabalho sem reler a conversa.
 
 ## Em uma frase
 
 SocialHub AI está no ar em https://socialhub.teatende.online, **com cobrança real ligada** desde 2026-12-30.
+Tudo o que foi feito está commitado, enviado ao GitHub e publicado.
 
 ## Quem faz o quê
 
-- **Back, deploy e revisão:** Claude, na raiz do repositório.
-- **Front:** GPT, só em `frontend/` e `contratos/PENDENCIAS.md`, sem deploy nem push. Enquanto ele trabalha,
-  não commitar nem reverter `frontend/`.
+- **Back, deploy e revisão:** Claude, na raiz do repositório. Também ajusta o front quando o dono pede.
+- **Front:** GPT, só em `frontend/` e `contratos/PENDENCIAS.md`, sem deploy nem push. Antes de editar,
+  commitar ou publicar, olhar `git status`: o GPT pode estar trabalhando em paralelo.
 - A interface entre os dois é `contratos/`.
+- Publicar só depois do "sim" do dono para aquela mudança.
 
-## Próximas tarefas, em ordem
+## Esperando o dono
 
-1. Contrato 18 (landing premium): publicado em 2026-12-30. Ao aprovarem Meta e TikTok, mover as redes para "Disponíveis".
-2. **Primeira venda real:** conferir se o aviso do Mercado Pago (produção) foi aceito e o plano ativou;
-   testar o estorno.
-3. **TikTok:** aprovado em 2026-12-30; servidor usa as chaves de produção.
-4. **Operador nas páginas legais:** `LEGAL_NAME` e `LEGAL_DOCUMENT` no `.env` do servidor (desde 2026-12-30).
-- **Pinterest:** publicado e validado no sandbox. Acesso **Standard** pedido em 2026-12-31 (app 1665422), pendente. Aprovado: trocar PINTEREST_API_URL do servidor para https://api.pinterest.com/v5, reconectar a conta, publicar um Pin real e mover o Pinterest para "Disponíveis" na landing.
-- **Google/YouTube:** e-mail de requisitos recebido em 2026-12-31. Agentes e chaves não publicam nem agendam no YouTube (`human_approval_required`); não reabrir. Respondido em 2026-12-31 com uma conta de teste dedicada (organização "Google Review", sem prazo; senha fora do repositório). Não excluir a conta nem trocar a senha até o fim da análise; aguardar o retorno do Google.
-- **Google Perfil da Empresa:** acesso à API pedido em 2026-12-31 (projeto do login do Google, perfil da AuroraTech). Prazo informado: 7 a 10 dias úteis. Não abrir outro caso. Liberado = cota de 300 QPM no console (0 = não). O provedor `google_business` ainda não foi escrito.
-- **Mural das IAs (contrato 25) e chave de IA do cliente (contrato 26):** **publicados** em 2027-01-01. Falta o teste real: recado lido por um assistente e geração com chave de IA de verdade. Testado que uma tarefa agendada do Claude cria rascunho sozinha; ChatGPT não testado; Gemini não tem rotina. Nenhuma geração com chave real de IA foi feita.
-5. **Meta:** verificação da empresa enviada em 2026-12-30 (textos da análise em `docs/meta/app-review.md`). verificação da empresa e App Review (sem isso, cliente de fora não conecta
-   Instagram, Facebook nem Threads).
-5. **Google:** responder os e-mails da verificação do YouTube (enviada em 2026-12-30).
-6. Back ainda não feito: lote de posts, aprovação por link, pró-rata ao aumentar marcas, métricas do TikTok,
-   backup fora do servidor, ajuste visual dos avisos na tela de assinatura cancelada.
+- [ ] Deixar um recado para o Claude no Mural das IAs e ver se ele lê e responde (reconectar o conector se a
+      ferramenta não aparecer).
+- [ ] Gerar um texto no Estúdio IA com uma chave de IA real (digitar a chave só na tela, nunca na conversa).
+- [ ] Preencher os preços dos produtos nos kits da AuroraTech e da NetShark.
+- [ ] Apagar os rascunhos "[TESTE Muse]" e "[TESTE rotina]".
+- [ ] Concluir a verificação de conta pedida no aviso do Google.
+- [ ] Primeira venda real: conferir o aviso de produção do Mercado Pago, a ativação do plano e o estorno.
+
+## Esperando as plataformas
+
+- **Meta:** verificação da empresa enviada em 2026-12-30; depois, App Review (textos em
+  `docs/meta/app-review.md`). Sem isso, cliente de fora não conecta Instagram, Facebook nem Threads.
+- **Google/YouTube:** requisitos respondidos em 2026-12-31 com uma conta de teste dedicada (organização
+  "Google Review", senha fora do repositório). Até o fim da análise: não excluir a conta, não trocar a senha
+  e não mexer na tela de consentimento. Agentes e chaves não publicam nem agendam no YouTube
+  (`human_approval_required`); não reabrir.
+- **Google Perfil da Empresa:** acesso à API pedido em 2026-12-31; prazo informado de 7 a 10 dias úteis. Não
+  abrir outro caso. Liberado = cota de 300 QPM no console (0 = não). Depois, escrever o provedor
+  `google_business`, que ainda não existe.
+- **Pinterest:** validado no sandbox; acesso **Standard** pedido em 2026-12-31. Aprovado: trocar
+  `PINTEREST_API_URL` do servidor para `https://api.pinterest.com/v5`, reconectar a conta, publicar um Pin
+  real e mover o Pinterest para "Disponíveis" na landing.
+
+## Oferecido e ainda sem resposta
+
+- Animar no mural só os personagens com recado em aberto.
+- Usar Claude Sonnet 5.6 (mais barato) no Estúdio IA, no lugar do Opus 5.6.
+- "Escritório" automático rodando no servidor, sobre a base do mural (custa IA por uso).
+- Backup fora do servidor (recomendado, já que a cobrança está ligada).
+- Alertas por Telegram e e-mail.
+
+Também por fazer: lote de posts, pró-rata ao aumentar marcas, métricas do TikTok, ajuste visual dos avisos na
+tela de assinatura cancelada, caixa de mensagens.
+
+## Mural das IAs (contrato 25)
+
+- `/mural`, back em `app/Modules/Board/`, ferramentas MCP `list_tasks`, `get_task`, `list_agents`,
+  `create_task`, `reply_task`, `complete_task`.
+- O SocialHub não consegue chamar um assistente: ele lê o recado quando a pessoa pede ou na rotina dele.
+  Tarefa agendada do Claude testada (cria rascunho sozinha); Muse consulta periodicamente; ChatGPT não
+  testado; Gemini não tem rotina.
+- Personagens ilustrados em `frontend/src/assets/assistants/*.webp`. Usam as marcas dos assistentes (OpenAI e
+  Meta). O dono foi avisado do risco e decidiu publicar assim.
+
+## Chave de IA do cliente (contrato 26)
+
+A organização cadastra a própria chave (Claude ou Muse) no Estúdio IA; fica criptografada e o uso não conta na
+cota do plano. As chaves de IA da plataforma estão vazias no servidor.
 
 ## Publicar uma mudança
 
-1. `composer test` (ou `php vendor/bin/phpunit`) e `php vendor/bin/pint`.
+1. `composer test` e `php vendor/bin/pint` (no Windows, ver o caminho do PHP em `AGENTS.md`).
 2. Se mudou o front: `npm run build` em `frontend/` (a saída `public/spa` não vai para o Git).
 3. `git push origin main`.
-4. Na VPS (acesso no documento da infraestrutura, fora do Git), na pasta do site: `git pull --ff-only`,
-   dono dos arquivos = usuário do site, `.env` com permissão 640, `artisan migrate --force` se houver
-   migration, `artisan optimize` e `supervisorctl restart 'socialhub-queue:*'`.
+4. Se houver migration, rodar antes o backup do banco no servidor (`/opt/backups/backup-socialhub.sh`).
+5. Na VPS (acesso no documento da infraestrutura, fora do Git), na pasta do site: `git pull --ff-only`, dono
+   dos arquivos = usuário do site, `.env` com permissão 640, `artisan migrate --force` se houver migration,
+   `artisan optimize` e `supervisorctl restart 'socialhub-queue:*'`.
 6. Se mudou o front, enviar `public/spa` junto (tar por SSH).
-6. Conferir `/up` e a tela alterada.
+7. Conferir `/up`, o nome do `index-*.js` e a tela alterada.
 
 ## Cuidados
 
 - O repositório é **público**: nada de IP, chaves, senhas ou dados de clientes em arquivos versionados.
-- Cobrança: não trocar chaves nem ligar/desligar sem o usuário confirmar. Testes de pagamento usam as
-  chaves de teste e uma conta compradora de teste, nunca em cima da venda ligada sem combinar.
+- Cobrança: não trocar chaves nem ligar/desligar sem o dono confirmar. Testes de pagamento usam as chaves de
+  teste e uma conta compradora de teste, nunca em cima da venda ligada sem combinar.
 - Não declarar integração pronta sem teste com conta real.
-- Produção usa MariaDB; os testes rodam em SQLite.
+- Produção usa MariaDB; os testes rodam em SQLite (138 passando em 2026-12-31).
 
-**Vídeo da landing:** `frontend/src/assets/demo.mp4` é uma gravação da tela real com marcas fictícias (versionada). O CSS recorta a área 786×1008 a partir de x=567, y=36 de um quadro 1920×1080; um vídeo novo precisa seguir esse formato. Nunca gravar com contas ou dados reais.
+## Outras referências
 
-## MCP com login (2026-12-31)
-
-- Publicado OAuth 2.1 no `/mcp` (Laravel Passport) para ChatGPT e Claude; chaves `shk_` seguem iguais. Detalhes em `docs/MCP.md`.
-- Testado em PHPUnit e num servidor local de ponta a ponta. **Conexão real pelo ChatGPT validada pelo dono em 2026-12-31** (26 ferramentas, leitura de workspaces, marcas e contas). Rascunho criado pelo ChatGPT com o kit da marca (conferido no banco: `draft`, sem publicar). Gemini validado pelo dono em 2026-12-31 (login OAuth, leitura das marcas). Claude usa chave; conector do claude.ai por login ainda não testado.
-
-## Central de Ajuda
-
-`/ajuda` (`resources/views/help/index.blade.php`, prints em `public/ajuda-img/`, só dados fictícios). Mudou uma tela ou uma regra, atualize o texto e o print. A conexão do claude.ai por login foi testada pelo dono em 2026-12-31.
+- **MCP com login:** OAuth 2.1 no `/mcp` para ChatGPT, Claude e Gemini; chaves `shk_` seguem valendo. Conexões
+  validadas pelo dono em 2026-12-31. Detalhes em `docs/MCP.md`.
+- **Central de Ajuda:** `/ajuda` (`resources/views/help/index.blade.php`, prints em `public/ajuda-img/`, só
+  dados fictícios). Mudou uma tela ou uma regra, atualize o texto e o print.
+- **Vídeos e prints da landing:** sempre com marcas fictícias, nunca com contas ou dados reais.
+- **Situação detalhada:** `docs/DEVELOPMENT_STATUS.md`.

@@ -1,6 +1,6 @@
 # Situação do desenvolvimento
 
-Atualizado em 2026-12-30. Para retomar o trabalho: [PROXIMA_SESSAO.md](PROXIMA_SESSAO.md).
+Atualizado em 2026-12-31. Para retomar o trabalho: [PROXIMA_SESSAO.md](PROXIMA_SESSAO.md).
 
 ## No ar
 
@@ -30,11 +30,11 @@ Anual, mensal e cancelamento. Não testados: pagamento real, estorno, renovaçã
 
 ## Testes
 
-99 testes em SQLite, passando. Telas principais conferidas no navegador em 1440 px e 390 px.
+138 testes em SQLite, passando (2026-12-31). Telas principais conferidas no navegador em 1440 px e 390 px.
 
 ## Não feito
 
-Portal do creator, social inbox, tendências, social commerce, lote de posts, aprovação por link,
+Portal do creator, social inbox, tendências, social commerce, lote de posts,
 pró-rata de marcas, métricas do TikTok, backup externo. Geração de texto e imagem por IA no sistema
 depende de chave (`ANTHROPIC_API_KEY` ou Muse).
 
@@ -52,11 +52,12 @@ depende de chave (`ANTHROPIC_API_KEY` ou Muse).
 - Pedido pronto para a IA adaptar por rede e aprovação em lote.
 - Aviso de link quebrado e tabela de preços no kit.
 
-Testes: 129 passaram. Falta o dono testar em produção.
+Testados pelo dono em produção com o Muse.
 
-## Publicado em 2027-01-01
+## Publicado em 2026-12-31: mural e chave de IA
 
 - Mural das IAs (`/mural`): recados entre a pessoa e os assistentes, ferramentas MCP e escritório ilustrado (contrato 25).
 - Estúdio IA com a chave de IA do próprio cliente, criptografada (contrato 26). Sem teste com chave real.
 - Pendências passaram a olhar 72 horas e incluem os recados.
+- Personagens ilustrados e animados no mural, em WebP.
 - 138 testes passando; backup do banco feito antes das migrações.
